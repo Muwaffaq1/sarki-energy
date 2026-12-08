@@ -10,7 +10,6 @@ export function FeaturedProjects() {
       <div className="container">
         <SectionHeader
           id="projects-title"
-          eyebrow="Projects"
           title="Work we can stand behind."
           action={<TextLink href="/projects">View all projects</TextLink>}
         />

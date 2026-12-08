@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Annotator } from "@/components/dev/Annotator";
+import { CartProvider } from "@/components/store/CartProvider";
 import { site } from "@/content/site";
 import "../styles/tokens.css";
 import "./globals.css";
@@ -42,7 +43,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-NG" className={hostGrotesk.variable}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
-        {children}
+        <CartProvider>{children}</CartProvider>
         {/* Click-to-note design annotations, dev server only */}
         {process.env.NODE_ENV === "development" && <Annotator />}
       </body>

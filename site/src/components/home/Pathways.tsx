@@ -33,7 +33,6 @@ export function Industries() {
       <div className="container">
         <SectionHeader
           id="industries-title"
-          eyebrow="Industries we serve"
           title="Every sector draws power differently."
           lead="A hospital can’t lose its cold chain. A mill runs heavy motors through one shift. We size for the load in front of us."
           action={<TextLink href="/industries">All industries</TextLink>}

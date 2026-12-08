@@ -4,7 +4,6 @@ import { CTABand } from "@/components/layout/CTABand";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-import { contact } from "@/content/home";
 
 export const metadata: Metadata = {
   title: "About",
@@ -28,7 +27,7 @@ export default function AboutPage() {
           title="Energy is infrastructure. Infrastructure is progress."
           text="Tell us what you are building and where."
           primary={{ label: "Start a project", href: "/quote" }}
-          secondary={{ label: "Chat on WhatsApp", href: contact.whatsappHref }}
+          secondary={null}
         />
       </main>
       <SiteFooter />

@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
   // Cloudflare Workers can't run Next's on-demand image optimizer. Photos in public/photos are
   // pre-sized (max 1920px wide), so they're served as plain static files.
   images: { unoptimized: true },
+  // Old URLs from before the business lines and product categories were restructured.
+  async redirects() {
+    return [
+      { source: "/business/supply-trading", destination: "/business/oil-gas-trading", permanent: true },
+      { source: "/business/gas", destination: "/business/oil-gas-trading", permanent: true },
+      { source: "/business/technology", destination: "/senergy", permanent: true },
+      { source: "/products/petroleum", destination: "/products/fuels", permanent: true },
+      { source: "/products/gas", destination: "/products/fuels", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

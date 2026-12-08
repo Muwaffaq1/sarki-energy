@@ -7,7 +7,7 @@
  */
 export type StoreResult = { ok: true } | { ok: false; status: number; error: string };
 
-export async function storeSubmission(store: "quote-requests" | "enquiries", webhook: string | undefined, record: { reference: string } & Record<string, unknown>, attachment: File | null): Promise<StoreResult> {
+export async function storeSubmission(store: "quote-requests" | "enquiries" | "orders", webhook: string | undefined, record: { reference: string } & Record<string, unknown>, attachment: File | null): Promise<StoreResult> {
   if (webhook) {
     const payload = attachment
       ? { ...record, attachment: { name: attachment.name, type: attachment.type, size: attachment.size, base64: Buffer.from(await attachment.arrayBuffer()).toString("base64") } }

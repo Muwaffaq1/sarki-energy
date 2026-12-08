@@ -1,0 +1,23 @@
+/* Always white, in both themes (client feedback: a visible, white store section). Light tokens are pinned here. */
+.section {
+  --surface: var(--neutral-0);
+  --surface-subtle: var(--neutral-100);
+  --surface-raised: var(--neutral-0);
+  --surface-inverse: var(--neutral-950);
+  --line: var(--neutral-200);
+  --line-strong: var(--neutral-500);
+  --ink: var(--neutral-950);
+  --ink-muted: var(--neutral-600);
+  --ink-inverse: var(--neutral-0);
+  --accent-text: var(--lime-800);
+  --accent-hover: var(--lime-600);
+  --focus-ring: var(--neutral-950);
+  background: var(--surface);
+  color: var(--ink);
+}
+.head { display: flex; flex-direction: column; gap: var(--space-24); margin-bottom: var(--space-48); }
+.text { margin-top: var(--space-12); max-width: 52ch; color: var(--ink-muted); font-size: 18px; line-height: 28px; }
+@media (min-width: 768px) { .head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+.grid { display: grid; gap: var(--space-16); }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-24); } }

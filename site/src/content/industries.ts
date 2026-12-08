@@ -5,8 +5,8 @@ import type { IconName } from "@/components/ui/Icon";
 
 /** Things a segment page can point people to. */
 export const offerings = {
-  fuel: { title: "Fuel supply", text: "PMS, AGO and ATK in bulk, on a schedule you set.", icon: "gas-pump", href: "/business/supply-trading" },
-  gas: { title: "LPG and CNG", text: "Cylinders, bulk LPG and CNG for vehicles and industry.", icon: "gas-can", href: "/business/gas" },
+  fuel: { title: "Fuel supply", text: "PMS, AGO and ATK in bulk, on a schedule you set.", icon: "gas-pump", href: "/business/oil-gas-trading" },
+  gas: { title: "LPG and CNG", text: "Cylinders, bulk LPG and CNG for vehicles and industry.", icon: "gas-can", href: "/business/oil-gas-trading" },
   solar: { title: "Solar and storage", text: "Solar, batteries and hybrid systems sized on your load.", icon: "solar-panel", href: "/business/power-renewables" },
   epc: { title: "Engineering & EPC", text: "Design, installation, commissioning and maintenance.", icon: "hard-hat", href: "/business/engineering-epc" },
   audit: { title: "Energy audit", text: "Find wasted energy before you buy anything new.", icon: "gauge", href: "/quote?service=audit" },

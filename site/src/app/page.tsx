@@ -1,18 +1,13 @@
-import { BusinessLines } from "@/components/home/BusinessLines";
-import { EnergyProducts } from "@/components/home/EnergyProducts";
-import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { Hero } from "@/components/home/Hero";
-import { Insights } from "@/components/home/Insights";
-import { AudiencePicker, Industries } from "@/components/home/Pathways";
-import { SEnergy } from "@/components/home/SEnergy";
-import { StationNetwork } from "@/components/home/StationNetwork";
-import { Sustainability } from "@/components/home/Sustainability";
-import { WhoWeAre } from "@/components/home/WhoWeAre";
+import { OurBusiness } from "@/components/home/OurBusiness";
+import { FeaturedWork } from "@/components/home/FeaturedWork";
+import { Platforms } from "@/components/home/Platforms";
+import { StoreShowcase } from "@/components/store/StoreShowcase";
 import { CTABand } from "@/components/layout/CTABand";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-import { contact } from "@/content/home";
+import { contact, store, support } from "@/content/home";
 import { site } from "@/content/site";
 
 // Structured data so search engines can show the company's name, logo and contact details.
@@ -34,26 +29,24 @@ const organization = {
   },
 };
 
-// Section order follows docs/site-plan.md §2 and Figma Home (22:4).
+// Copy follows https://sarkii.netlify.app/ (client direction, 24 Nov 2026), trimmed and reordered after the
+// client's December feedback: the store moves up, featured works becomes a slider, the app band shrinks.
 export default function HomePage() {
   return (
     <>
       <SiteHeader variant="overlay" />
       <main id="main">
         <Hero />
-        <AudiencePicker />
-        <WhoWeAre />
-        <BusinessLines />
-        <EnergyProducts />
-        <Industries />
-        <FeaturedProjects />
-        <StationNetwork />
-        <SEnergy />
-        <Sustainability />
-        <Insights />
+        <OurBusiness />
+        <StoreShowcase title={store.title} text={store.body} slugs={store.showcase} />
+        <FeaturedWork />
+        <Platforms />
         <CTABand
-          title="Tell us what you need. We’ll come back with numbers."
-          text="Fuel, gas, solar or engineering: send the site and quantities, and an engineer replies with a quote."
+          tone="brand"
+          title={support.title}
+          text={support.text}
+          primary={support.primary}
+          secondary={null}
         />
       </main>
       <SiteFooter />

@@ -3,7 +3,7 @@ import styles from "./SectionHeader.module.css";
 
 type Props = {
   id: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lead?: string;
   action?: ReactNode;
@@ -15,7 +15,7 @@ export function SectionHeader({ id, eyebrow, title, lead, action, tone = "defaul
   return (
     <div className={`${styles.head} ${tone === "inverse" ? styles.inverse : ""}`}>
       <div className={styles.text}>
-        <p className={`overline ${styles.eyebrow}`}>{eyebrow}</p>
+        {eyebrow ? <p className={`overline ${styles.eyebrow}`}>{eyebrow}</p> : null}
         <h2 id={id} className={`heading-1 ${styles.title}`}>{title}</h2>
         {lead ? <p className={`body-lg ${styles.lead}`}>{lead}</p> : null}
       </div>

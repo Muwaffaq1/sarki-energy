@@ -112,8 +112,8 @@ export function prefillFromParams(params: Record<string, string | string[] | und
     storage: { service: "power" },
     "ev-charging": { service: "power" },
   };
-  const byCategory: Record<string, string> = { petroleum: "fuel", gas: "gas", power: "power" };
-  const byService: Record<string, string> = { solar: "power", audit: "audit", engineering: "engineering", fuel: "fuel", gas: "gas" };
+  const byCategory: Record<string, string> = { petroleum: "fuel", gas: "gas", fuels: "fuel", power: "power", road: "other" };
+  const byService: Record<string, string> = { solar: "power", "smart-home": "power", audit: "audit", engineering: "engineering", fuel: "fuel", gas: "gas" };
 
   if (product && byProduct[product]) {
     const match = byProduct[product];

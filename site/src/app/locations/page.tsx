@@ -21,7 +21,7 @@ export default function LocationsPage() {
           <div className={styles.empty}>
             <MapPin size={40} aria-hidden="true" />
             <p className="heading-4">Stations will appear here.</p>
-            <p className={styles.muted}>Need fuel or gas now? We deliver through Energy supply & trading.</p>
+            <p className={styles.muted}>Need fuel or gas now? We deliver through Oil & gas trading.</p>
             <div className={styles.actions}>
               <Button href="/quote?category=petroleum" variant="primary">Order fuel or gas</Button>
               <Button href="/stations" variant="secondary">About the station network</Button>

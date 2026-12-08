@@ -19,7 +19,7 @@ const kinds = [
   { title: "Projects and EPC", text: "Developers and contractors who need engineering and installation capacity.", icon: "hard-hat" },
   { title: "Finance and investment", text: "Financing for systems, stations and infrastructure.", icon: "receipt" },
   { title: "Government and development", text: "Energy access, public infrastructure and programmes.", icon: "road-horizon" },
-  { title: "Technology", text: "Metering, monitoring and payments partners for SEnergy.", icon: "chart-line-up" },
+  { title: "SolarConnect partnership", text: "Solar installers, suppliers and financiers working with us through SolarConnect. [confirm partnership terms]", icon: "solar-panel" },
 ] as const;
 
 const steps = [

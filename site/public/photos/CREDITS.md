@@ -23,3 +23,9 @@ Free licences (Unsplash License / Pexels License): commercial use allowed, no at
 
 Project photos stand in for Sarki's own work and must be replaced before launch.
 | about-team-on-site.jpg | photo-1759922378275 (workers in PPE on site) |
+
+## Home hero (added 24 Nov 2026, Unsplash License)
+
+| File | Source |
+| --- | --- |
+| hero-lekki-bridge.jpg | https://unsplash.com/photos/a-large-bridge-over-a-body-of-water-at-night-Ww2j734hEcA (Opeyemi Adisa, Lekki-Ikoyi Link Bridge, Lagos) |

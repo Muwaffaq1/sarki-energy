@@ -67,3 +67,26 @@ img, svg { display: block; }
   transform: translateY(-200%);
 }
 .skip-link:focus-visible { transform: none; }
+
+/* Brand scope (hybrid direction, 2026-11-24): deep forest green bands with lime accents.
+   Remaps the semantic tokens inside, so every existing component reads correctly on dark green
+   in both themes without a separate "brand" variant. */
+.brand {
+  --surface: var(--surface-brand);
+  --surface-subtle: var(--surface-brand-raised);
+  --surface-raised: var(--surface-brand-raised);
+  --surface-inverse: var(--neutral-0);
+  --ink: var(--ink-on-brand);
+  --ink-muted: var(--ink-on-brand-muted);
+  --ink-inverse: var(--surface-brand);
+  --ink-inverse-muted: var(--ink-on-brand-muted);
+  --line: var(--line-brand);
+  --line-strong: var(--line-brand-strong);
+  --line-inverse: var(--line-brand);
+  --accent-text: var(--accent-text-on-brand);
+  --accent-soft: var(--lime-950);
+  --focus-ring: var(--ink-on-brand);
+  background: var(--surface-brand);
+  color: var(--ink-on-brand);
+}
+

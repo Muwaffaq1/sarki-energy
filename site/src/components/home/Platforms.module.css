@@ -1,0 +1,50 @@
+/* Lime band, compact. Text on lime is always black (on-accent), in both themes. */
+.app { padding-top: var(--space-48); background: var(--accent); color: var(--on-accent); overflow: hidden; }
+
+.appInner { display: grid; gap: var(--space-32); align-items: center; }
+
+.appCopy {
+  /* Pin the controls inside the copy to black-on-Volt so dark mode cannot flip them. */
+  --ink: var(--neutral-1000);
+  --surface-inverse: var(--neutral-1000);
+  --ink-inverse: var(--neutral-0);
+  --line-strong: rgb(0 0 0 / 0.55);
+  --surface-subtle: rgb(0 0 0 / 0.08);
+  --ink-muted: var(--neutral-800);
+  --focus-ring: var(--neutral-1000);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  max-width: 600px;
+}
+.appTitle { text-wrap: balance; }
+
+.product { display: flex; align-items: center; gap: var(--space-12); }
+
+.soon {
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-full);
+  background: var(--neutral-1000);
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-12); margin-top: var(--space-8); }
+
+/* The phone rises out of the band's bottom edge, cropped. */
+.stage { display: flex; justify-content: center; align-items: flex-start; height: 260px; overflow: hidden; }
+/* The phone mockup at 72% so the band stays short. */
+.phoneScale { transform: scale(0.72); transform-origin: top center; }
+
+@media (min-width: 1024px) {
+  .appInner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .appInner { align-items: end; }
+  .appCopy { align-self: center; padding-bottom: var(--space-48); }
+  .stage { height: 320px; }
+}
+
