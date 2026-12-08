@@ -17,7 +17,7 @@ export type ProductCategory = {
 
 export const productsHero = {
   eyebrow: "Products",
-  title: "Fuel, gas and power equipment, supplied to specification.",
+  title: "Fuels, power equipment and road materials, supplied to specification.",
   lead: "Tell us the product, quantity and delivery point. We confirm price, availability and delivery before you commit.",
 };
 
@@ -30,46 +30,27 @@ export const orderingSteps = [
 
 export const productCategoryPages: ProductCategory[] = [
   {
-    slug: "petroleum",
-    title: "Petroleum products",
+    slug: "fuels",
+    title: "Fuels",
     hero: {
-      title: "Petrol, diesel and aviation fuel, on schedule.",
-      lead: "Bulk and scheduled supply for fleets, plant, generators and stations. Tell us the product, quantity and delivery point; we confirm price and delivery before you commit.",
+      title: "Petrol, diesel, aviation fuel and gas, on schedule.",
+      lead: "Bulk and scheduled supply of PMS, AGO, ATK, LPG and CNG for fleets, plant, generators, kitchens and stations. Tell us the product, quantity and delivery point; we confirm price and delivery before you commit.",
     },
     image: { src: "/photos/hero-fuel-depot.jpg", alt: "Two white fuel storage tanks in a green field" },
     products: [
       { slug: "pms", name: "Premium Motor Spirit (PMS)", text: "Petrol for vehicles and generators.", status: "available", icon: "gas-pump" },
       { slug: "ago", name: "Automotive Gas Oil (AGO)", text: "Diesel for fleets, plant and power generation.", status: "available", icon: "gas-pump" },
       { slug: "atk", name: "Aviation Turbine Fuel (ATK)", text: "For approved aviation customers.", status: "available", icon: "gas-can" },
-      { slug: "other-petroleum", name: "Other petroleum products", text: "On request. Tell us the specification.", status: "available", icon: "drop-half" },
+      { slug: "lpg", name: "Liquefied petroleum gas (LPG)", text: "Cylinders and bulk supply for homes, kitchens and industry.", status: "available", icon: "gas-can" },
+      { slug: "cng", name: "Compressed natural gas (CNG)", text: "For converted vehicles and industrial users.", status: "available", icon: "truck" },
+      { slug: "lng", name: "Liquefied natural gas (LNG)", text: "For large industrial users. In development.", status: "in-development", icon: "flame" },
     ],
     faqs: [
       { q: "What is the minimum order?", a: "[confirm: minimum order volume]. Tell us the product, quantity and delivery point and we confirm price and availability." },
       { q: "Can you deliver on a fixed schedule?", a: "Yes. We plan recurring deliveries around your consumption and adjust them as it changes." },
-      { q: "Who can buy ATK?", a: "Approved aviation customers only. [confirm: approval requirements]" },
+      { q: "Do you deliver cooking gas to homes?", a: "[confirm: home delivery areas]. Businesses can arrange scheduled refills." },
     ],
     cta: { title: "Tell us what you burn in a month.", text: "Send the product, the volume and the site. We come back with a price and a delivery plan." },
-  },
-  {
-    slug: "gas",
-    title: "Gas",
-    hero: {
-      title: "Gas for homes, kitchens, industry and fleets.",
-      lead: "LPG and CNG today, LNG in development. Tell us the product, quantity and delivery point; we confirm price and delivery before you commit.",
-    },
-    image: { src: "/photos/business-gas.jpg", alt: "Rows of gas cylinders in a storage area" },
-    products: [
-      { slug: "lpg", name: "Liquefied petroleum gas (LPG)", text: "Cylinders and bulk supply for homes, kitchens and industry.", status: "available", icon: "gas-can" },
-      { slug: "cng", name: "Compressed natural gas (CNG)", text: "For converted vehicles and industrial users.", status: "available", icon: "gas-pump" },
-      { slug: "lng", name: "Liquefied natural gas (LNG)", text: "For large industrial users. In development.", status: "in-development", icon: "flame" },
-      { slug: "cylinders", name: "Cylinders and accessories", text: "Refills, exchange, regulators and hoses.", status: "available", icon: "shield-check" },
-    ],
-    faqs: [
-      { q: "Do you deliver cylinders to homes?", a: "[confirm: home delivery areas]. Businesses can arrange scheduled refills." },
-      { q: "Is LNG available now?", a: "Not yet. LNG supply is in development. Tell us your load and we’ll keep you updated." },
-      { q: "What is the minimum bulk order?", a: "[confirm: minimum bulk LPG order]. Tell us your storage capacity and we’ll plan deliveries around it." },
-    ],
-    cta: { title: "Tell us how much gas you use.", text: "Cylinders, bulk or CNG: send the site and the volume and we confirm price and delivery." },
   },
   {
     slug: "power",
@@ -91,6 +72,27 @@ export const productCategoryPages: ProductCategory[] = [
       { q: "Which brands do you supply?", a: "[confirm: brands and partners]. We specify equipment for your load rather than push one brand." },
     ],
     cta: { title: "Send us your parts list.", text: "Panels, inverters, batteries or a full system: we quote project and wholesale supply." },
+  },
+  {
+    slug: "road",
+    title: "Road materials",
+    hero: {
+      title: "Coal tar and asphalt for the roads you build.",
+      lead: "Bitumen, asphalt, coal tar and emulsions for road contractors, estates and public works. Tell us the grade, quantity and site; we confirm price and delivery before you commit. [confirm product range]",
+    },
+    // Placeholder until Sarki supplies a road-works photo.
+    image: { src: "/photos/hero-industrial-plant.jpg", alt: "An industrial plant with storage tanks" },
+    products: [
+      { slug: "bitumen", name: "Bitumen", text: "Penetration-grade binder for asphalt and surface dressing. [confirm grades]", status: "available", icon: "drop-half" },
+      { slug: "asphalt", name: "Asphalt", text: "Hot-mix asphalt for roads, estates and paving.", status: "available", icon: "road-horizon" },
+      { slug: "coal-tar", name: "Coal tar", text: "Binders and sealants for road surfaces.", status: "available", icon: "drop-half" },
+      { slug: "emulsions", name: "Emulsions and cutbacks", text: "Prime and tack coats for new and resurfaced roads.", status: "available", icon: "truck" },
+    ],
+    faqs: [
+      { q: "Do you supply to government road projects?", a: "Yes. [confirm: procurement registrations]. Send the bill of quantities and we quote against it." },
+      { q: "Can you deliver to site?", a: "[confirm: delivery and haulage for road materials]. We confirm delivery with the quote." },
+    ],
+    cta: { title: "Building a road?", text: "Send the grade, the quantity and the site. We come back with a price and a delivery plan." },
   },
 ];
 

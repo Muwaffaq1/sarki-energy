@@ -1,47 +1,42 @@
 import Link from "next/link";
-import { EnvelopeSimple, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple, MapPin, Phone } from "@phosphor-icons/react/dist/ssr";
 import { Logo } from "@/components/ui/Logo";
 import { contact, footer } from "@/content/home";
 import styles from "./SiteFooter.module.css";
 
+/**
+ * Site footer on forest green (hybrid direction). Company details and contact on the left,
+ * four link columns on the right, then the legal row.
+ */
 export function SiteFooter() {
   return (
-    <footer className={styles.footer}>
+    <footer className={`brand ${styles.footer}`}>
       <div className={`container ${styles.top}`}>
-        <div className={styles.brand}>
-          <Link href="/" className={styles.wordmark}>
-            <Logo tone="inverse" size={32} />
-            <span>Sarki Energy</span>
+        <div className={styles.company}>
+          <Link href="/" className={styles.home} aria-label="Sarki Energy home">
+            <Logo tone="on-photo" size={40} />
           </Link>
-          <div className={styles.brandCopy}>
-            <p className="heading-4">{footer.brandLine}</p>
-            <p className={styles.muted}>{footer.blurb}</p>
-          </div>
-          <address className={styles.contact}>
-            <span><MapPin size={16} aria-hidden="true" />{contact.address}</span>
-            <a href={contact.phoneHref}><Phone size={16} aria-hidden="true" />{contact.phone}</a>
-            <a href={`mailto:${contact.email}`}><EnvelopeSimple size={16} aria-hidden="true" />{contact.email}</a>
-            <a href={contact.whatsappHref}><WhatsappLogo size={16} aria-hidden="true" />WhatsApp</a>
+          <address className={styles.details}>
+            <span className={styles.legalName}>{footer.company.legalName}</span>
+            <span className={styles.muted}>{footer.company.rc}</span>
+            <span className={styles.row}><MapPin size={16} aria-hidden="true" />{footer.company.address}</span>
+            <a className={styles.row} href={`mailto:${contact.email}`}><EnvelopeSimple size={16} aria-hidden="true" />{contact.email}</a>
+            <a className={styles.row} href={contact.phoneHref}><Phone size={16} aria-hidden="true" />{contact.phone}</a>
           </address>
-          {/* Placeholders until Sarki confirms its handles: not links yet. */}
-          <ul className={styles.social} aria-label="Social media (coming soon)">
-            {footer.social.map((s) => (
-              <li key={s.name} title={`${s.name} (coming soon)`}>
-                <span aria-hidden="true">{s.label}</span>
-                <span className="visually-hidden">{s.name}</span>
-              </li>
-            ))}
-          </ul>
+          <p className={styles.handle}>{footer.handle}</p>
         </div>
 
         <div className={styles.columns}>
           {footer.columns.map((col) => (
             <nav key={col.title} aria-label={col.title} className={styles.column}>
-              <h2 className={`overline ${styles.muted}`}>{col.title}</h2>
+              <h2 className={styles.heading}>{col.title}</h2>
               <ul>
-                {col.links.map(([label, href]) => (
-                  <li key={href}>
-                    <Link href={href}>{label}</Link>
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href} className={styles.link}>
+                      {link.label}
+                      {link.soon ? <span className={styles.soon}>Soon</span> : null}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -52,7 +47,7 @@ export function SiteFooter() {
 
       <div className="container">
         <div className={styles.legal}>
-          <p>© 2026 Sarki Energy Limited · RC 9603901 · Abuja, Nigeria</p>
+          <p>© 2026 {footer.company.legalName}. All rights reserved.</p>
           <ul>
             {footer.legal.map(([label, href]) => (
               <li key={href}>

@@ -13,21 +13,56 @@ export const contact = {
   whatsappHref: "https://wa.me/2348147363336",
 };
 
+// Homepage copy follows https://sarkii.netlify.app/ (client direction, 24 Nov 2026), set in the Sarki design system.
 export const hero = {
-  eyebrow: "Integrated energy for Nigeria",
-  title: "Energy you can plan around.",
-  lead: "Fuel and gas supply, solar and battery systems, and the engineering that connects them, for homes, businesses, industry and institutions. We measure your site first, build to standard, and stay accountable after handover.",
-  // Phones get the shorter lead from the Figma mobile frame (22:625).
-  leadShort: "Fuel and gas supply, solar and battery systems, and the engineering that connects them. We measure your site first, build to standard, and stay accountable after handover.",
-  primary: { label: "Explore our services", href: "/services" },
-  secondary: { label: "Partner with us", href: "/partners" },
+  title: "We make energy work better",
+  titleAccent: "for you.",
+  lead: "We meet the energy needs of people and organisations efficiently, and build the systems that make it possible.",
+  question: "Which one are you?",
+  choices: [
+    { label: "Homes", href: "/homes", icon: "house" },
+    { label: "Business", href: "/business-solutions", icon: "building-office" },
+  ] as { label: string; href: string; icon: IconName }[],
   // Placeholder photography (Unsplash/Pexels, see public/photos/CREDITS.md) until Sarki supplies its own.
-  slides: [
-    { title: "Fuel & gas", text: "Bulk PMS, AGO and LPG supply on a schedule you can plan.", icon: "gas-pump", image: "/photos/hero-fuel-depot.jpg" },
-    { title: "Power & renewables", text: "Solar, storage and hybrid systems sized on your load.", icon: "solar-panel", image: "/photos/hero-solar-array.jpg" },
-    { title: "Infrastructure", text: "Stations, storage and energy hubs built to standard.", icon: "warehouse", image: "/photos/hero-industrial-plant.jpg" },
-    { title: "Engineering & EPC", text: "Design, installation and maintenance by one team.", icon: "hard-hat", image: "/photos/hero-engineering.jpg" },
-  ] satisfies { title: string; text: string; icon: IconName; image: string }[],
+  image: "/photos/hero-lekki-bridge.jpg",
+};
+
+// Our business (client feedback, Dec 2026): three core lines, then infrastructure and logistics in one strip.
+export const businessAreas: { title: string; text: string; icon: IconName; href: string; image: string }[] = [
+  { title: "Fuel supply and trading", text: "Oil and gas trading: PMS, AGO, ATK, LPG and CNG, in bulk and on schedule.", icon: "gas-pump", href: "/business/oil-gas-trading", image: "/photos/hero-fuel-depot.jpg" },
+  { title: "Power & renewables", text: "Solar, battery storage and hybrid systems, sized on the load you run.", icon: "solar-panel", href: "/business/power-renewables", image: "/photos/hero-solar-array.jpg" },
+  { title: "Engineering & EPC", text: "Design, build, commissioning and maintenance by one accountable team.", icon: "hard-hat", href: "/business/engineering-epc", image: "/photos/hero-engineering.jpg" },
+];
+
+export const infrastructureStrip = {
+  title: "Energy infrastructure",
+  status: "in-development" as Capability,
+  items: ["Mini-grids", "CNG stations", "Fuel stations", "IPP", "Depots"],
+  href: "/business/infrastructure",
+  logistics: { title: "Logistics & haulage", text: "Moving fuel and gas from depot to door.", href: "/business/logistics" },
+};
+
+// Featured works slider: the project cards below, with a link to all projects.
+export const featuredWork = { link: { label: "Explore more", href: "/projects" } };
+
+export const appBand = {
+  name: "SarkiEnergy App",
+  title: "Your energy services, within reach.",
+  body: "Order cooking gas, pay for electricity and track your usage, all in one app.",
+  primary: { label: "About the app", href: "/senergy" },
+};
+
+export const store = {
+  title: "Have it all. And more.",
+  body: "Energy products, smart appliances and everyday essentials, ready to add to your cart.",
+  // Appliances showcase on the homepage. Products are placeholders [confirm] (content/store.ts).
+  showcase: ["solar-fan", "dc-fridge", "portable-power-station", "smart-switch-pack"],
+};
+
+export const support = {
+  title: "From first message to long-term support.",
+  text: "One accountable team at every stage, with progress you can follow in your dashboard.",
+  primary: { label: "Talk with our team", href: "/contact" },
 };
 
 export const audiences: { title: string; text: string; icon: IconName; href: string }[] = [
@@ -65,13 +100,11 @@ export const businessLines: {
   image?: string;
   icon: IconName;
 }[] = [
-  { title: "Energy supply & trading", status: "available", services: "PMS · AGO · ATK · Bulk fuel supply · Energy procurement · Commercial and industrial supply", link: "Explore supply & trading", href: "/business/supply-trading", image: "/photos/hero-fuel-depot.jpg", icon: "gas-pump" },
-  { title: "Gas", status: "available", services: "LPG · CNG · LNG · Gas distribution · Cylinder solutions · Commercial and industrial gas", link: "Explore gas", href: "/business/gas", image: "/photos/business-gas.jpg", icon: "gas-can" },
-  { title: "Power & renewables", status: "available", services: "Solar PV · Battery storage · Hybrid systems · Mini-grids · Embedded power · EV charging", link: "Explore power & renewables", href: "/business/power-renewables", image: "/photos/hero-solar-array.jpg", icon: "solar-panel" },
-  { title: "Energy infrastructure", status: "in-development", services: "Filling stations · LPG and CNG facilities · Depots and storage · Energy hubs", link: "Explore infrastructure", href: "/business/infrastructure", image: "/photos/hero-industrial-plant.jpg", icon: "warehouse" },
+  { title: "Oil & gas trading", status: "available", services: "PMS · AGO · ATK · LPG · CNG · Bulk supply", link: "Explore oil & gas trading", href: "/business/oil-gas-trading", image: "/photos/hero-fuel-depot.jpg", icon: "gas-pump" },
+  { title: "Power & renewables", status: "available", services: "Solar PV · Battery storage · Hybrid systems · Smart homes · EV charging", link: "Explore power & renewables", href: "/business/power-renewables", image: "/photos/hero-solar-array.jpg", icon: "solar-panel" },
   { title: "Engineering & EPC", status: "available", services: "Design · EPC · Installation · Commissioning · O&M · Energy audits", link: "Explore engineering", href: "/business/engineering-epc", image: "/photos/hero-engineering.jpg", icon: "hard-hat" },
-  { title: "Energy logistics", status: "in-development", services: "Fuel and gas transport · Distribution · Fleet solutions", link: "Explore logistics", href: "/business/logistics", image: "/photos/business-logistics.jpg", icon: "truck" },
-  { title: "Energy technology", status: "in-development", services: "Digital platforms · Smart metering · Monitoring · Payments · Analytics", link: "Explore technology", href: "/business/technology", image: "/photos/business-technology.jpg", icon: "chart-line-up" },
+  { title: "Energy infrastructure", status: "in-development", services: "Mini-grids · CNG stations · Fuel stations · IPP · Depots", link: "Explore infrastructure", href: "/business/infrastructure", image: "/photos/hero-industrial-plant.jpg", icon: "warehouse" },
+  { title: "Logistics & haulage", status: "in-development", services: "Fuel and gas haulage · Distribution · Fleet solutions", link: "Explore logistics", href: "/business/logistics", image: "/photos/business-logistics.jpg", icon: "truck" },
 ];
 
 export const productCategories: {
@@ -83,29 +116,16 @@ export const productCategories: {
   products: { name: string; text: string; href: string }[];
 }[] = [
   {
-    title: "Petroleum products",
-    text: "Bulk and scheduled supply",
+    title: "Fuels",
+    text: "Petroleum products and gas, bulk and scheduled",
     icon: "gas-pump",
-    href: "/products/petroleum",
-    link: "All petroleum products",
+    href: "/products/fuels",
+    link: "All fuels",
     products: [
-      { name: "Premium Motor Spirit (PMS)", text: "Petrol for vehicles and generators", href: "/products/petroleum#pms" },
-      { name: "Automotive Gas Oil (AGO)", text: "Diesel for fleets, plant and power", href: "/products/petroleum#ago" },
-      { name: "Aviation Turbine Fuel (ATK)", text: "For approved aviation customers", href: "/products/petroleum#atk" },
-      { name: "Other petroleum products", text: "On request", href: "/products/petroleum" },
-    ],
-  },
-  {
-    title: "Gas",
-    text: "For homes, kitchens, industry and fleets",
-    icon: "gas-can",
-    href: "/products/gas",
-    link: "All gas products",
-    products: [
-      { name: "Liquefied petroleum gas (LPG)", text: "Cylinders and bulk supply", href: "/products/gas#lpg" },
-      { name: "Compressed natural gas (CNG)", text: "For vehicles and industry", href: "/products/gas#cng" },
-      { name: "Liquefied natural gas (LNG)", text: "For large industrial users", href: "/products/gas#lng" },
-      { name: "Cylinders and accessories", text: "Refills, exchange, regulators", href: "/products/gas#cylinders" },
+      { name: "Premium Motor Spirit (PMS)", text: "Petrol for vehicles and generators", href: "/products/fuels#pms" },
+      { name: "Automotive Gas Oil (AGO)", text: "Diesel for fleets, plant and power", href: "/products/fuels#ago" },
+      { name: "Liquefied petroleum gas (LPG)", text: "Cylinders and bulk supply", href: "/products/fuels#lpg" },
+      { name: "Compressed natural gas (CNG)", text: "For vehicles and industry", href: "/products/fuels#cng" },
     ],
   },
   {
@@ -119,6 +139,19 @@ export const productCategories: {
       { name: "Inverters and batteries", text: "Hybrid inverters, lithium storage", href: "/products/power#inverters-batteries" },
       { name: "Energy storage systems", text: "Commercial and industrial BESS", href: "/products/power#storage" },
       { name: "EV charging and electrical", text: "Chargers, cables, protection", href: "/products/power#ev-charging" },
+    ],
+  },
+  {
+    title: "Road materials",
+    text: "Coal tar and asphalt for road construction",
+    icon: "road-horizon",
+    href: "/products/road",
+    link: "All road materials",
+    products: [
+      { name: "Bitumen", text: "Penetration-grade binder for asphalt", href: "/products/road#bitumen" },
+      { name: "Asphalt", text: "Hot-mix asphalt for roads and paving", href: "/products/road#asphalt" },
+      { name: "Coal tar", text: "Binders and sealants for road surfaces", href: "/products/road#coal-tar" },
+      { name: "Emulsions and cutbacks", text: "Prime and tack coats", href: "/products/road#emulsions" },
     ],
   },
 ];
@@ -183,70 +216,56 @@ export const insights: { meta: string; title: string; excerpt: string; href: str
   { meta: "Generators · 4 min", title: "The true cost of your generator", excerpt: "Servicing, depreciation and lost hours put most generators at ₦400–700 per kWh.", href: "/insights/true-cost-of-generators" },
 ];
 
+// Footer content follows the live site's footer (https://sarkii.netlify.app/), plus a Company column
+// so the inner pages stay reachable. Platforms not live yet carry "Soon".
 export const footer = {
-  brandLine: "Integrated Energy. Built for Progress.",
-  blurb: "Fuel and gas supply, solar and battery systems, and the engineering that connects them, for homes, businesses, industry and institutions.",
+  company: {
+    legalName: "Sarki Energy Limited",
+    rc: "RC 9603901",
+    address: "9, Zaria Street, Abuja 900247, Nigeria",
+  },
+  // [confirm] which network the @sarkienergy handle is on, then link it.
+  handle: "@sarkienergy",
   columns: [
     {
-      title: "Our business",
+      title: "Explore",
       links: [
-        ["Supply & trading", "/business/supply-trading"],
-        ["Gas", "/business/gas"],
-        ["Power & renewables", "/business/power-renewables"],
-        ["Engineering & EPC", "/business/engineering-epc"],
-        ["Energy infrastructure", "/business/infrastructure"],
-        ["Energy logistics", "/business/logistics"],
-        ["Energy technology", "/business/technology"],
+        { label: "Enquiries", href: "/contact" },
+        { label: "Partnerships", href: "/partners" },
+        { label: "Business opportunities", href: "/partners" },
       ],
     },
     {
-      title: "Products",
+      title: "Platforms",
       links: [
-        ["Petroleum products", "/products/petroleum"],
-        ["LPG", "/products/gas#lpg"],
-        ["CNG", "/products/gas#cng"],
-        ["LNG", "/products/gas#lng"],
-        ["Solar & power", "/products/power"],
-        ["Energy storage", "/products/power#storage"],
-        ["EV charging", "/products/power#ev-charging"],
+        { label: "Store", href: "/store" },
+        { label: "SarkiEnergy App", href: "/senergy", soon: true },
+        { label: "CoPower Networks", href: "/contact", soon: true },
       ],
     },
     {
-      title: "Industries",
-      links: industries.map((i) => [i.title, i.href]),
+      title: "Solutions",
+      links: [
+        { label: "For homes", href: "/homes" },
+        { label: "For business", href: "/business-solutions" },
+        { label: "Solar and battery storage", href: "/business/power-renewables" },
+        { label: "Fuel and gas supply", href: "/business/oil-gas-trading" },
+      ],
     },
     {
       title: "Company",
       links: [
-        ["About", "/about"],
-        ["Leadership", "/about#leadership"],
-        ["Sustainability", "/sustainability"],
-        ["Careers", "/careers"],
-        ["Partners", "/partners"],
+        { label: "About us", href: "/about" },
+        { label: "Our projects", href: "/projects" },
+        { label: "Careers", href: "/careers" },
+        { label: "Contact", href: "/contact" },
       ],
     },
-    {
-      title: "Help",
-      links: [
-        ["Contact", "/contact"],
-        ["Request a quote", "/quote"],
-        ["FAQ", "/faq"],
-        ["Find a location", "/locations"],
-      ],
-    },
-  ] as { title: string; links: [string, string][] }[],
-  // Placeholders until Sarki confirms its handles.
-  social: [
-    { label: "in", name: "LinkedIn" },
-    { label: "X", name: "X" },
-    { label: "IG", name: "Instagram" },
-    { label: "f", name: "Facebook" },
-    { label: "YT", name: "YouTube" },
-  ],
+  ] as { title: string; links: { label: string; href: string; soon?: boolean }[] }[],
   legal: [
     ["Privacy policy", "/legal/privacy"],
     ["Terms of use", "/legal/terms"],
     ["Cookie policy", "/legal/cookies"],
-    ["Sitemap", "/sitemap.xml"],
   ] as [string, string][],
 };
+

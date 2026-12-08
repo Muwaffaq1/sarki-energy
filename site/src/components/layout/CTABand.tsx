@@ -11,14 +11,17 @@ export function CTABand({
   text,
   primary = { label: "Request a quote", href: "/quote" },
   secondary = { label: "Talk to us", href: contact.whatsappHref },
+  tone = "inverse",
 }: {
   title: string;
   text: string;
   primary?: Action;
-  secondary?: Action;
+  secondary?: Action | null;
+  /** "brand" puts the band on deep Volt green (hybrid direction). */
+  tone?: "inverse" | "brand";
 }) {
   return (
-    <section className={styles.band} aria-labelledby="cta-title">
+    <section className={`${styles.band} ${tone === "brand" ? `brand ${styles.toneBrand}` : ""}`} aria-labelledby="cta-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           <h2 id="cta-title" className={styles.title}>{title}</h2>
@@ -28,9 +31,11 @@ export function CTABand({
           <Button href={primary.href} variant="accent" size="lg" iconRight={<ArrowRight size={20} aria-hidden="true" />}>
             {primary.label}
           </Button>
-          <Button href={secondary.href} variant="on-inverse" size="lg" iconLeft={<WhatsappLogo size={20} aria-hidden="true" />}>
-            {secondary.label}
-          </Button>
+          {secondary ? (
+            <Button href={secondary.href} variant="on-inverse" size="lg" iconLeft={<WhatsappLogo size={20} aria-hidden="true" />}>
+              {secondary.label}
+            </Button>
+          ) : null}
         </div>
       </div>
     </section>

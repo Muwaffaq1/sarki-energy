@@ -9,7 +9,6 @@ export function Insights() {
       <div className="container">
         <SectionHeader
           id="insights-title"
-          eyebrow="Insights"
           title="Straight answers, no sales pitch."
           action={<TextLink href="/insights">All articles</TextLink>}
         />

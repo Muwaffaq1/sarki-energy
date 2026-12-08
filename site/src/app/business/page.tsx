@@ -12,7 +12,7 @@ import { businessHero } from "@/content/business";
 export const metadata: Metadata = {
   title: "Our business",
   description:
-    "Sarki Energy's seven business lines: supply and trading, gas, power and renewables, engineering and EPC, infrastructure, logistics and technology. Each is marked available now or in development.",
+    "Sarki Energy's five business lines: oil and gas trading, power and renewables, engineering and EPC, energy infrastructure, and logistics and haulage. Each is marked available now or in development.",
   alternates: { canonical: "/business" },
 };
 

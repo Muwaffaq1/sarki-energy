@@ -1,4 +1,4 @@
-Sarki Energy builds solar, storage, fuel and engineering infrastructure for homes, businesses and industry across Nigeria. The interface should feel like the company's work: engineered, dependable, direct. Black and white carry the brand, with one signal colour, Volt green, where energy is moving or a decision matters.
+Sarki Energy builds solar, storage, fuel and engineering infrastructure for homes, businesses and industry across Nigeria. The interface should feel like the company's work: engineered, dependable, direct. Black, white and a deep forest green carry the brand, with one signal colour, lime, where energy is moving or a decision matters.
 
 The system is built atomically: **atoms** (Icon, Button, IconButton, Input, Checkbox, Switch, Badge, Price, Logo) combine into **molecules** (FormField, QuantityStepper, SegmentedControl, StatTile), which compose **organisms** (ProductCard, ServiceCard, OrderSummary, StationCard, UsagePanel, SiteHeader). Templates and pages are built in product code from these organisms.
 
@@ -16,7 +16,9 @@ The system is built atomically: **atoms** (Icon, Button, IconButton, Input, Chec
 - `surface` is the page; `surface-subtle` bands sections and backs image placeholders; `surface-raised` holds cards, always with a `line` border in light.
 - Text is `ink`; secondary text is `ink-muted` (7:1 on every surface). `ink-disabled` is for disabled states and placeholders only.
 - `surface-inverse` with `ink-inverse` makes the black brand blocks: hero bands, the primary button, the icon discs on service cards.
-- **Volt** (`accent`) is the only brand colour. Use it for the single most important action in a view (the `accent` Button), active toggles and the cart count. Text on a Volt fill is always `on-accent` (black, 8:1); white fails. Volt as text is `accent-text`.
+- **Lime** (`accent`) is the only signal colour. Use it for the single most important action in a view (the `accent` Button), active toggles and the cart count. Text on a lime fill is always `on-accent` (black, 12.5:1); white fails. Lime as text is `accent-text`.
+- **Forest** (`surface-brand`) makes the deep green brand bands: the home hero, dark sections, the CTA band and the footer. Inside them use the `-on-brand` tokens (or the site's `.brand` scope, which remaps the semantic tokens).
+- Why these two greens: the lime ramp is hue-shifted in OKLCH, warm yellow-green at the light end (H 118) cooling toward the forest as it darkens (H 154), and the forest is low-chroma and cooler. Highlights warm, shadows cool, as in daylight, so the accent glows against the base instead of reading as a lighter copy of it (Volt and the old base shared a hue).
 - Status colours (`success`, `warning`, `danger`, `info`) only mean status. Pair each with its `-soft` background, and always with a dot, icon or word, never colour alone.
 - Charts use the `viz-` tokens: `viz-solar`, `viz-battery`, `viz-grid`, `viz-fuel`. Gridlines are `line`, axis text `ink-muted`.
 - Components use semantic tokens only. The `neutral-`, `volt-`, `green-`, `yellow-`, `red-`, `blue-` and `teal-` primitives exist to define them.
@@ -51,7 +53,7 @@ The system is built atomically: **atoms** (Icon, Button, IconButton, Input, Chec
 
 - Real installations over stock: panels on Nigerian rooftops, stations, engineers on site, industrial clients. Natural light, no heavy filters.
 - Product photos on plain light backgrounds at 4:3.
-- Black-and-white photography with a single Volt element is the campaign treatment.
+- Black-and-white photography with a single lime element is the campaign treatment.
 
 ## Motion
 
@@ -84,7 +86,7 @@ Productive by default. Sarki's interface should feel engineered: quick, exact, a
 
 ## Focus and accessibility
 
-- Every interactive element shows a 2px solid `focus-ring` outline, offset 2px. It is `ink`, so it reads on surfaces and on Volt fills.
+- Every interactive element shows a 2px solid `focus-ring` outline, offset 2px. It is `ink`, so it reads on surfaces and on lime fills.
 - Text meets WCAG 2.2 AA (4.5:1) in both themes; borders that identify controls meet 3:1.
 - Touch targets are at least 40px, 48px for primary mobile actions.
 
@@ -101,5 +103,5 @@ Productive by default. Sarki's interface should feel engineered: quick, exact, a
 - In product code, use the `Logo` component. It draws from `logo-mark` (disc) and `logo-on-mark` (letters), so it is black on light surfaces and white in dark mode.
 - Three tones: **default** on `surface`; **inverse** on `surface-inverse` (footer, CTA bands); **on photo**, always a white disc, over photography.
 - 32px in the header and footer, never below 24px. Keep clear space of a quarter of the mark's width on every side.
-- Never recolour it (no Volt disc), outline it, add effects, crop the disc or stretch it.
+- Never recolour it (no lime disc), outline it, add effects, crop the disc or stretch it.
 - Favicon: `favicon.svg` follows the system theme, with `favicon-32.png` and `apple-touch-icon-180.png` as fallbacks.

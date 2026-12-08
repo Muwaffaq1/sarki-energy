@@ -4,7 +4,7 @@ import { businessLines } from "./home";
 
 export const businessHero = {
   eyebrow: "Our business",
-  title: "Seven businesses across the energy value chain.",
+  title: "Five businesses across the energy value chain.",
   lead: "Some run today; others are being built. Every line is labelled, so you know which is which.",
 };
 

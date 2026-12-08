@@ -30,7 +30,7 @@ export default function StationsPage() {
         faqs={[
           { q: "Where are the stations?", a: "None are open yet. Each station will get its own page with products, hours and directions when it opens." },
           { q: "Can I partner on a station?", a: "Yes. Landowners, investors and operators can tell us what they have in mind." },
-          { q: "Do you supply independent stations today?", a: "Yes, through Energy supply & trading: PMS, AGO and LPG on a schedule." },
+          { q: "Do you supply independent stations today?", a: "Yes, through Oil & gas trading: PMS, AGO and LPG on a schedule." },
         ]}
       />
       <CTABand title="Have a site or a stake in one?" text="Landowners, investors and operators: tell us what you have in mind." primary={{ label: "Partner on a station", href: "/partners?interest=station" }} />

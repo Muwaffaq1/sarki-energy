@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CaretDown, List, MagnifyingGlass, X } from "@phosphor-icons/react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { CapabilityStatus } from "@/components/ui/Status";
+import { CartLink } from "@/components/store/CartLink";
 import { contact } from "@/content/home";
-import { menus, plainLinks, type Menu } from "@/content/navigation";
+import { audienceSwitch, menus, plainLinks, type Menu } from "@/content/navigation";
 import styles from "./SiteHeader.module.css";
 
 /**
@@ -15,6 +17,7 @@ import styles from "./SiteHeader.module.css";
  * overlay: Home only. Sits on the hero photo in white and turns solid while a mega menu is open.
  * solid: every other page. White bar with a hairline, sticky on scroll.
  * Menus open on click, close on Escape, outside click or navigation.
+ * A thin row above the bar holds the Homes | Business switch, so it fits at every width.
  */
 export function SiteHeader({ variant = "solid" }: { variant?: "overlay" | "solid" }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -57,6 +60,13 @@ export function SiteHeader({ variant = "solid" }: { variant?: "overlay" | "solid
 
   return (
     <header ref={headerRef} className={`${styles.header} ${styles[variant]}`} data-solid={solid}>
+      <div className={styles.utility}>
+        <AudienceSwitch onNavigate={close} />
+        <p className={styles.utilityContact}>
+          <a href={contact.phoneHref}>{contact.phone}</a>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </p>
+      </div>
       <div className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="Sarki Energy home" onClick={close}>
           <Logo tone={solid ? "default" : "on-photo"} size={32} />
@@ -89,7 +99,7 @@ export function SiteHeader({ variant = "solid" }: { variant?: "overlay" | "solid
           <Link href="/search" className={styles.iconButton} aria-label="Search" onClick={close}>
             <MagnifyingGlass size={20} aria-hidden="true" />
           </Link>
-          <Button href="/contact" variant={solid ? "secondary" : "on-photo"} className={styles.desktopOnly}>Talk to us</Button>
+          <CartLink className={styles.iconButton} onClick={close} />
           <Button href="/quote" variant="accent" className={styles.desktopOnly}>Request a quote</Button>
           <button
             type="button"
@@ -110,6 +120,23 @@ export function SiteHeader({ variant = "solid" }: { variant?: "overlay" | "solid
 
       <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </header>
+  );
+}
+
+/** Homes | Business: a segmented pair of links; the current audience is highlighted. */
+function AudienceSwitch({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname();
+  return (
+    <nav aria-label="Choose homes or business" className={styles.switch}>
+      {audienceSwitch.map((a) => {
+        const current = pathname === a.href || (a.href === "/business-solutions" && pathname.startsWith("/business"));
+        return (
+          <Link key={a.href} href={a.href} className={styles.switchItem} aria-current={current ? "page" : undefined} onClick={onNavigate}>
+            {a.label}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }
 

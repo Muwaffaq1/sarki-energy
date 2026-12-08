@@ -37,21 +37,21 @@ const partner = { label: "Partner with us", href: "/partners" };
 
 export const businessLinePages: BusinessLine[] = [
   {
-    slug: "supply-trading",
-    title: "Energy supply & trading",
+    slug: "oil-gas-trading",
+    title: "Oil & gas trading",
     status: "available",
     hero: {
-      title: "Fuel that arrives on the day you planned.",
-      lead: "Bulk PMS, AGO and ATK for fleets, plants, generators and stations, delivered on a schedule you set and priced before you commit.",
+      title: "Fuel and gas that arrive on the day you planned.",
+      lead: "PMS, AGO, ATK, LPG and CNG in bulk, for fleets, plants, generators, kitchens and stations, delivered on a schedule you set and priced before you commit.",
     },
     servicesTitle: "What we supply.",
     services: [
-      { title: "PMS (petrol)", text: "Bulk petrol for fleets, stations and standby generators.", icon: "gas-pump" },
-      { title: "AGO (diesel)", text: "Diesel for plant, trucks and power generation, by the tanker load.", icon: "gas-pump" },
+      { title: "PMS and AGO", text: "Petrol and diesel for fleets, plant, stations and generators, by the tanker load.", icon: "gas-pump" },
       { title: "ATK", text: "Aviation turbine fuel for approved aviation customers.", icon: "gas-can" },
-      { title: "Scheduled deliveries", text: "Weekly or monthly drops planned around your consumption, so tanks don’t run dry.", icon: "truck" },
-      { title: "Energy procurement", text: "We source and price fuel for multi-site operations and report what went where.", icon: "receipt" },
-      { title: "Commercial and industrial supply", text: "Contract supply for factories, estates, hospitals and construction sites.", icon: "factory" },
+      { title: "LPG", text: "Cylinders and bulk supply for homes, kitchens, estates and factories.", icon: "gas-can" },
+      { title: "CNG", text: "Compressed natural gas for converted vehicles and industrial users.", icon: "truck" },
+      { title: "Bulk supply", text: "Contract supply for factories, estates, hospitals and construction sites.", icon: "factory" },
+      { title: "Scheduled deliveries", text: "Weekly or monthly drops planned around your consumption, so tanks don’t run dry.", icon: "receipt" },
     ],
     stages: {
       title: "From order to delivery note.",
@@ -73,42 +73,9 @@ export const businessLinePages: BusinessLine[] = [
     faqs: [
       { q: "What is the minimum order?", a: "[confirm: minimum order volume]. Tell us the product, quantity and delivery point and we confirm price and availability." },
       { q: "Where do you deliver?", a: "[confirm: delivery coverage]. We confirm the delivery date with your quote." },
-      { q: "Can you deliver on a fixed schedule?", a: "Yes. We plan recurring deliveries around your consumption and adjust them as it changes." },
+      { q: "Do you deliver cooking gas to homes?", a: "[confirm: home delivery areas]. Order a refill from the Homes page and we confirm the delivery time." },
     ],
     cta: { title: "Tell us what you burn in a month.", text: "Send the product, the volume and the site. We come back with a price and a delivery plan.", primary: quote },
-  },
-  {
-    slug: "gas",
-    title: "Gas",
-    status: "available",
-    hero: {
-      title: "Gas for the kitchen, the plant and the fleet.",
-      lead: "LPG cylinders and bulk supply for homes and businesses, and CNG for vehicles and industry. LNG for large industrial users is in development.",
-    },
-    servicesTitle: "What we supply.",
-    services: [
-      { title: "LPG cylinders", text: "Refills and exchange for homes, restaurants and hotels.", icon: "gas-can" },
-      { title: "Bulk LPG", text: "Bulk supply for kitchens, factories and estates with their own storage.", icon: "factory" },
-      { title: "CNG", text: "Compressed natural gas for converted vehicles and industrial users.", icon: "truck" },
-      { title: "LNG", text: "In development, for large industrial loads. Tell us yours and we’ll keep you updated.", icon: "flame" },
-      { title: "Gas distribution", text: "From storage to the point of use, planned around your demand.", icon: "road-horizon" },
-      { title: "Cylinders and accessories", text: "Cylinders, regulators and hoses that meet safety standards.", icon: "shield-check" },
-    ],
-    stages: { title: "One partner from first study to long-term operation.", steps: lifecycle },
-    why: {
-      title: "Cleaner fuel, used safely.",
-      points: [
-        { title: "Cleaner cooking", text: "LPG replaces firewood and kerosene: faster, cleaner, indoors and out." },
-        { title: "Lower running costs", text: "CNG usually costs less to run than petrol or diesel for fleets that convert. [confirm]" },
-        { title: "Safe by default", text: "Certified cylinders, leak checks and regulators fitted to standard." },
-      ],
-    },
-    faqs: [
-      { q: "Do you deliver cylinders to homes?", a: "[confirm: home delivery areas]. Businesses can arrange scheduled refills." },
-      { q: "Is LNG available now?", a: "Not yet. LNG supply is in development. Tell us your load and we’ll keep you updated." },
-      { q: "Can you help us switch vehicles to CNG?", a: "[confirm: whether Sarki converts vehicles or works with partners]. We supply the gas and can plan refuelling around your routes." },
-    ],
-    cta: { title: "Tell us how much gas you use.", text: "Cylinders, bulk or CNG: send the site and the volume and we confirm price and delivery.", primary: quote },
   },
   {
     slug: "power-renewables",
@@ -189,34 +156,35 @@ export const businessLinePages: BusinessLine[] = [
     title: "Energy infrastructure",
     status: "in-development",
     hero: {
-      title: "Stations, depots and energy hubs, in development.",
-      lead: "We’re developing filling stations, LPG and CNG facilities, depots and storage, and energy hubs. Here is what exists today and how to get involved.",
+      title: "Mini-grids, stations, depots and power plants.",
+      lead: "We’re developing the physical assets that move and make energy: mini-grids, CNG and fuel stations, independent power plants and depots. Here is what exists today and how to get involved.",
     },
     servicesTitle: "What we’re building.",
     services: [
-      { title: "Filling stations", text: "Stations with PMS, AGO, LPG, CNG and EV charging under one canopy.", icon: "gas-pump" },
-      { title: "LPG and CNG facilities", text: "Storage and dispensing for cooking gas and compressed natural gas.", icon: "gas-can" },
-      { title: "Depots and storage", text: "Bulk storage that shortens the distance between supply and customer.", icon: "warehouse" },
-      { title: "Energy hubs", text: "Sites that combine fuel, gas, power and services in one place.", icon: "building-office" },
+      { title: "Mini-grids", text: "Generation and distribution for off-grid communities, estates and clusters.", icon: "users-three" },
+      { title: "CNG stations", text: "Compression and dispensing for converted vehicles and fleets.", icon: "gas-can" },
+      { title: "Fuel stations", text: "Retail stations for PMS, AGO and LPG under one canopy.", icon: "gas-pump" },
+      { title: "Independent power plants (IPP)", text: "Dedicated generation for industrial clusters and the grid.", icon: "factory" },
+      { title: "Depots", text: "Bulk storage that shortens the distance between supply and customer.", icon: "warehouse" },
     ],
     today: {
       now: "Our engineering team delivers civil and pipeline works for CNG infrastructure, including an ongoing project in Kaduna. [confirm]",
-      next: "The first Sarki Energy stations and facilities. Each will get its own page, with products, hours and directions, when it opens.",
+      next: "The first Sarki Energy mini-grids, stations and depots. Each will get its own page when it opens.",
     },
     faqs: [
       { q: "Can I visit a Sarki Energy station?", a: "Not yet. The station network is in development; each station will get its own page when it opens." },
       { q: "Can you build infrastructure for us?", a: "Yes, through Engineering & EPC. We already deliver CNG civil and pipeline works. [confirm]" },
-      { q: "How do I partner on a station?", a: "Tell us about the site or the investment you have in mind and we’ll set up a conversation." },
+      { q: "How do I partner on a project?", a: "Tell us about the site or the investment you have in mind and we’ll set up a conversation." },
     ],
-    cta: { title: "Have a site or a stake in one?", text: "Landowners, investors and operators: tell us what you have in mind.", primary: { label: "Partner on a station", href: "/partners?interest=station" } },
+    cta: { title: "Have a site or a stake in one?", text: "Landowners, investors, communities and operators: tell us what you have in mind.", primary: { label: "Partner with us", href: "/partners?interest=station" } },
   },
   {
     slug: "logistics",
-    title: "Energy logistics",
+    title: "Logistics & haulage",
     status: "in-development",
     hero: {
-      title: "Fuel and gas, moved safely. In development.",
-      lead: "We’re building a logistics arm for fuel and gas transport, distribution and fleet solutions. Today, deliveries run through our supply business.",
+      title: "Energy to logistics and haulage. In development.",
+      lead: "We’re building a logistics and haulage arm for fuel and gas: transport, distribution and fleet solutions. Today, deliveries run through our supply business.",
     },
     servicesTitle: "What we’re building.",
     services: [
@@ -225,40 +193,14 @@ export const businessLinePages: BusinessLine[] = [
       { title: "Fleet solutions", text: "Fuelling and energy planning for companies that run their own fleets.", icon: "gauge" },
     ],
     today: {
-      now: "Fuel deliveries for supply customers are scheduled through Energy supply & trading. [confirm how transport is handled today]",
+      now: "Fuel deliveries for supply customers are scheduled through Oil & gas trading. [confirm how transport is handled today]",
       next: "A dedicated logistics fleet and tracked distribution for fuel and gas customers.",
     },
     faqs: [
-      { q: "Can you deliver fuel to my site today?", a: "Yes, through Energy supply & trading. Request a quote with the product, quantity and delivery point." },
+      { q: "Can you deliver fuel to my site today?", a: "Yes, through Oil & gas trading. Request a quote with the product, quantity and delivery point." },
       { q: "Do you offer haulage for other companies’ products?", a: "Not yet. Tell us what you move and we’ll keep you updated as the logistics business opens." },
     ],
     cta: { title: "Moving fuel or gas at scale?", text: "Tell us your volumes and routes. We’ll talk about supply today and logistics as it opens.", primary: partner },
-  },
-  {
-    slug: "technology",
-    title: "Energy technology",
-    status: "in-development",
-    hero: {
-      title: "Energy you can see and manage. In development.",
-      lead: "Smart metering, monitoring, digital payments and analytics, brought together in SEnergy, the platform we’re building.",
-    },
-    servicesTitle: "What we’re building.",
-    services: [
-      { title: "SEnergy platform", text: "Order energy, book work and track what you use, from one app.", icon: "chart-line-up" },
-      { title: "Smart metering", text: "Meters that report consumption without a site visit.", icon: "gauge" },
-      { title: "Monitoring", text: "Live views of solar, battery and generator performance.", icon: "chart-line-up" },
-      { title: "Digital payments", text: "Pay for fuel, gas and energy bills online.", icon: "receipt" },
-      { title: "Analytics", text: "Reports that show where energy and money go across your sites.", icon: "chart-line-up" },
-    ],
-    today: {
-      now: "Solar systems we install include monitoring at handover, so you can see generation and battery levels on your phone. [confirm]",
-      next: "SEnergy: one app for ordering energy, booking work, paying bills and tracking consumption.",
-    },
-    faqs: [
-      { q: "When will SEnergy be available?", a: "[confirm: launch timing]. Get early access and we’ll tell you when it opens." },
-      { q: "Can I monitor my solar system today?", a: "Yes. Systems we install include monitoring at handover. [confirm]" },
-    ],
-    cta: { title: "Want SEnergy first?", text: "Get early access and help shape what it does.", primary: { label: "Get early access", href: "/senergy#early-access" } },
   },
 ];
 

@@ -29,8 +29,7 @@ export const menus: Menu[] = [
       {
         heading: "Company",
         items: [
-          { title: "Who we are", text: "An integrated energy company built for Nigeria.", href: "/about#who-we-are" },
-          { title: "Our story", text: "How we started and where we are going.", href: "/about#who-we-are" },
+          { title: "Who we are", text: "An integrated energy company built for Nigeria.", href: "/about" },
           { title: "Vision & mission", text: "What we are building, and why.", href: "/about#vision" },
           { title: "Our approach", text: "Measure first, build to standard, stay accountable.", href: "/about#approach" },
           { title: "Capabilities", text: "What we deliver today and what is in development.", href: "/about#lifecycle" },
@@ -50,7 +49,7 @@ export const menus: Menu[] = [
       overline: "Sarki Energy",
       title: "Integrated Energy. Built for Progress.",
       body: "Fuel, gas, power and the engineering that connects them, for homes, businesses, industry and institutions.",
-      link: { label: "Learn about us", href: "/about" },
+      link: { label: "See our projects", href: "/projects" },
     },
   },
   {
@@ -59,27 +58,22 @@ export const menus: Menu[] = [
     href: "/business",
     intro: {
       overline: "Our business",
-      title: "Seven businesses across the energy value chain.",
+      title: "Five businesses across the energy value chain.",
       lead: "Some run today; others are being built. Every line is labelled, so you know which is which.",
-      links: [
-        { label: "All of our business", href: "/business" },
-        { label: "Services directory", href: "/services" },
-      ],
+      links: [{ label: "All of our business", href: "/business" }],
     },
     columns: [
       {
         items: [
-          { title: "Energy supply & trading", text: "PMS, AGO and ATK, bulk and on schedule.", href: "/business/supply-trading", status: "available" },
-          { title: "Gas", text: "LPG, CNG and LNG for homes, industry and fleets.", href: "/business/gas", status: "available" },
+          { title: "Oil & gas trading", text: "PMS, AGO, ATK, LPG and CNG, bulk and on schedule.", href: "/business/oil-gas-trading", status: "available" },
           { title: "Power & renewables", text: "Solar, storage and hybrid systems sized on your load.", href: "/business/power-renewables", status: "available" },
           { title: "Engineering & EPC", text: "Design, installation, commissioning and O&M.", href: "/business/engineering-epc", status: "available" },
         ],
       },
       {
         items: [
-          { title: "Energy infrastructure", text: "Stations, depots and energy hubs built to standard.", href: "/business/infrastructure", status: "in-development" },
-          { title: "Energy logistics", text: "Fuel and gas transport, distribution and fleets.", href: "/business/logistics", status: "in-development" },
-          { title: "Energy technology", text: "Smart metering, monitoring and digital payments.", href: "/business/technology", status: "in-development" },
+          { title: "Energy infrastructure", text: "Mini-grids, CNG and fuel stations, IPP and depots.", href: "/business/infrastructure", status: "in-development" },
+          { title: "Logistics & haulage", text: "Fuel and gas haulage, distribution and fleets.", href: "/business/logistics", status: "in-development" },
         ],
       },
     ],
@@ -90,28 +84,20 @@ export const menus: Menu[] = [
     href: "/products",
     intro: {
       overline: "Products",
-      title: "Fuel, gas and power equipment, supplied to specification.",
+      title: "Fuels, power equipment and road materials.",
       lead: "Tell us the product, quantity and delivery point. We confirm price and delivery before you commit.",
       links: [
         { label: "All products", href: "/products" },
-        { label: "Request a quote", href: "/quote" },
+        { label: "Shop the store", href: "/store" },
       ],
     },
     columns: [
       {
-        heading: "Petroleum",
+        heading: "Fuels",
         items: [
-          { title: "Premium Motor Spirit (PMS)", text: "Petrol for vehicles and generators.", href: "/products/petroleum#pms" },
-          { title: "Automotive Gas Oil (AGO)", text: "Diesel for fleets, plant and power.", href: "/products/petroleum#ago" },
-          { title: "Aviation Turbine Fuel (ATK)", text: "For approved aviation customers.", href: "/products/petroleum#atk" },
-        ],
-      },
-      {
-        heading: "Gas",
-        items: [
-          { title: "LPG", text: "Cylinders, refills and bulk supply.", href: "/products/gas#lpg" },
-          { title: "CNG", text: "For vehicles and industry.", href: "/products/gas#cng" },
-          { title: "LNG", text: "For large industrial users.", href: "/products/gas#lng", status: "in-development" },
+          { title: "PMS and AGO", text: "Petrol and diesel for vehicles, plant and power.", href: "/products/fuels#pms" },
+          { title: "ATK", text: "For approved aviation customers.", href: "/products/fuels#atk" },
+          { title: "LPG and CNG", text: "Cooking gas, bulk LPG and CNG for vehicles.", href: "/products/fuels#lpg" },
         ],
       },
       {
@@ -120,6 +106,13 @@ export const menus: Menu[] = [
           { title: "Solar & power", text: "Panels, inverters and hybrid systems.", href: "/products/power" },
           { title: "Energy storage", text: "Lithium batteries and commercial BESS.", href: "/products/power#storage" },
           { title: "EV charging", text: "Chargers, cables and protection.", href: "/products/power#ev-charging", status: "in-development" },
+        ],
+      },
+      {
+        heading: "Road",
+        items: [
+          { title: "Coal tar and asphalt", text: "Bitumen, asphalt and coal tar for roads.", href: "/products/road" },
+          { title: "Emulsions", text: "Prime and tack coats.", href: "/products/road#emulsions" },
         ],
       },
     ],
@@ -171,6 +164,12 @@ export const menus: Menu[] = [
 ];
 
 export const plainLinks = [
+  { label: "Store", href: "/store" },
   { label: "Projects", href: "/projects" },
-  { label: "Insights", href: "/insights" },
+];
+
+/** Homes | Business switch in the header (like a residential/business toggle). */
+export const audienceSwitch = [
+  { label: "Homes", href: "/homes" },
+  { label: "Business", href: "/business-solutions" },
 ];
