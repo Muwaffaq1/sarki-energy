@@ -55,3 +55,9 @@ Code only: no Figma changes for this rebuild.
 - **Colour:** Volt #2BB673 was replaced. It shared a hue with the dark green (H ~157), so it read as a lighter copy of the base. Now a hue-shifted **lime** ramp (accent, H 118 to 154) sits on a low-chroma **forest** ramp (base, H 145 to 160): warm highlights, cool shadows. Tokens are in `design-system/scripts/build_tokens.py`.
 - **Hero:** one photo (Lekki-Ikoyi Link Bridge at night, Unsplash), no business-line tabs, no eyebrows.
 - **Footer (site-wide):** forest green, with the live site's footer content (company, RC, address, Explore, Platforms, Solutions), "Soon" tags on things not live yet, a Company column, and the wordmark set large.
+
+## Update, 8 Dec 2026: Next.js security upgrade done
+
+- `site/` moved from Next.js 16.4.2 (flagged with "SecurityFatalError: affected by a known security vulnerability", which only got past `next build` on a retry) to **16.4.6**, the latest 16.4 patch. `eslint-config-next` follows it to 16.4.6, and `@opennextjs/cloudflare` goes from 1.20.13 to **1.20.20**, whose peer range needs Next `>=16.4.5`.
+- `tsc`, `pnpm lint` and three `pnpm build` runs in a row pass first time with no security error; `opennextjs-cloudflare build` also passes. Dev-server check: home, Homes, Business, Store, a product page, cart, a business line and a product category all load, and add to cart updates the cart badge.
+- The live preview still runs 16.4.2 until the next `pnpm run deploy` from `site/`.
