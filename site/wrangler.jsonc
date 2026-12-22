@@ -4,6 +4,12 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Custom domains switch the workers.dev address off unless it is kept on here.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "sarkienergy.com", "custom_domain": true },
+    { "pattern": "www.sarkienergy.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
