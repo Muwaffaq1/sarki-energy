@@ -1,0 +1,26 @@
+.models, .tools { display: grid; gap: var(--space-16); }
+.card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-24); padding: var(--space-24); border-radius: var(--radius-16); background: var(--surface); }
+.muted { color: var(--ink-muted); text-wrap: pretty; }
+
+.facts { display: grid; gap: var(--space-16); }
+.facts dt { color: var(--ink-muted); font-size: 14px; line-height: 20px; }
+.facts dd { margin: 0; font-weight: 600; }
+
+.points { display: flex; flex-direction: column; gap: var(--space-8); width: 100%; padding-top: var(--space-24); border-top: var(--border-1) solid var(--line); }
+
+.split { display: grid; gap: var(--space-32); }
+.sharingText { max-width: 60ch; font-size: 18px; line-height: 28px; text-wrap: pretty; }
+.shares { display: flex; flex-direction: column; gap: var(--space-24); margin-bottom: var(--space-24); }
+.shareRow { display: flex; justify-content: space-between; gap: var(--space-16); margin-bottom: var(--space-8); font-weight: 600; }
+.percent { font-variant-numeric: tabular-nums; }
+.bar { display: block; height: 16px; overflow: hidden; border-radius: var(--radius-full); background: var(--surface-subtle); }
+.bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+
+.toolName { font-size: 24px; line-height: 32px; font-weight: 600; }
+
+@media (min-width: 768px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24); } }
+@media (min-width: 1024px) {
+  .models { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); }
+  .card { padding: var(--space-32); }
+  .split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-96); align-items: center; }
+}

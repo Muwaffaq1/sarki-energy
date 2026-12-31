@@ -21,6 +21,7 @@ export default function StationsPage() {
         current="Stations"
         eyebrow="Retail energy"
         title="Every fuel under one canopy. In development."
+        image={{ src: "/photos/brand/station-dusk.jpg", alt: "Concept image of a Sarki Energy station at dusk" }}
         lead="We’re designing a station network with PMS, AGO, LPG, CNG and EV charging, plus the services that make a stop worth it. No stations are open yet."
       />
       <StationNetwork />

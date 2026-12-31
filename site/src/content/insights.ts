@@ -21,7 +21,7 @@ export const articles: Article[] = [
     date: "2026-10-12",
     title: "Why your inverter battery dies in a year",
     excerpt: "Batteries rarely fail on their own. They are killed by deep discharge, heat, and a system never sized for its load.",
-    image: { src: "/photos/project-commercial-rooftop.jpg", alt: "Solar panels on a rooftop" },
+    image: { src: "/photos/brand/install-battery-wall.jpg", alt: "Batteries and inverters installed along a wall" },
     body: [
       { type: "p", text: "Most batteries that die early were not faulty. They were asked to do more than they were built for, every night, until they gave up." },
       { type: "h2", text: "Deep discharge" },
@@ -40,6 +40,7 @@ export const articles: Article[] = [
     minutes: 5,
     date: "2026-10-05",
     title: "Lithium vs tubular: what the price tag doesn’t tell you",
+    image: { src: "/photos/brand/install-inverter-batteries.jpg", alt: "A hybrid inverter with three lithium batteries" },
     excerpt: "Tubular looks cheaper on the invoice. Work out the cost per usable kilowatt-hour over ten years and the picture flips.",
     body: [
       { type: "p", text: "Tubular lead-acid batteries cost less to buy. Lithium batteries cost less to own. The difference is in how much energy you can actually use, and for how long." },
@@ -59,7 +60,7 @@ export const articles: Article[] = [
     date: "2026-09-28",
     title: "How many panels do you actually need?",
     excerpt: "Panels are sized by energy, not by count. Here is the arithmetic an installer should do before quoting you.",
-    image: { src: "/photos/hero-solar-array.jpg", alt: "Rows of solar panels on a green field" },
+    image: { src: "/photos/brand/install-array.jpg", alt: "Rows of solar panels on a rooftop" },
     body: [
       { type: "p", text: "Ask how many panels you need and a good installer will answer with a question: what do you run, and for how long?" },
       { type: "h2", text: "Start with energy, not panels" },
@@ -76,6 +77,7 @@ export const articles: Article[] = [
     minutes: 4,
     date: "2026-09-20",
     title: "Is Band A worth the money?",
+    image: { src: "/photos/brand/engineers-switchgear.jpg", alt: "Two Sarki Energy engineers testing a switchboard" },
     excerpt: "Twenty hours of grid at a cost-reflective tariff, or a cheaper band plus a generator? The answer is arithmetic.",
     body: [
       { type: "p", text: "Band A customers pay more per unit in return for more hours of supply. Whether that saves money depends on what you would otherwise spend to cover the gaps. [confirm current tariff structure]" },
@@ -92,6 +94,7 @@ export const articles: Article[] = [
     minutes: 4,
     date: "2026-09-12",
     title: "The true cost of your generator",
+    image: { src: "/photos/brand/gas-generator.jpg", alt: "An engineer at the controls of a Sarki Energy gas generator" },
     excerpt: "Servicing, depreciation and lost hours put most generators at ₦400–700 per kWh. [confirm]",
     body: [
       { type: "p", text: "Fuel is only the visible part. Servicing, depreciation and the hours a breakdown steals all add to what each kilowatt-hour really costs." },
@@ -108,6 +111,7 @@ export const articles: Article[] = [
     minutes: 5,
     date: "2026-09-04",
     title: "How to spot a bad solar installation",
+    image: { src: "/photos/brand/install-roof-crew.jpg", alt: "Two installers on a solar roof" },
     excerpt: "Most solar disappointment is installation shortcuts, not technology. Here is what to look for.",
     body: [
       { type: "p", text: "When a solar system underperforms, the panels are rarely to blame. The shortcuts are usually in the wiring, the protection and the sizing." },

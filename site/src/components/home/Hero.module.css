@@ -1,68 +1,55 @@
-/* Over the photo every colour is fixed: the image stays dark in both themes. */
-.hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: max(600px, 92svh);
-  padding: 144px 0 var(--space-64);
-  overflow: hidden;
-  background: var(--surface-brand);
-  color: var(--ink-on-brand);
-}
+.hero { padding-top: var(--space-32); }
+.measure { container-type: inline-size; }
 
-.media { position: absolute; inset: 0; z-index: -1; }
-.photo { object-fit: cover; object-position: 66% center; } /* keeps the bridge pylon in frame on phones */
-
-/* Forest-green scrim (forest-950), heaviest where the text sits. */
-.scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(8 28 18 / 0.6) 0%, rgb(8 28 18 / 0.15) 30%, rgb(8 28 18 / 0.7) 65%, rgb(8 28 18 / 0.96) 100%);
-}
-
-.content { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-
+/* The headline is sized from the space it has, so it fills the measure at every width:
+   its longest line ("Work better" on phones, "Work better for you." from tablet) sets the divisor. */
 .title {
-  max-width: 18ch;
-  font-size: 48px;
-  line-height: 56px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
+  font-family: var(--font-display);
+  font-stretch: 62%; word-spacing: 0.06em;
+  font-weight: 800;
+  font-size: calc(100cqi / 5.2);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
+.line, .line > span { display: block; }
 
-.accent { color: var(--lime-400); }
+/* Photo set into the line, as tall as the capitals, filling what is left of it. */
+.line > span:has(.inset) { display: flex; align-items: center; gap: 0.12em; }
+.inset { position: relative; flex: 1; height: 0.7em; overflow: hidden; border-radius: var(--radius-8); background: var(--surface-subtle); }
+.inset img { object-fit: cover; }
 
-.lead { max-width: 600px; color: rgb(255 255 255 / 0.85); font-size: 16px; line-height: 24px; text-wrap: pretty; }
+.intro { display: flex; flex-direction: column; gap: var(--space-24); margin-top: var(--space-24); }
+.lead { max-width: 640px; font-size: 18px; line-height: 28px; text-wrap: pretty; }
 
-.choice { display: flex; flex-direction: column; gap: var(--space-12); width: 100%; margin-top: var(--space-16); }
-.question { color: rgb(255 255 255 / 0.85); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-.actions { display: flex; flex-direction: column; gap: var(--space-12); width: 100%; }
-.actions > * { width: 100%; }
-
-/* Entrance: headline, lead and actions rise 8px, staggered 48ms, 480ms ease-out, once. */
-.content > * { animation: rise var(--duration-480) var(--ease-out) both; }
-.content > :nth-child(2) { animation-delay: var(--motion-stagger); }
-.content > :nth-child(3) { animation-delay: calc(var(--motion-stagger) * 2); }
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(var(--motion-enter-offset)); }
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin: var(--space-32) var(--space-8) 0;
+  overflow: hidden;
+  border-radius: var(--radius-16);
+  background: var(--surface-subtle);
 }
+.photo img { object-fit: cover; object-position: 66% center; } /* keeps the engineer in frame on phones */
+
+/* Entrance: the headline block rises with every page's (globals.css); the photo follows it. */
+.photo { animation: rise var(--duration-480) var(--ease-out) calc(var(--motion-stagger) * 2) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(var(--motion-enter-offset)); } }
 
 @media (min-width: 768px) {
-  .title { font-size: 64px; line-height: 72px; letter-spacing: -0.035em; }
-  .lead { font-size: 18px; line-height: 28px; }
-  .actions { flex-direction: row; width: auto; }
-  .actions > * { width: auto; min-width: 160px; }
+  .hero { padding-top: var(--space-48); }
+  .title { font-size: calc(100cqi / 8.5); }
+  .line { display: flex; gap: 0.17em; }
+  .line > span:has(.inset) { flex: 1; }
+  .inset { border-radius: var(--radius-16); }
+  .intro { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-48); margin-top: var(--space-32); }
+  .photo { aspect-ratio: 16 / 9; margin: var(--space-48) var(--space-16) 0; border-radius: var(--radius-24); }
+  .photo img { object-position: center 20%; }
 }
 
-@media (min-width: 1024px) {
-  .hero { min-height: 720px; padding-bottom: var(--space-96); }
-  .scrim {
-    background:
-      linear-gradient(90deg, rgb(8 28 18 / 0.85) 0%, rgb(8 28 18 / 0.45) 45%, rgb(8 28 18 / 0) 75%),
-      linear-gradient(180deg, rgb(8 28 18 / 0.6) 0%, rgb(8 28 18 / 0.2) 25%, rgb(8 28 18 / 0.2) 60%, rgb(8 28 18 / 0.75) 100%);
-  }
-  .title { font-size: 80px; line-height: 80px; letter-spacing: -0.04em; }
+/* From 1360px the header shows Request a quote, so the lead stands alone and grows to match the headline. */
+@media (min-width: 1360px) {
+  .action { display: none; }
+  .lead { max-width: 720px; font-size: 24px; line-height: 32px; }
 }

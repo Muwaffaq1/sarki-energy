@@ -1,33 +1,40 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
 import { hero } from "@/content/home";
 import styles from "./Hero.module.css";
 
-/** Home hero: one full-bleed photo under a forest-green scrim, headline with "for you." in lime, and the Homes / Business choice. */
+/** Home hero: a page-wide caps headline with a photo set into it, one line of intro, then the full photo with nothing on
+ * top of it. Homes / Business lives in the header (AudienceSwitch). */
 export function Hero() {
+  const [a, b, c, d] = hero.title;
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.media} aria-hidden="true">
-        <Image src={hero.image} alt="" fill sizes="100vw" priority className={styles.photo} />
-        <div className={styles.scrim} />
-      </div>
-
-      <div className={`container ${styles.content}`}>
+      <div className="container">
+        <div className={styles.measure}>
         <h1 id="hero-title" className={styles.title}>
-          {hero.title} <span className={styles.accent}>{hero.titleAccent}</span>
+          <span className={styles.line}>
+            <span>{a} </span>
+            <span>
+              {b}{" "}
+              <span className={styles.inset} aria-hidden="true">
+                <Image src={hero.titleImage} alt="" fill sizes="320px" priority />
+              </span>{" "}
+            </span>
+          </span>
+          <span className={styles.line}>
+            <span>{c} </span>
+            <span>{d}</span>
+          </span>
         </h1>
-        <p className={styles.lead}>{hero.lead}</p>
-        <div className={styles.choice}>
-          <p className={styles.question} id="hero-question">{hero.question}</p>
-          <div className={styles.actions} role="group" aria-labelledby="hero-question">
-            {hero.choices.map((c, i) => (
-              <Button key={c.href} href={c.href} variant={i === 0 ? "accent" : "on-photo"} size="lg" iconLeft={<Icon name={c.icon} size={20} />}>
-                {c.label}
-              </Button>
-            ))}
-          </div>
         </div>
+        <div className={styles.intro}>
+          <p className={styles.lead}>{hero.lead}</p>
+          {/* The header carries this button on wide screens. */}
+          <Button href="/quote" variant="accent" size="lg" className={styles.action}>Request a quote</Button>
+        </div>
+      </div>
+      <div className={styles.photo} data-settle>
+        <Image src={hero.image} alt="A Sarki Energy engineer checking a rooftop solar installation" fill sizes="100vw" priority />
       </div>
     </section>
   );

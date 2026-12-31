@@ -1,10 +1,9 @@
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { CapabilityStatus } from "@/components/ui/Status";
 import { TextLink } from "@/components/ui/TextLink";
 import { businessIndex } from "@/content/business";
 import styles from "./BusinessLineList.module.css";
 
-/** CapabilityRow ×7 (Figma 20:280, Show status on): number, name + status + Explore, and the services as tags. */
+/** CapabilityRow (Figma 20:280): number, name + Explore, and the services as tags. */
 export function BusinessLineList() {
   return (
     <section className="section" aria-labelledby="lines-title">
@@ -17,7 +16,6 @@ export function BusinessLineList() {
               <div className={styles.head}>
                 <div className={styles.titleRow}>
                   <h3 className="heading-3">{line.title}</h3>
-                  <CapabilityStatus status={line.status} />
                 </div>
                 <TextLink href={line.href}>Explore</TextLink>
               </div>

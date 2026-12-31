@@ -1,16 +1,6 @@
 import type { ReactNode } from "react";
-import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
-import { WhatsAppButton } from "./WhatsAppButton";
 
-/** Inner-page frame: solid header, main content, footer and the floating WhatsApp button. */
-export function PageShell({ children, whatsapp = true }: { children: ReactNode; whatsapp?: boolean }) {
-  return (
-    <>
-      <SiteHeader />
-      <main id="main">{children}</main>
-      <SiteFooter />
-      {whatsapp ? <WhatsAppButton /> : null}
-    </>
-  );
+/** Inner-page frame. The header, footer and WhatsApp button live in the root layout, so they persist between pages. */
+export function PageShell({ children }: { children: ReactNode }) {
+  return <main id="main">{children}</main>;
 }

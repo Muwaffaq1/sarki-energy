@@ -5,9 +5,9 @@ import { businessLines } from "./home";
 export const businessHero = {
   eyebrow: "Our business",
   title: "Five businesses across the energy value chain.",
-  lead: "Some run today; others are being built. Every line is labelled, so you know which is which.",
+  lead: "Supply, power, engineering, infrastructure and haulage, from one accountable team.",
+  image: { src: "/photos/brand/battery-container.jpg", alt: "Engineers beside a black Sarki Energy container at a loading depot" },
 };
 
 export const businessIndex = [...businessLines]
-  .sort((a, b) => Number(a.status === "in-development") - Number(b.status === "in-development"))
   .map((line) => ({ ...line, tags: line.services.split(" · ") }));

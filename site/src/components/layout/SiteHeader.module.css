@@ -1,66 +1,27 @@
-/* Overlay header: white over the hero photo. Solid (data-solid) while a mega menu is open.
-   The full nav needs about 1200px; narrower screens use the menu button and drawer. */
+/* Solid bar on every page: it takes its own space and stays at the top while scrolling.
+   The full nav needs about 1280px; narrower screens use the menu button and drawer. */
 .header {
-  position: absolute;
+  position: sticky;
   z-index: 30;
-  inset: 0 0 auto;
-  color: var(--neutral-0);
-  transition: background-color var(--duration-240) var(--ease-out), color var(--duration-240) var(--ease-out);
-}
-
-/* Inner pages: the header takes its own space and stays at the top while scrolling. */
-.solid { position: sticky; top: 0; }
-
-.header[data-solid="true"] {
+  top: 0;
   background: var(--surface);
   color: var(--ink);
   border-bottom: var(--border-1) solid var(--line);
+  /* Same left and right edges as .container, so the logo and buttons line up with the page. */
+  --edge: max(var(--gutter), calc((100% - var(--content-max)) / 2));
 }
 
-/* Utility row: Homes | Business switch on the left, contact on the right (desktop). */
-.utility {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-16);
-  padding: var(--space-8) var(--gutter) 0;
-}
-.switch {
-  display: inline-flex;
-  padding: 2px;
-  border: var(--border-1) solid rgb(255 255 255 / 0.28);
-  border-radius: var(--radius-full);
-}
-[data-solid="true"] .switch { border-color: var(--line); background: var(--surface-subtle); }
-.switchItem {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 var(--space-16);
-  border-radius: var(--radius-full);
-  color: rgb(255 255 255 / 0.88);
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  transition: color var(--duration-120) var(--ease-hover), background-color var(--duration-120) var(--ease-hover);
-}
-[data-solid="true"] .switchItem { color: var(--ink-muted); }
-.switchItem[aria-current="page"],
-[data-solid="true"] .switchItem[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
-@media (hover: hover) and (pointer: fine) {
-  .switchItem:not([aria-current="page"]):hover { color: var(--neutral-0); background: rgb(255 255 255 / 0.12); }
-  [data-solid="true"] .switchItem:not([aria-current="page"]):hover { color: var(--ink); background: var(--surface); }
-}
-.utilityContact { display: none; gap: var(--space-24); font-size: 13px; line-height: 16px; opacity: 0.8; }
-@media (min-width: 768px) { .utilityContact { display: flex; } }
+/* Utility row: contact links, tablet and up. */
+.utility { display: none; padding: var(--space-8) var(--edge) 0; }
+.utilityContact { display: flex; gap: var(--space-24); font-size: 13px; line-height: 16px; opacity: 0.8; }
+@media (min-width: 768px) { .utility { display: flex; justify-content: flex-end; } }
 
 .bar {
   display: flex;
   align-items: center;
   gap: var(--space-32);
-  height: calc(var(--control-md) + var(--space-16) * 2);
-  padding-inline: var(--gutter);
+  height: 72px;
+  padding-inline: var(--edge);
 }
 
 .brand {
@@ -78,6 +39,7 @@
 .nav { display: none; }
 
 .navItem {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-4);
@@ -87,18 +49,32 @@
   border: 0;
   border-radius: var(--radius-full);
   background: transparent;
-  color: rgb(255 255 255 / 0.88);
+  color: var(--ink);
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--duration-120) var(--ease-hover), background-color var(--duration-120) var(--ease-hover);
 }
 
-[data-solid="true"] .navItem { color: var(--ink); }
 .navItem[aria-expanded="true"] { background: var(--surface-subtle); }
+
+/* Where you are: a short bar under the section name. */
+.navItem::after {
+  content: "";
+  position: absolute;
+  left: var(--space-12);
+  right: var(--space-12);
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-240) var(--ease-out);
+}
+.navItem[data-current]::after { transform: none; }
 
 .caret { transition: transform var(--duration-240) var(--ease-out); }
 [aria-expanded="true"] > .caret { transform: rotate(180deg); }
@@ -117,54 +93,91 @@
   background: transparent;
   color: inherit;
   cursor: pointer;
+  transition: background-color var(--duration-120) var(--ease-hover), transform var(--duration-160) var(--ease-out);
 }
+.iconButton:active { transform: scale(var(--motion-press-scale)); }
+
+/* Pulls the icon itself, not its tap area, onto the page edge. */
+.menuButton { margin-right: calc(var(--space-12) * -1); }
 
 .desktopOnly { display: none; }
 
-@media (hover: hover) and (pointer: fine) {
-  .navItem:hover { color: var(--neutral-0); background: rgb(255 255 255 / 0.1); }
-  [data-solid="true"] .navItem:hover { color: var(--ink); background: var(--surface-subtle); }
-  .iconButton:hover { background: rgb(255 255 255 / 0.1); }
-  [data-solid="true"] .iconButton:hover { background: var(--surface-subtle); }
+/* Phones: the mark stands for the name, and search moves into the menu, so Homes / Business stays in the bar. */
+@media (max-width: 599px) {
+  .bar { gap: var(--space-8); }
+  .brand span { display: none; }
+  .actions, .drawerTop { gap: var(--space-4); }
+  .actions > :first-child, .drawerTop > :nth-child(2) { margin-right: var(--space-4); }
+  .actions .search { display: none; }
 }
 
-@media (min-width: 1200px) {
-  .bar { height: auto; padding: var(--space-32) var(--space-64) var(--space-12); gap: var(--space-24); }
-  .overlay[data-solid="true"] .bar { padding-bottom: var(--space-16); }
-  .solid .bar { height: 72px; padding-block: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .navItem:hover, .iconButton:hover { background: var(--surface-subtle); }
+}
+@media (min-width: 1280px) {
+  .bar { gap: var(--space-24); }
   .brand { margin-right: var(--space-8); }
   .nav { display: flex; flex: 1; align-items: center; gap: var(--space-4); }
-  .desktopOnly { display: inline-flex; }
   .menuButton { display: none; }
   .actions > .iconButton { width: var(--control-md); height: var(--control-md); }
 }
 
-/* ── Mega menu panel (Figma MegaMenu 73:836) ── */
+/* Request a quote joins the bar once it fits inside the page edges; until then the home hero carries it. */
+@media (min-width: 1360px) { .desktopOnly { display: inline-flex; } }
+
+/* ── Mega menu (Figma MegaMenu 73:836) ──
+   One sheet hangs under the bar, over the page. Opening: the sheet fades and its content drops 8px into place.
+   Switching: the sheet stays and resizes while the new menu fades in. Closing: a quicker fade. */
+.sheet {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - 100%);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border-bottom: var(--border-1) solid var(--line);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--duration-120) var(--ease-out), visibility 0s var(--duration-120);
+}
+.sheet[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--duration-160) var(--ease-out), visibility 0s;
+}
+.sheet[data-switching="true"] { transition: height var(--duration-240) var(--ease-out); }
+
 .panel {
+  position: absolute;
+  inset: 0 0 auto;
   display: flex;
   gap: var(--space-48);
-  padding: var(--space-32) var(--space-64) var(--space-48);
-  background: var(--surface);
+  padding: var(--space-32) var(--edge) var(--space-48);
   color: var(--ink);
-  border-top: var(--border-1) solid var(--line);
-  box-shadow: var(--shadow-lg);
-  animation: panel-in var(--duration-240) var(--ease-out);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(var(--motion-enter-offset) * -1));
+}
+/* The last menu stays drawn while the sheet fades out. */
+.panel[data-shown="true"] { opacity: 1; visibility: inherit; }
+.sheet[data-open="true"] .panel[data-shown="true"] {
+  transform: none;
+  transition: opacity var(--duration-240) var(--ease-out), transform var(--duration-240) var(--ease-out);
 }
 
-.panel[hidden] { display: none; }
-
-@keyframes panel-in {
-  from { opacity: 0; transform: translateY(calc(var(--motion-enter-offset) * -1)); }
+@media (max-width: 1279px) {
+  .sheet { display: none; }
 }
 
-@media (max-width: 1199px) {
-  .panel { display: none; }
-}
-
-.intro { display: flex; flex: none; flex-direction: column; gap: var(--space-12); width: 256px; padding-top: var(--space-12); }
+.intro { display: flex; flex: none; flex-direction: column; gap: var(--space-12); width: 256px; }
 .introOverline { color: var(--accent-text); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.introTitle { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
-.introLead { color: var(--ink-muted); font-size: 14px; line-height: 20px; letter-spacing: 0.005em; }
+.introTitle { font-size: 32px; line-height: 32px; font-family: var(--font-display); font-stretch: 62%; word-spacing: 0.06em; font-weight: 700; letter-spacing: -0.005em; text-transform: uppercase; text-wrap: balance; }
+.introLead { color: var(--ink-muted); font-size: 14px; line-height: 20px; letter-spacing: 0.01em; }
 .introLinks { display: flex; flex-direction: column; gap: var(--space-12); padding-top: var(--space-12); }
 
 .arrowLink {
@@ -174,7 +187,7 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.01em;
 }
 
 .columns { display: flex; flex: 1; gap: var(--space-24); min-width: 0; }
@@ -202,7 +215,7 @@
 }
 
 .itemTitle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); font-size: 16px; line-height: 24px; font-weight: 500; }
-.itemText { color: var(--ink-muted); font-size: 14px; line-height: 20px; letter-spacing: 0.005em; }
+.itemText { color: var(--ink-muted); font-size: 14px; line-height: 20px; letter-spacing: 0.01em; }
 
 .feature {
   display: flex;
@@ -219,18 +232,22 @@
 }
 
 .featureOverline { color: var(--ink-inverse-muted); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.featureTitle { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
-.featureBody { color: var(--ink-inverse-muted); font-size: 14px; line-height: 20px; letter-spacing: 0.005em; }
+.featureTitle { font-size: 32px; line-height: 32px; font-family: var(--font-display); font-stretch: 62%; word-spacing: 0.06em; font-weight: 700; letter-spacing: -0.005em; text-transform: uppercase; }
+.featureBody { color: var(--ink-inverse-muted); font-size: 14px; line-height: 20px; letter-spacing: 0.01em; }
 .featureLink { padding: var(--space-4) var(--space-8); margin-left: calc(var(--space-8) * -1); }
 
 @media (hover: hover) and (pointer: fine) {
   .item:hover { background: var(--surface-subtle); }
   .arrowLink svg { transition: transform var(--duration-160) var(--ease-out); }
-  .arrowLink:hover svg { transform: translateX(4px); }
+  .arrowLink:hover svg { transform: translateX(var(--motion-nudge)); }
 }
 
-/* Narrow desktops: drop the fixed column widths so three columns plus the feature card fit. */
-@media (max-width: 1279px) {
+/* Narrow desktops: tighter nav, and no fixed column widths, so everything fits. */
+@media (max-width: 1439px) {
+  .navItem { padding-inline: var(--space-8); }
+  .navItem::after { inset-inline: var(--space-8); }
+}
+@media (max-width: 1359px) {
   .panel { gap: var(--space-32); }
   .intro { width: 220px; }
   .column, .feature { width: auto; flex: 1; }
@@ -247,73 +264,81 @@
   color: var(--ink);
   overflow-y: auto;
   overscroll-behavior: contain;
-  animation: drawer-in var(--duration-320) var(--ease-drawer);
+  clip-path: inset(0 0 100%);
+  visibility: hidden;
+  transition: clip-path var(--duration-240) var(--ease-out), visibility 0s var(--duration-240);
+}
+.drawer[data-open="true"] {
+  clip-path: inset(0);
+  visibility: visible;
+  transition: clip-path var(--duration-480) var(--ease-drawer), visibility 0s;
 }
 
-.drawer[hidden] { display: none; }
-
-@keyframes drawer-in {
-  from { opacity: 0; transform: translateY(var(--motion-enter-offset)); }
+/* Rows follow the edge down once; they leave with the drawer, not one by one. */
+.drawerRow { opacity: 0; transform: translateY(calc(var(--motion-enter-offset) * -1)); transition: opacity 0s var(--duration-240), transform 0s var(--duration-240); }
+.drawer[data-open="true"] .drawerRow {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--duration-320) var(--ease-out), transform var(--duration-320) var(--ease-out);
+  transition-delay: calc(80ms + var(--i) * 30ms);
 }
 
-@media (min-width: 1200px) {
+@media (prefers-reduced-motion: reduce) {
+  .drawer, .drawer[data-open="true"] { clip-path: none; transition-property: opacity, visibility; }
+  .drawer { opacity: 0; }
+  .drawer[data-open="true"] { opacity: 1; }
+  .drawer[data-open="true"] .drawerRow { transition-delay: 0s; }
+}
+
+@media (min-width: 1280px) {
   .drawer { display: none; }
 }
 
+/* Same height, logo and edges as the header, so nothing jumps when it opens. */
 .drawerTop {
   position: sticky;
   top: 0;
   z-index: 1;
   display: flex;
+  flex: none;
   align-items: center;
-  gap: var(--space-8);
-  height: 64px;
+  gap: var(--space-12);
+  height: 72px;
   padding-inline: var(--gutter);
   border-bottom: var(--border-1) solid var(--line);
   background: var(--surface);
 }
+.drawerTop .brand { margin-right: auto; }
 
-.drawerBrand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; font-size: 16px; line-height: 24px; font-weight: 500; }
-
-.drawerIcon {
-  display: grid;
-  place-items: center;
-  width: var(--control-md);
-  height: var(--control-md);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.drawerNav { padding-inline: var(--gutter); }
-
+.drawerNav { padding: var(--space-8) var(--gutter); }
 .drawerRow { border-bottom: var(--border-1) solid var(--line); }
 
+/* Section names in the headline face; the caret sits on the same edge as the close button. */
 .drawerSection {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 56px;
+  min-height: 64px;
   margin: 0;
-  padding: var(--space-16) 0;
+  padding: var(--space-12) 0;
   border: 0;
   background: transparent;
   color: var(--ink);
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
+  font-size: 40px;
+  line-height: 40px;
+  font-family: var(--font-display); font-stretch: 62%; word-spacing: 0.06em; font-weight: 700; letter-spacing: -0.005em; text-transform: uppercase;
   text-align: left;
   cursor: pointer;
 }
 
-.drawerItems { display: flex; flex-direction: column; padding: 0 0 var(--space-16) var(--space-12); }
-.drawerItems[hidden] { display: none; }
+.drawerSection[aria-current], .drawerSection[data-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* Sections fold open and shut to the height of their links. */
+.fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--duration-240) var(--ease-out), visibility 0s var(--duration-240); }
+.fold[data-open="true"] { grid-template-rows: 1fr; visibility: inherit; transition: grid-template-rows var(--duration-320) var(--ease-out), visibility 0s; }
+.drawerItems { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.drawerItems > li:last-child { padding-bottom: var(--space-16); }
 
 .drawerItems a {
   display: flex;
@@ -322,10 +347,10 @@
   gap: var(--space-8);
   min-height: 48px;
   padding-block: var(--space-12);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 24px;
 }
 
-.drawerActions { display: flex; flex-direction: column; gap: var(--space-12); margin-top: auto; padding: var(--space-24) var(--gutter) calc(var(--space-24) + env(safe-area-inset-bottom, 0px)); }
+.drawerActions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); margin-top: auto; padding: var(--space-24) var(--gutter) calc(var(--space-24) + env(safe-area-inset-bottom, 0px)); }
 
-.drawerContact { margin-top: var(--space-12); color: var(--ink-muted); font-size: 14px; line-height: 20px; }
+.drawerContact { display: flex; flex-wrap: wrap; grid-column: 1 / -1; justify-content: space-between; gap: var(--space-8) var(--space-16); margin-top: var(--space-4); color: var(--ink-muted); font-size: 14px; line-height: 20px; }

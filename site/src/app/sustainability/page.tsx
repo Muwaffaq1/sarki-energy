@@ -21,7 +21,7 @@ export default function SustainabilityPage() {
         eyebrow="Sustainability"
         title="Measured by what we install, not what we promise."
         lead="Our impact comes from the work itself: cleaner cooking fuel, gas for transport, solar before generators, and audits that cut waste before anyone buys new equipment."
-        image={{ src: "/photos/hero-solar-array.jpg", alt: "Rows of solar panels on a green field" }}
+        image={{ src: "/photos/brand/ev-station.jpg", alt: "Rows of solar panels on a green field" }}
       />
       <section className="section section--subtle" aria-labelledby="how-title">
         <div className="container">

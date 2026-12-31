@@ -6,7 +6,7 @@ import styles from "./not-found.module.css";
 // Figma Templates → 20 Not found (30:5539). Copy from the copy deck: light, then useful.
 export default function NotFound() {
   return (
-    <PageShell whatsapp={false}>
+    <PageShell>
       <section className={`section ${styles.wrap}`} aria-labelledby="nf-title">
         <div className={`container ${styles.inner}`}>
           <p className="overline" style={{ color: "var(--ink-muted)" }}>404</p>

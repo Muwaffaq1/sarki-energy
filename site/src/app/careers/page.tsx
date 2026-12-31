@@ -22,7 +22,7 @@ const vacancies: { title: string; location: string; type: string; href: string }
 export default function CareersPage() {
   return (
     <PageShell>
-      <PageHero eyebrow="Careers" title="Build energy infrastructure with us." lead="Engineers, installers, supply and operations people who like work they can stand behind." />
+      <PageHero image={{ src: "/photos/brand/engineers-switchgear.jpg", alt: "Two Sarki Energy engineers testing a switchboard" }} eyebrow="Careers" title="Build energy infrastructure with us." lead="Engineers, installers, supply and operations people who like work they can stand behind." />
       <section className="section section--subtle" aria-labelledby="values-title">
         <div className="container">
           <SectionHeader id="values-title" eyebrow="How we work" title="What we expect of each other." />

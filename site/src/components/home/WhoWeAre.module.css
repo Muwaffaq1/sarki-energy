@@ -19,7 +19,7 @@
 .photo img { object-fit: cover; }
 
 @media (max-width: 767px) {
-  .title { font-size: 32px; line-height: 40px; letter-spacing: -0.02em; }
+  .title { font-size: 40px; line-height: 40px; }
   .body { font-size: 16px; line-height: 24px; }
   .photo { aspect-ratio: 4 / 3; }
 }

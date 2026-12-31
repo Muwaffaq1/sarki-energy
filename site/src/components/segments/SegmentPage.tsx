@@ -7,7 +7,7 @@ import { NumberedPoints } from "@/components/ui/NumberedPoints";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { contact } from "@/content/home";
-import { offerings, type Segment } from "@/content/industries";
+import { offerings, segmentImage, type Segment } from "@/content/industries";
 import styles from "./SegmentPage.module.css";
 
 /**
@@ -23,6 +23,7 @@ export function SegmentPage({ segment, parent }: { segment: Segment; parent: { l
         eyebrow={segment.title}
         title={segment.hero.title}
         lead={segment.hero.lead}
+        image={segmentImage(segment.slug)}
         actions={
           <>
             <Button href="/quote" variant="accent" size="lg" iconRight={<ArrowRight size={20} aria-hidden="true" />}>

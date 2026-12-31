@@ -11,7 +11,7 @@ export function CartLink({ className, onClick }: { className?: string; onClick?:
   return (
     <Link href="/cart" className={`${className ?? ""} ${styles.link}`} aria-label={count ? `Cart, ${count} item${count === 1 ? "" : "s"}` : "Cart"} onClick={onClick}>
       <ShoppingBag size={20} aria-hidden="true" />
-      {count ? <span className={styles.badge} aria-hidden="true">{count > 9 ? "9+" : count}</span> : null}
+      {count ? <span key={count} className={styles.badge} aria-hidden="true">{count > 9 ? "9+" : count}</span> : null}
     </Link>
   );
 }

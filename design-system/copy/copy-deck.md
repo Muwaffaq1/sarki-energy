@@ -95,4 +95,4 @@ The live site's best lines set the voice: "Measure first. Then spend.", "Fuel th
 | Sustainability | Measured by what we install, not what we promise. · Cleaner cooking · Gas for transport · Solar before generators · Efficiency first |
 | Closing CTA | Tell us what you need. We'll come back with numbers. · Request a quote · Talk to us |
 
-Statuses shown as **Available now**: supply & trading, gas, power & renewables, engineering & EPC. **In development**: infrastructure, logistics, technology, station network, SEnergy. All `[confirm with Sarki]`.
+Statuses shown as **Available now**: supply & trading, gas, power & renewables, engineering & EPC, infrastructure, logistics (Sarki, 31 Dec 2026). **In development**: technology, station network, SEnergy. All `[confirm with Sarki]`.

@@ -1,7 +1,7 @@
 .grid { display: grid; gap: var(--space-32); }
 .item { display: flex; flex-direction: column; gap: var(--space-12); }
 
-.number { color: var(--accent); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.005em; }
+.number { color: var(--accent-text-inverse); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.01em; }
 .text { color: var(--ink-inverse-muted); }
 
 @media (min-width: 768px) {

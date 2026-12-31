@@ -1,11 +1,10 @@
 import Image from "next/image";
-import { User } from "@phosphor-icons/react/dist/ssr";
 import { BenefitGrid } from "@/components/ui/BenefitGrid";
 import { PageHero } from "@/components/ui/PageHero";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Statements } from "@/components/ui/Statements";
-import { aboutHero, leaders, lifecycle, statements, values } from "@/content/about";
+import { aboutHero, ceoNote, lifecycle, statements, values } from "@/content/about";
 import styles from "./AboutSections.module.css";
 
 // Section ids are the anchors the About mega menu links to (content/navigation.ts).
@@ -33,37 +32,33 @@ export function Lifecycle() {
   return (
     <section id="lifecycle" className="section section--subtle" aria-labelledby="lifecycle-title">
       <div className="container">
-        <SectionHeader id="lifecycle-title" eyebrow="Lifecycle" title="One partner from first study to long-term operation." />
+        <SectionHeader id="lifecycle-title" eyebrow="Approach to projects" title="From site to switch-on." lead="Every project follows the same disciplined path from first assessment to long-term performance. Four stages keep technical risk low, costs transparent and delivery on schedule." />
         <ProcessSteps steps={lifecycle} />
       </div>
     </section>
   );
 }
 
-/** PersonCard (Figma 21:388). Real portraits only; until they arrive the slot briefs the shot. */
-export function Leadership() {
+/** The CEO's note from the company profile, beside their portrait. */
+export function CeoNote() {
   return (
-    <section id="leadership" className="section" aria-labelledby="leadership-title">
-      <div className="container">
-        <SectionHeader id="leadership-title" eyebrow="Leadership" title="The people accountable for the work." />
-        <ul className={styles.people}>
-          {leaders.map((person, i) => (
-            <li key={i} className={styles.person}>
-              <div className={styles.portrait}>
-                {person.portrait ? (
-                  <Image src={person.portrait} alt={person.name} fill sizes="(min-width: 1024px) 300px, 50vw" />
-                ) : (
-                  <>
-                    <User size={32} aria-hidden="true" />
-                    <span className="caption">Portrait, plain background</span>
-                  </>
-                )}
-              </div>
-              <h3 className="heading-5">{person.name}</h3>
-              <p className={styles.role}>{person.role}</p>
-            </li>
-          ))}
-        </ul>
+    <section id="leadership" className="section" aria-labelledby="ceo-title">
+      <div className={`container ${styles.note}`}>
+        <div className={styles.portrait}>
+          <Image src={ceoNote.portrait} alt={`${ceoNote.name}, ${ceoNote.role} of Sarki Energy`} fill sizes="(min-width: 1024px) 440px, 100vw" />
+        </div>
+        <div>
+          <SectionHeader id="ceo-title" eyebrow="A note from our CEO" title={ceoNote.title} />
+          <div className={styles.letter}>
+            <p className={styles.opening}>{ceoNote.opening}</p>
+            {ceoNote.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+            <p>{ceoNote.signOff}</p>
+            <p className={styles.signature}>
+              <span className="heading-5">{ceoNote.name}</span>
+              <span className={styles.role}>{ceoNote.role}, Sarki Energy Limited</span>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

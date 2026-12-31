@@ -1,16 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@/components/ui/Icon";
 import { formatNaira, type StoreProduct } from "@/content/store";
 import { AddToCart } from "./AddToCart";
 import styles from "./Store.module.css";
 
-/** Store card: an icon tile until product photos arrive, then name, summary, price and Add to cart. */
+/** Store card: product photo, then name, summary, price and Add to cart. */
 export function ProductCard({ product, headingLevel = "h3" }: { product: StoreProduct; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
     <article className={styles.card}>
       <Link href={`/store/${product.slug}`} className={styles.cardMedia} tabIndex={-1} aria-hidden="true">
-        <Icon name={product.icon} size={48} />
+        <Image src={product.image.src} alt="" fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" />
       </Link>
       <div className={styles.cardBody}>
         <p className={styles.group}>{product.group}</p>

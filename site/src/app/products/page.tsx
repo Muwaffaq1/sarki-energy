@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { EnergyProducts } from "@/components/home/EnergyProducts";
 import { CTABand } from "@/components/layout/CTABand";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
@@ -22,7 +19,6 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <>
-      <SiteHeader />
       <main id="main">
         <PageHero
           {...productsHero}
@@ -47,8 +43,6 @@ export default function ProductsPage() {
           text="Send us your parts list or fuel schedule. We quote bulk and project supply."
         />
       </main>
-      <SiteFooter />
-      <WhatsAppButton />
     </>
   );
 }

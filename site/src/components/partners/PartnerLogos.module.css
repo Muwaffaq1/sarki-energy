@@ -1,0 +1,12 @@
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
+.tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-16);
+  border: var(--border-1) solid var(--line);
+  border-radius: var(--radius-16);
+  background: var(--neutral-0);
+}
+.tile img { width: auto; max-width: min(100%, 160px); height: auto; max-height: 64px; object-fit: contain; }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-16); } }

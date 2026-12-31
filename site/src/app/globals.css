@@ -1,12 +1,21 @@
+/* Tokens and text styles (.heading-1 and friends) sit in a layer, so a component's own size always wins, whatever order
+   the build loads the stylesheets in. Without it, production showed every section title at 48px. */
+@import "../styles/tokens.css" layer(base);
+
 /* Site-wide base styles. Every value comes from styles/tokens.css (synced from the design system). */
 
 :root {
-  /* next/font exposes Host Grotesk as --font-host; the token stack keeps its fallbacks. */
-  --font-sans: var(--font-host), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* next/font exposes Archivo as --font-archivo; the token stacks keep their fallbacks. */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-archivo), "Archivo Narrow", "Arial Narrow", ui-sans-serif, sans-serif;
   --gutter: var(--space-16);
   --section-y: var(--space-48);
   --content-max: 1248px;
+  /* Hover: arrows step 4px, photos grow 3%. Both stop under reduced motion. */
+  --motion-nudge: 4px;
+  --motion-zoom: 1.03;
 }
+@media (prefers-reduced-motion: reduce) { :root { --motion-nudge: 0px; --motion-zoom: 1; } }
 
 @media (min-width: 768px) {
   :root { --gutter: var(--space-32); --section-y: var(--space-64); }
@@ -16,41 +25,46 @@
   :root { --gutter: var(--space-96); --section-y: var(--space-96); }
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
+@layer base {
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 96px; } /* clears the sticky header */
 
-body {
-  margin: 0;
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 24px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  img, svg { display: block; }
 }
-
-h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; }
-img, svg { display: block; }
 
 :focus-visible { outline: var(--border-2) solid var(--focus-ring); outline-offset: 2px; }
 
-.container {
-  width: 100%;
-  max-width: calc(var(--content-max) + var(--gutter) * 2);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
+@layer base {
+  .container {
+    width: 100%;
+    max-width: calc(var(--content-max) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
 
-.section { padding-block: var(--section-y); }
-.section--subtle { background: var(--surface-subtle); }
-.section--inverse { background: var(--surface-inverse); color: var(--ink-inverse); }
+  .section { padding-block: var(--section-y); }
+  .section--subtle { background: var(--surface-subtle); }
+  .section--inverse { background: var(--surface-inverse); color: var(--ink-inverse); }
+}
 
 .visually-hidden {
   position: absolute !important;
@@ -68,8 +82,8 @@ img, svg { display: block; }
 }
 .skip-link:focus-visible { transform: none; }
 
-/* Brand scope (hybrid direction, 2026-11-24): deep forest green bands with lime accents.
-   Remaps the semantic tokens inside, so every existing component reads correctly on dark green
+/* Brand scope (charcoal since 2026-12-31, matching Sarki's livery and app): dark bands with lime accents.
+   Remaps the semantic tokens inside, so every existing component reads correctly on charcoal
    in both themes without a separate "brand" variant. */
 .brand {
   --surface: var(--surface-brand);
@@ -84,9 +98,30 @@ img, svg { display: block; }
   --line-strong: var(--line-brand-strong);
   --line-inverse: var(--line-brand);
   --accent-text: var(--accent-text-on-brand);
+  --accent-text-inverse: var(--lime-800);
   --accent-soft: var(--lime-950);
   --focus-ring: var(--ink-on-brand);
   background: var(--surface-brand);
   color: var(--ink-on-brand);
 }
 
+
+/* ── Motion shared by every page ── */
+
+/* A new page: its opening block rises 8px into place, once. Header and footer stay still. */
+#main > .container:first-child,
+#main > :first-child > .container { animation: page-in var(--duration-320) var(--ease-out) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(var(--motion-enter-offset)); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Links to a section on the same page glide there; changing page still starts at the top at once. */
+  html { scroll-behavior: smooth; }
+
+  /* Photos settle from 108% to their real size as they scroll in. Tied to the scroll, so it never plays late,
+     and nothing is hidden where the browser doesn't support it. */
+  @supports (animation-timeline: view()) {
+    [data-settle] { view-timeline: --photo block; }
+    [data-settle] img { animation: photo-settle linear both; animation-timeline: --photo; animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes photo-settle { from { scale: 1.08; } to { scale: 1; } }

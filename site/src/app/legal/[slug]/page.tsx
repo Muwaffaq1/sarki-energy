@@ -23,8 +23,8 @@ export default async function PolicyPage({ params }: Params) {
   const p = getPolicy((await params).slug);
   if (!p) notFound();
   return (
-    <PageShell whatsapp={false}>
-      <PageHero eyebrow={`Last updated ${formatDate(p.updated)}`} title={p.title} lead={p.intro} />
+    <PageShell>
+      <PageHero eyebrow={`Last updated ${formatDate(p.updated)}`} title={p.title} current={p.title} lead={p.intro} />
       <section className="section" style={{ paddingTop: 0 }} aria-label={p.title}>
         <div className={`container ${styles.layout}`}>
           <nav aria-label="On this page" className={styles.toc}>

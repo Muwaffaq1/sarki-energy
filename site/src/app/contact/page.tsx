@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <PageShell>
-      <PageHero eyebrow="Contact" title="Talk to us." lead="Call, WhatsApp or email, or send a message below. For prices, Request a quote is the quickest way to get numbers." />
+      <PageHero image={{ src: "/photos/brand/engineers-inverter-room.jpg", alt: "Two Sarki Energy engineers checking an inverter room" }} eyebrow="Contact" title="Talk to us." lead="Call, WhatsApp or email, or send a message below. For prices, Request a quote is the quickest way to get numbers." />
       <FormLayout
         label="Contact form"
         form={<EnquiryForm kind="contact" />}

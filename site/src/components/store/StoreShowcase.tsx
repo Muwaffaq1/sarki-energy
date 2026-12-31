@@ -26,11 +26,9 @@ export function StoreShowcase({
     <section id={id} className={`section ${styles.section}`} aria-labelledby={`${id}-title`}>
       <div className="container">
         <div className={styles.head}>
-          <div>
-            <h2 id={`${id}-title`} className="heading-1">{title}</h2>
-            <p className={styles.text}>{text}</p>
-          </div>
-          <Button href={href} variant="accent" size="lg" iconRight={<ArrowRight size={20} aria-hidden="true" />}>Visit the store</Button>
+          <h2 id={`${id}-title`} className={`heading-1 ${styles.title}`}>{title}</h2>
+          <p className={styles.text}>{text}</p>
+          <Button href={href} variant="secondary" size="lg" iconRight={<ArrowRight size={20} aria-hidden="true" />}>Visit the store</Button>
         </div>
         <div className={styles.grid}>
           {products.map((p) => <ProductCard key={p.slug} product={p} />)}

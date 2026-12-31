@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { EnvelopeSimple, Phone } from "@phosphor-icons/react/dist/ssr";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { QuoteForm } from "@/components/quote/QuoteForm";
 import { PageHero } from "@/components/ui/PageHero";
 import { contact } from "@/content/home";
@@ -25,7 +23,6 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
   const prefill = prefillFromParams(await searchParams);
   return (
     <>
-      <SiteHeader />
       <main id="main">
         <PageHero
           eyebrow="Request a quote"
@@ -60,7 +57,6 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
           </div>
         </section>
       </main>
-      <SiteFooter />
     </>
   );
 }

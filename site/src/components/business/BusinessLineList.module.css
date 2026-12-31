@@ -8,7 +8,7 @@
   border-top: var(--border-1) solid var(--line);
 }
 
-.number { color: var(--accent-text); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.005em; padding-top: 6px; }
+.number { color: var(--accent-text); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.01em; padding-top: 6px; }
 
 .head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); }
 
@@ -22,11 +22,11 @@
   background: var(--surface-subtle);
   font-size: 14px;
   line-height: 20px;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.01em;
 }
 
 @media (max-width: 767px) {
-  .titleRow h3 { font-size: 20px; line-height: 28px; letter-spacing: -0.01em; }
+  .titleRow h3 { font-size: 20px; line-height: 28px; letter-spacing: -0.005em; }
 }
 
 /* Desktop: number · name (400px) · tags, as in Figma. */

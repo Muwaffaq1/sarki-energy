@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { CaretRight, Check } from "@phosphor-icons/react/dist/ssr";
+import { Check } from "@phosphor-icons/react/dist/ssr";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PageShell } from "@/components/layout/PageShell";
 import { AddToCart } from "@/components/store/AddToCart";
 import { ProductCard } from "@/components/store/ProductCard";
 import styles from "@/components/store/Store.module.css";
-import { Icon } from "@/components/ui/Icon";
 import { formatNaira, getStoreProduct, storeProducts } from "@/content/store";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -32,16 +32,10 @@ export default async function StoreProductPage({ params }: Params) {
       <section className="section" aria-labelledby="page-title">
         <div className={`container ${styles.detail}`}>
           <div className={styles.detailMedia}>
-            <Icon name={product.icon} size={96} />
+            <Image src={product.image.src} alt={product.image.alt} fill priority sizes="(min-width: 1024px) 592px, 100vw" />
           </div>
           <div className={styles.detailText}>
-            <nav aria-label="Breadcrumb">
-              <ol className={styles.crumbs}>
-                <li><Link href="/store">Store</Link><CaretRight size={12} aria-hidden="true" /></li>
-                <li><Link href={`/store?for=${product.audience}`}>{audienceLabel}</Link><CaretRight size={12} aria-hidden="true" /></li>
-                <li aria-current="page">{product.name}</li>
-              </ol>
-            </nav>
+            <Breadcrumbs items={[{ label: "Store", href: "/store" }, { label: audienceLabel, href: `/store?for=${product.audience}` }]} current={product.name} />
             <p className={styles.group}>{product.group}</p>
             <h1 id="page-title" className="heading-1">{product.name}</h1>
             <p className="body-lg" style={{ color: "var(--ink-muted)" }}>{product.summary}</p>

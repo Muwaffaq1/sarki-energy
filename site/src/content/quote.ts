@@ -68,6 +68,31 @@ export const services: Service[] = [
     ],
   },
   {
+    id: "infrastructure",
+    label: "Energy infrastructure",
+    icon: "warehouse",
+    detailsTitle: "Project details",
+    fields: [
+      { name: "projectType", label: "What do you want to build?", type: "choice", options: ["Mini-grid", "CNG station", "Fuel station", "Power plant (IPP)", "Depot"], required: true },
+      siteLocation,
+      { name: "scope", label: "Describe the project", type: "textarea", placeholder: "Size or capacity, who it serves and anything already designed", required: true },
+    ],
+  },
+  {
+    id: "logistics",
+    label: "Logistics & haulage",
+    icon: "truck",
+    detailsTitle: "Haulage details",
+    fields: [
+      { name: "product", label: "Product", type: "choice", options: ["PMS (petrol)", "AGO (diesel)", "LPG", "CNG", "Other"], required: true },
+      { name: "pickup", label: "Loading point", type: "text", placeholder: "Depot or city", required: true, half: true },
+      delivery,
+      { name: "quantity", label: "Volume per trip", type: "text", placeholder: "e.g. 33,000 litres", required: true, half: true },
+      neededBy,
+      frequency,
+    ],
+  },
+  {
     id: "audit",
     label: "Energy audit",
     icon: "gauge",
@@ -113,7 +138,7 @@ export function prefillFromParams(params: Record<string, string | string[] | und
     "ev-charging": { service: "power" },
   };
   const byCategory: Record<string, string> = { petroleum: "fuel", gas: "gas", fuels: "fuel", power: "power", road: "other" };
-  const byService: Record<string, string> = { solar: "power", "smart-home": "power", audit: "audit", engineering: "engineering", fuel: "fuel", gas: "gas" };
+  const byService: Record<string, string> = { solar: "power", "smart-home": "power", audit: "audit", engineering: "engineering", infrastructure: "infrastructure", logistics: "logistics", fuel: "fuel", gas: "gas" };
 
   if (product && byProduct[product]) {
     const match = byProduct[product];

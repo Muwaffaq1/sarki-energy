@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("", 1, "weekly"),
     ...["/about", "/business", "/products", "/services", "/industries", "/projects", "/insights"].map((p) => page(p, 0.9)),
-    ...["/quote", "/contact", "/partners", "/careers", "/sustainability", "/senergy", "/stations", "/locations", "/faq"].map((p) => page(p, 0.7)),
+    ...["/quote", "/contact", "/partners", "/platforms", "/careers", "/sustainability", "/senergy", "/stations", "/locations", "/faq"].map((p) => page(p, 0.7)),
     ...businessLinePages.map((l) => page(`/business/${l.slug}`, 0.8)),
     ...productCategoryPages.map((c) => page(`/products/${c.slug}`, 0.8)),
     ...industries.map((i) => page(`/industries/${i.slug}`, 0.6)),

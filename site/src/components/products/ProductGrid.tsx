@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CapabilityStatus } from "@/components/ui/Status";
@@ -14,15 +15,19 @@ export function ProductGrid({ category }: { category: ProductCategory }) {
     <section className="section" aria-labelledby="products-title">
       <div className="container">
         <SectionHeader id="products-title" eyebrow={`${category.title} products`} title="What we supply." />
-        <div className={styles.legend}>
-          <CapabilityStatus status="available" />
-          <CapabilityStatus status="in-development" />
-        </div>
+        {category.products.some((p) => p.status === "in-development") ? (
+          <div className={styles.legend}>
+            <CapabilityStatus status="available" />
+            <CapabilityStatus status="in-development" />
+          </div>
+        ) : null}
         <ul className={styles.grid}>
           {category.products.map((p) => (
             <li key={p.slug} id={p.slug} className={styles.tile}>
               <div className={styles.media}>
-                <Icon name={p.icon} size={40} className={styles.icon} />
+                {p.image
+                  ? <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" />
+                  : <Icon name={p.icon} size={40} className={styles.icon} />}
               </div>
               <div className={styles.body}>
                 <CapabilityStatus status={p.status} />

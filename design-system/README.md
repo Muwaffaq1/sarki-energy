@@ -21,4 +21,4 @@ Token values changed? Update the matching Figma variables too (same names, slash
 
 ## Licences
 
-Host Grotesk: SIL Open Font License 1.1 (`project/fonts/OFL.txt`). Phosphor Icons: MIT.
+Archivo (and Host Grotesk, retired 31 Dec 2026): SIL Open Font License 1.1 (`project/fonts/OFL.txt`). Phosphor Icons: MIT.

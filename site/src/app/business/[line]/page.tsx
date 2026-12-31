@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { CTABand } from "@/components/layout/CTABand";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-import { BenefitGrid } from "@/components/ui/BenefitGrid";
+import { ServiceCards } from "@/components/business/ServiceCards";
 import { Button } from "@/components/ui/Button";
 import { FaqSection } from "@/components/ui/FaqSection";
 import { NumberedPoints } from "@/components/ui/NumberedPoints";
@@ -13,6 +10,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Statements } from "@/components/ui/Statements";
+import { WidePhoto } from "@/components/ui/WidePhoto";
 import { businessLinePages, getBusinessLine } from "@/content/business-lines";
 import { contact } from "@/content/home";
 
@@ -39,7 +37,6 @@ export default async function BusinessLinePage({ params }: Params) {
 
   return (
     <>
-      <SiteHeader />
       <main id="main">
         <PageHero
           tone="inverse"
@@ -48,10 +45,11 @@ export default async function BusinessLinePage({ params }: Params) {
             { label: "Our business", href: "/business" },
           ]}
           current={line.title}
-          status={line.status}
+          status={available ? undefined : line.status}
           eyebrow={line.title}
           title={line.hero.title}
           lead={line.hero.lead}
+          image={line.image}
           actions={
             <>
               <Button href={line.cta.primary.href} variant="accent" size="lg" iconRight={<ArrowRight size={20} aria-hidden="true" />}>
@@ -65,7 +63,7 @@ export default async function BusinessLinePage({ params }: Params) {
         <section className="section" aria-labelledby="services-title">
           <div className="container">
             <SectionHeader id="services-title" eyebrow={available ? "What we do" : "What we’re building"} title={line.servicesTitle} />
-            <BenefitGrid items={line.services} columns={3} />
+            <ServiceCards items={line.services} />
           </div>
         </section>
 
@@ -73,6 +71,7 @@ export default async function BusinessLinePage({ params }: Params) {
           <section className="section section--subtle" aria-labelledby="stages-title">
             <div className="container">
               <SectionHeader id="stages-title" eyebrow="How we deliver" title={line.stages.title} />
+              <WidePhoto {...line.stages.image} />
               <ProcessSteps steps={line.stages.steps} />
             </div>
           </section>
@@ -99,8 +98,6 @@ export default async function BusinessLinePage({ params }: Params) {
           secondary={{ label: "Talk to us", href: contact.whatsappHref }}
         />
       </main>
-      <SiteFooter />
-      <WhatsAppButton />
     </>
   );
 }

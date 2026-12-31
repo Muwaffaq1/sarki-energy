@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function LocationsPage() {
   return (
     <PageShell>
-      <PageHero status="in-development" eyebrow="Find a location" title="No stations are open yet." lead="The Sarki Energy station network is in development. This page will show every station, with products, hours and directions, as they open." />
+      <PageHero image={{ src: "/photos/brand/cng-station-white.jpg", alt: "Concept image of a Sarki Energy CNG station" }} status="in-development" eyebrow="Find a location" title="No stations are open yet." lead="The Sarki Energy station network is in development. This page will show every station, with products, hours and directions, as they open." />
       <section className="section" style={{ paddingTop: 0 }} aria-label="Locations">
         <div className="container">
           <div className={styles.empty}>

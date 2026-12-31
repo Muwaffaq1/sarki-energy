@@ -2,11 +2,9 @@ import { Hero } from "@/components/home/Hero";
 import { OurBusiness } from "@/components/home/OurBusiness";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { Platforms } from "@/components/home/Platforms";
+import { PartnerMarquee } from "@/components/partners/PartnerMarquee";
 import { StoreShowcase } from "@/components/store/StoreShowcase";
 import { CTABand } from "@/components/layout/CTABand";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { contact, store, support } from "@/content/home";
 import { site } from "@/content/site";
 
@@ -30,17 +28,16 @@ const organization = {
 };
 
 // Copy follows https://sarkii.netlify.app/ (client direction, 24 Nov 2026), trimmed and reordered after the
-// client's December feedback: the store moves up, featured works becomes a slider, the app band shrinks.
+// client's December feedback: featured works is a slider, the store sits under it, and the app band closes the page.
 export default function HomePage() {
   return (
     <>
-      <SiteHeader variant="overlay" />
       <main id="main">
         <Hero />
         <OurBusiness />
-        <StoreShowcase title={store.title} text={store.body} slugs={store.showcase} />
         <FeaturedWork />
-        <Platforms />
+        <PartnerMarquee />
+        <StoreShowcase title={store.title} text={store.body} slugs={store.showcase} />
         <CTABand
           tone="brand"
           title={support.title}
@@ -48,9 +45,8 @@ export default function HomePage() {
           primary={support.primary}
           secondary={null}
         />
+        <Platforms />
       </main>
-      <SiteFooter />
-      <WhatsAppButton />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
     </>
   );

@@ -10,3 +10,12 @@
 @media (min-width: 1024px) {
   .featured { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-48); }
 }
+
+/* "Read" covers its whole block, so the photo and title are clickable too (as on every article card). */
+.lead, .side li { position: relative; }
+.lead a::after, .side a::after { content: ""; position: absolute; inset: 0; }
+.media img { transition: transform var(--duration-480) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .lead:hover .media img { transform: scale(var(--motion-zoom)); }
+  .lead:hover a svg, .side li:hover a svg { transform: translateX(var(--motion-nudge)); }
+}

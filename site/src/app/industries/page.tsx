@@ -23,6 +23,7 @@ export default function IndustriesPage() {
       <PageHero
         eyebrow="Who we serve"
         title="Every sector draws power differently."
+        image={{ src: "/photos/brand/warehouse-solar.jpg", alt: "Rooftop solar and battery containers at a warehouse" }}
         lead="A hospital can’t lose its cold chain. A mill runs heavy motors through one shift. A home needs quiet evenings. We size for the load in front of us."
       />
       {bands.map((band, i) => (

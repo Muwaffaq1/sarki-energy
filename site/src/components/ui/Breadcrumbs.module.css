@@ -1,0 +1,8 @@
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-8); color: var(--crumb, var(--ink-muted)); font-size: 14px; line-height: 20px; }
+.crumbs li { display: inline-flex; align-items: center; gap: var(--space-8); }
+.crumbs a { padding-block: var(--space-12); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color var(--duration-120) var(--ease-hover), text-decoration-color var(--duration-120) var(--ease-hover); }
+.current { color: var(--crumb-current, var(--ink)); }
+
+@media (hover: hover) and (pointer: fine) {
+  .crumbs a:hover { color: var(--crumb-current, var(--ink)); text-decoration-color: currentColor; }
+}

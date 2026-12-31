@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { CTABand } from "@/components/layout/CTABand";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { Button } from "@/components/ui/Button";
 import { FaqSection } from "@/components/ui/FaqSection";
@@ -31,7 +28,6 @@ export default async function ProductCategoryPage({ params }: Params) {
 
   return (
     <>
-      <SiteHeader />
       <main id="main">
         <PageHero
           breadcrumbs={[
@@ -56,8 +52,6 @@ export default async function ProductCategoryPage({ params }: Params) {
         <FaqSection title="Good to know." faqs={category.faqs} />
         <CTABand title={category.cta.title} text={category.cta.text} primary={{ label: "Request a quote", href: `/quote?category=${category.slug}` }} />
       </main>
-      <SiteFooter />
-      <WhatsAppButton />
     </>
   );
 }

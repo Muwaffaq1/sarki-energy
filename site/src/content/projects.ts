@@ -70,9 +70,9 @@ const details: Record<string, Omit<CaseStudy, "slug" | "title" | "location" | "s
 };
 
 const images: Record<string, string> = {
-  "home-solar-systems": "/photos/project-home-solar.jpg",
-  "commercial-rooftop-pv": "/photos/project-commercial-rooftop.jpg",
-  "cng-infrastructure": "/photos/project-cng.jpg",
+  "home-solar-systems": "/photos/brand/install-roof-crew.jpg",
+  "commercial-rooftop-pv": "/photos/brand/install-array.jpg",
+  "cng-infrastructure": "/photos/brand/cng-refuelling.jpg",
 };
 
 export const caseStudies: CaseStudy[] = cards.map((c) => {

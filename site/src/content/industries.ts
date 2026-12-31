@@ -11,8 +11,9 @@ export const offerings = {
   epc: { title: "Engineering & EPC", text: "Design, installation, commissioning and maintenance.", icon: "hard-hat", href: "/business/engineering-epc" },
   audit: { title: "Energy audit", text: "Find wasted energy before you buy anything new.", icon: "gauge", href: "/quote?service=audit" },
   stations: { title: "Station development", text: "Partner on a Sarki Energy station. In development.", icon: "warehouse", href: "/stations" },
-  ev: { title: "EV charging", text: "Chargers and electrical work. In development.", icon: "charging-station", href: "/products/power#ev-charging" },
+  ev: { title: "EV charging", text: "DC fast chargers for vehicles and fleets, on grid, solar or both.", icon: "charging-station", href: "/products/power#ev-charging" },
   products: { title: "Equipment supply", text: "Panels, inverters, batteries and storage, quoted to spec.", icon: "storefront", href: "/products/power" },
+  road: { title: "Road materials", text: "Bitumen, asphalt, coal tar and emulsions.", icon: "road-horizon", href: "/products/road" },
 } satisfies Record<string, { title: string; text: string; icon: IconName; href: string }>;
 
 export type OfferingKey = keyof typeof offerings;
@@ -111,11 +112,11 @@ export const industries: Segment[] = [
     title: "Transport & mobility",
     text: "Fuel, CNG, EV charging, fleets",
     icon: "truck",
-    hero: { title: "Keep fleets moving and fuel costs down.", lead: "Bulk diesel and petrol for fleets, CNG for vehicles that switch, and EV charging in development." },
+    hero: { title: "Keep fleets moving and fuel costs down.", lead: "Bulk diesel and petrol for fleets, CNG for vehicles that switch, and charging for electric ones." },
     needs: [
       { title: "Fuel where your vehicles are", text: "Deliveries to depots on a schedule." },
       { title: "Lower cost per kilometre", text: "CNG usually runs cheaper than petrol or diesel. [confirm]" },
-      { title: "Ready for electric", text: "EV charging is in development; tell us your plans." },
+      { title: "Ready for electric", text: "Fast charging powered by the grid, solar or both." },
     ],
     offer: ["fuel", "gas", "ev"],
   },
@@ -144,6 +145,32 @@ export const industries: Segment[] = [
       { title: "Station partnerships", text: "We’re developing a station network and looking for partners." },
     ],
     offer: ["fuel", "gas", "epc", "stations"],
+  },
+  {
+    slug: "agriculture-mining",
+    title: "Agriculture & mining",
+    text: "Farms, processing and mine sites",
+    icon: "plant",
+    hero: { title: "Power and fuel where the grid stops.", lead: "Diesel delivered to site, solar and hybrid power for remote loads, and mini-grids for the communities around them." },
+    needs: [
+      { title: "Energy far from the grid", text: "Isolated solar systems with storage run where lines don’t reach." },
+      { title: "Fuel on site", text: "Scheduled diesel for machinery, pumps and plant." },
+      { title: "Loads that move", text: "Systems sized on what the season or the seam actually needs." },
+    ],
+    offer: ["fuel", "solar", "epc", "audit"],
+  },
+  {
+    slug: "construction",
+    title: "Construction",
+    text: "Contractors, roads and estates",
+    icon: "hard-hat",
+    hero: { title: "Fuel, power and materials for the site.", lead: "Diesel delivered to site, bitumen, asphalt and coal tar for roads, and engineers for the electrical and energy works." },
+    needs: [
+      { title: "Machines that keep running", text: "Scheduled diesel drops planned around your programme." },
+      { title: "Road materials to spec", text: "Bitumen, asphalt, coal tar, and prime and tack coats." },
+      { title: "Energy works included", text: "Design, installation and commissioning by one team." },
+    ],
+    offer: ["fuel", "road", "epc", "solar"],
   },
 ];
 
@@ -232,6 +259,36 @@ export const audiences: Segment[] = [
 
 // Figma 04 groups the index into two bands.
 export const industryGroups = [
-  { title: "Industry, infrastructure and government", lead: "Large loads, long hours, zero tolerance for downtime.", slugs: ["industrial", "healthcare", "education", "government", "transport", "energy-companies"] },
+  { title: "Industry, infrastructure and government", lead: "Large loads, long hours, zero tolerance for downtime.", slugs: ["industrial", "healthcare", "education", "government", "transport", "agriculture-mining", "construction", "energy-companies"] },
   { title: "Homes, businesses and hospitality", lead: "Reliable evenings, lower bills, less generator.", slugs: ["residential", "commercial", "hospitality"] },
 ];
+
+// Hero photo per industry and "I am a…" page (Sarki brand photos).
+const homeSolar = { src: "/photos/brand/home-solar.jpg", alt: "A family home with rooftop solar and a Sarki Energy battery by the door" };
+const container = { src: "/photos/brand/battery-container.jpg", alt: "Engineers beside a black Sarki Energy container at a loading depot" };
+const generator = { src: "/photos/brand/gas-generator.jpg", alt: "An engineer at the controls of a Sarki Energy gas generator" };
+const inverterRoom = { src: "/photos/brand/engineers-inverter-room.jpg", alt: "Two Sarki Energy engineers checking an inverter room" };
+const rooftop = { src: "/photos/brand/engineer-rooftop.jpg", alt: "A Sarki Energy engineer surveying a roof for solar" };
+const powerPlant = { src: "/photos/brand/power-plant.jpg", alt: "Concept image of a Sarki Energy power plant" };
+const segmentImages: Record<string, { src: string; alt: string }> = {
+  residential: homeSolar,
+  homeowners: homeSolar,
+  commercial: { src: "/photos/brand/warehouse-solar.jpg", alt: "Rooftop solar and battery containers at a warehouse" },
+  businesses: container,
+  industrial: generator,
+  hospitality: rooftop,
+  education: { src: "/photos/brand/install-roof-crew.jpg", alt: "Two installers on a solar roof" },
+  healthcare: inverterRoom,
+  institutions: inverterRoom,
+  transport: { src: "/photos/brand/ev-station.jpg", alt: "An electric car charging under a Sarki Energy canopy" },
+  fleets: { src: "/photos/brand/cng-refuelling.jpg", alt: "An engineer refuelling a truck with CNG" },
+  "filling-stations": { src: "/photos/brand/fuel-station.jpg", alt: "A car refuelling under a Sarki Energy canopy" },
+  government: powerPlant,
+  "energy-companies": { src: "/photos/brand/tanker-white.jpg", alt: "A white Sarki Energy fuel tanker" },
+  "agriculture-mining": { src: "/photos/brand/mini-grid.jpg", alt: "Solar panels and a Sarki Energy container powering a village" },
+  construction: { src: "/photos/store/road-asphalt.jpg", alt: "A road roller on fresh asphalt" },
+};
+
+export function segmentImage(slug: string) {
+  return segmentImages[slug] ?? container;
+}

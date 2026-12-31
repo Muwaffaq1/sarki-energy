@@ -1,0 +1,5 @@
+.stack { display: grid; }
+.face { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); transition: opacity var(--duration-160) var(--ease-out), transform var(--duration-240) var(--ease-out); }
+.face:last-child { opacity: 0; transform: translateY(var(--motion-enter-offset)); }
+.stack[data-added="true"] .face:first-child { opacity: 0; transform: translateY(calc(var(--motion-enter-offset) * -1)); }
+.stack[data-added="true"] .face:last-child { opacity: 1; transform: none; }

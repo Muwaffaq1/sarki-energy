@@ -14,14 +14,22 @@
 .inverse .title { color: var(--ink-inverse); }
 
 @media (max-width: 767px) {
-  .title { font-size: 32px; line-height: 40px; letter-spacing: -0.02em; } /* heading-2 on phones */
+  .title { font-size: 40px; line-height: 40px; } /* heading-2 on phones */
   .lead { font-size: 16px; line-height: 24px; }
 }
 
 @media (min-width: 768px) {
-  .head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--space-24); }
+  /* The action centres on the title's line; eyebrow and lead keep their own rows. */
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12) var(--space-24); }
+  .text { display: contents; }
+  .eyebrow { grid-column: 1 / -1; grid-row: 1; }
+  .title, .action { grid-row: 2; align-self: center; }
+  .title, .lead { max-width: 720px; }
+  .lead { grid-column: 1 / -1; grid-row: 3; }
 }
 
 @media (min-width: 1280px) {
   .head { margin-bottom: var(--space-48); }
 }
+
+@media (min-width: 1280px) { .title { font-size: 64px; line-height: 60px; } }

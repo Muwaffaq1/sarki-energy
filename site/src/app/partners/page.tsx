@@ -6,6 +6,7 @@ import { BenefitGrid } from "@/components/ui/BenefitGrid";
 import { PageHero } from "@/components/ui/PageHero";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { PartnerLogos } from "@/components/partners/PartnerLogos";
 
 export const metadata: Metadata = {
   title: "Partners",
@@ -29,11 +30,17 @@ const steps = [
   { kicker: "Agree", title: "A written agreement", text: "Roles, responsibilities and timelines on paper." },
 ];
 
-// Composed from the design system (no Figma template). Partner logos only once real partners agree to be listed.
+// Composed from the design system (no Figma template). Logos are the ones Sarki lists in its company profile.
 export default function PartnersPage() {
   return (
     <PageShell>
-      <PageHero eyebrow="Partners" title="Build the energy network with us." lead="We work with landowners, suppliers, developers, financiers and public bodies. Some partnerships support what runs today; others help build what’s in development." />
+      <PageHero image={{ src: "/photos/brand/power-plant.jpg", alt: "Concept image of a Sarki Energy power plant" }} eyebrow="Partners" title="Build the energy network with us." lead="We work with landowners, suppliers, developers, financiers and public bodies. Some partnerships support what runs today; others help build what’s in development." />
+      <section className="section" aria-labelledby="partners-title">
+        <div className="container">
+          <SectionHeader id="partners-title" title="Our partners" />
+          <PartnerLogos />
+        </div>
+      </section>
       <section className="section section--subtle" aria-labelledby="kinds-title">
         <div className="container">
           <SectionHeader id="kinds-title" eyebrow="Who we partner with" title="Six ways to work together." />

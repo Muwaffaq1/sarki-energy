@@ -5,7 +5,7 @@ import { contact, footer } from "@/content/home";
 import styles from "./SiteFooter.module.css";
 
 /**
- * Site footer on forest green (hybrid direction). Company details and contact on the left,
+ * Site footer on charcoal. Company details and contact on the left,
  * four link columns on the right, then the legal row.
  */
 export function SiteFooter() {

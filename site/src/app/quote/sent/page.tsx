@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Button } from "@/components/ui/Button";
 import styles from "./sent.module.css";
 
@@ -18,7 +16,6 @@ export default async function QuoteSentPage({ searchParams }: { searchParams: Pr
   ];
   return (
     <>
-      <SiteHeader />
       <main id="main" className={styles.main}>
         <div className={styles.card}>
           <CheckCircle size={48} className={styles.check} aria-hidden="true" />
@@ -44,7 +41,6 @@ export default async function QuoteSentPage({ searchParams }: { searchParams: Pr
           </div>
         </div>
       </main>
-      <SiteFooter />
     </>
   );
 }

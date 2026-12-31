@@ -30,12 +30,12 @@
 .title { font-size: 16px; line-height: 24px; font-weight: 500; }
 .lg .title { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.005em; }
 
-.text { color: var(--ink-muted); font-size: 14px; line-height: 20px; letter-spacing: 0.005em; }
+.text { color: var(--ink-muted); font-size: 14px; line-height: 20px; letter-spacing: 0.01em; }
 
 .arrow { flex: none; transition: transform var(--duration-160) var(--ease-out); }
 
 @media (hover: hover) and (pointer: fine) {
   .tile:hover { border-color: var(--ink); }
-  .tile:hover .arrow { transform: translateX(4px); }
+  .tile:hover .arrow { transform: translateX(var(--motion-nudge)); }
   .lg:hover .disc { background: var(--accent-soft); }
 }

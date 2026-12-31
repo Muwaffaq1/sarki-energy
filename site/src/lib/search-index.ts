@@ -10,13 +10,14 @@ import { caseStudies } from "@/content/projects";
 export type SearchEntry = { title: string; text: string; href: string; type: string; keywords?: string };
 
 const pages: SearchEntry[] = [
-  { title: "About Sarki Energy", text: "Who we are, mission and vision, how we work, leadership.", href: "/about", type: "Page" },
-  { title: "Our business", text: "Seven business lines across the energy value chain.", href: "/business", type: "Page" },
+  { title: "About Sarki Energy", text: "Who we are, mission and vision, a note from our CEO, how we work.", href: "/about", type: "Page" },
+  { title: "Our business", text: "Five business lines across the energy value chain.", href: "/business", type: "Page" },
   { title: "Services", text: "Every service, grouped by business line.", href: "/services", type: "Page" },
   { title: "Products", text: "Fuel, gas and power equipment, supplied to specification.", href: "/products", type: "Page" },
   { title: "Request a quote", text: "Tell us what you need and get a price, availability and delivery date.", href: "/quote", type: "Page", keywords: "price order buy" },
   { title: "Contact", text: "Phone, WhatsApp, email and our Abuja office.", href: "/contact", type: "Page", keywords: "address phone email" },
   { title: "Partners", text: "Partner on stations, supply, projects and investment.", href: "/partners", type: "Page" },
+  { title: "Platforms", text: "CoPower Network ownership models, bearings.ng and energybase.ng.", href: "/platforms", type: "Page", keywords: "copower community mini-grid ai data" },
   { title: "Careers", text: "Engineering, field, supply and operations roles.", href: "/careers", type: "Page", keywords: "jobs vacancy cv" },
   { title: "Sustainability", text: "Cleaner fuels, solar before generators, less energy wasted.", href: "/sustainability", type: "Page" },
   { title: "SEnergy", text: "The energy services app we’re building. In development.", href: "/senergy", type: "Page", keywords: "app" },
