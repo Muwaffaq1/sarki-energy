@@ -15,40 +15,31 @@ export const contact = {
 
 // Homepage copy follows https://sarkii.netlify.app/ (client direction, 24 Nov 2026), set in the Sarki design system.
 export const hero = {
-  title: "We make energy work better",
-  titleAccent: "for you.",
+  // Four short pieces: one per line on phones, two per line from tablet up. The small photo sits after the second.
+  title: ["We make", "energy", "work better", "for you."],
+  titleImage: "/photos/brand/warehouse-solar.jpg",
   lead: "We meet the energy needs of people and organisations efficiently, and build the systems that make it possible.",
-  question: "Which one are you?",
-  choices: [
-    { label: "Homes", href: "/homes", icon: "house" },
-    { label: "Business", href: "/business-solutions", icon: "building-office" },
-  ] as { label: string; href: string; icon: IconName }[],
-  // Placeholder photography (Unsplash/Pexels, see public/photos/CREDITS.md) until Sarki supplies its own.
-  image: "/photos/hero-lekki-bridge.jpg",
+  // Sarki brand photo (31 Dec 2026).
+  image: "/photos/brand/engineer-rooftop.jpg",
 };
 
-// Our business (client feedback, Dec 2026): three core lines, then infrastructure and logistics in one strip.
-export const businessAreas: { title: string; text: string; icon: IconName; href: string; image: string }[] = [
-  { title: "Fuel supply and trading", text: "Oil and gas trading: PMS, AGO, ATK, LPG and CNG, in bulk and on schedule.", icon: "gas-pump", href: "/business/oil-gas-trading", image: "/photos/hero-fuel-depot.jpg" },
-  { title: "Power & renewables", text: "Solar, battery storage and hybrid systems, sized on the load you run.", icon: "solar-panel", href: "/business/power-renewables", image: "/photos/hero-solar-array.jpg" },
-  { title: "Engineering & EPC", text: "Design, build, commissioning and maintenance by one accountable team.", icon: "hard-hat", href: "/business/engineering-epc", image: "/photos/hero-engineering.jpg" },
+// Our business: two large photos, then three. Every line is offered today (Sarki, 31 Dec 2026).
+export const businessAreas: { title: string; text: string; href: string; image: string }[] = [
+  { title: "Fuel supply & trading", text: "PMS, AGO, ATK, LPG and CNG, in bulk and on schedule.", href: "/business/oil-gas-trading", image: "/photos/brand/fuel-station.jpg" },
+  { title: "Power & renewables", text: "Solar, battery storage and hybrid systems, sized on the load you run.", href: "/business/power-renewables", image: "/photos/brand/home-solar.jpg" },
+  { title: "Engineering & EPC", text: "Design, build, commissioning and maintenance by one accountable team.", href: "/business/engineering-epc", image: "/photos/brand/engineers-switchgear.jpg" },
+  { title: "Energy infrastructure", text: "Mini-grids, CNG stations, fuel stations, IPP and depots.", href: "/business/infrastructure", image: "/photos/brand/power-plant.jpg" },
+  { title: "Logistics & haulage", text: "Moving fuel and gas from depot to door.", href: "/business/logistics", image: "/photos/brand/tanker-white.jpg" },
 ];
 
-export const infrastructureStrip = {
-  title: "Energy infrastructure",
-  status: "in-development" as Capability,
-  items: ["Mini-grids", "CNG stations", "Fuel stations", "IPP", "Depots"],
-  href: "/business/infrastructure",
-  logistics: { title: "Logistics & haulage", text: "Moving fuel and gas from depot to door.", href: "/business/logistics" },
-};
-
 // Featured works slider: the project cards below, with a link to all projects.
-export const featuredWork = { link: { label: "Explore more", href: "/projects" } };
+export const featuredWork = { link: { label: "See all projects", href: "/projects" } };
 
 export const appBand = {
   name: "SarkiEnergy App",
   title: "Your energy services, within reach.",
-  body: "Order cooking gas, pay for electricity and track your usage, all in one app.",
+  image: { src: "/photos/brand/app-screens.jpg", alt: "The SarkiEnergy app: wallet balance, energy breakdown and savings goals" },
+  body: "Order products and cooking gas, pay for electricity, track your usage and control your smart appliances, all in one app.",
   primary: { label: "About the app", href: "/senergy" },
 };
 
@@ -87,7 +78,7 @@ export const whoWeAre = {
     "Engineering, installation and maintenance",
     "CNG infrastructure works",
   ],
-  image: { src: "/photos/hero-engineering.jpg", alt: "An engineer wiring a rooftop solar array" },
+  image: { src: "/photos/brand/engineers-inverter-room.jpg", alt: "Two Sarki Energy engineers checking an inverter room" },
 };
 
 // Statuses are [confirm with Sarki before launch].
@@ -100,11 +91,11 @@ export const businessLines: {
   image?: string;
   icon: IconName;
 }[] = [
-  { title: "Oil & gas trading", status: "available", services: "PMS · AGO · ATK · LPG · CNG · Bulk supply", link: "Explore oil & gas trading", href: "/business/oil-gas-trading", image: "/photos/hero-fuel-depot.jpg", icon: "gas-pump" },
-  { title: "Power & renewables", status: "available", services: "Solar PV · Battery storage · Hybrid systems · Smart homes · EV charging", link: "Explore power & renewables", href: "/business/power-renewables", image: "/photos/hero-solar-array.jpg", icon: "solar-panel" },
-  { title: "Engineering & EPC", status: "available", services: "Design · EPC · Installation · Commissioning · O&M · Energy audits", link: "Explore engineering", href: "/business/engineering-epc", image: "/photos/hero-engineering.jpg", icon: "hard-hat" },
-  { title: "Energy infrastructure", status: "in-development", services: "Mini-grids · CNG stations · Fuel stations · IPP · Depots", link: "Explore infrastructure", href: "/business/infrastructure", image: "/photos/hero-industrial-plant.jpg", icon: "warehouse" },
-  { title: "Logistics & haulage", status: "in-development", services: "Fuel and gas haulage · Distribution · Fleet solutions", link: "Explore logistics", href: "/business/logistics", image: "/photos/business-logistics.jpg", icon: "truck" },
+  { title: "Oil & gas trading", status: "available", services: "PMS · AGO · ATK · LPG · CNG · Bulk supply", link: "Explore oil & gas trading", href: "/business/oil-gas-trading", image: "/photos/brand/tanker-white.jpg", icon: "gas-pump" },
+  { title: "Power & renewables", status: "available", services: "Solar PV · Battery storage · Hybrid systems · Smart homes · EV charging", link: "Explore power & renewables", href: "/business/power-renewables", image: "/photos/brand/warehouse-solar.jpg", icon: "solar-panel" },
+  { title: "Engineering & EPC", status: "available", services: "Design · EPC · Installation · Commissioning · O&M · Energy audits", link: "Explore engineering", href: "/business/engineering-epc", image: "/photos/brand/engineers-switchgear.jpg", icon: "hard-hat" },
+  { title: "Energy infrastructure", status: "available", services: "Mini-grids · CNG stations · Fuel stations · IPP · Depots", link: "Explore infrastructure", href: "/business/infrastructure", image: "/photos/brand/cng-station.jpg", icon: "warehouse" },
+  { title: "Logistics & haulage", status: "available", services: "Fuel and gas haulage · Distribution · Fleet solutions", link: "Explore logistics", href: "/business/logistics", image: "/photos/brand/tanker-white.jpg", icon: "truck" },
 ];
 
 export const productCategories: {
@@ -166,13 +157,15 @@ export const industries: { title: string; text: string; icon: IconName; href: st
   { title: "Transport & mobility", text: "Fuel, CNG, EV charging, fleets", icon: "truck", href: "/industries/transport" },
   { title: "Government & public", text: "Agencies and public infrastructure", icon: "road-horizon", href: "/industries/government" },
   { title: "Energy companies", text: "Supply, infrastructure, services", icon: "building-office", href: "/industries/energy-companies" },
+  { title: "Agriculture & mining", text: "Farms, processing and mine sites", icon: "plant", href: "/industries/agriculture-mining" },
+  { title: "Construction", text: "Contractors, roads and estates", icon: "hard-hat", href: "/industries/construction" },
 ];
 
-// Project photos must be Sarki's own work; until they arrive each card briefs the shot. Figures [confirm].
+// Home and commercial photos are Sarki's own installs; the CNG photo is a brand image, not the site itself [confirm]. Figures [confirm].
 export const projects: { title: string; text: string; location: string; status: "delivered" | "ongoing"; brief: string; href: string; image: string }[] = [
-  { title: "Home solar systems", text: "Inverter, battery and rooftop PV for private homes, from board and inverter mounting to commissioning.", location: "Abuja", status: "delivered", brief: "Photo: installer fixing rails on a tiled roof, late afternoon", href: "/projects/home-solar-systems", image: "/photos/project-home-solar.jpg" },
-  { title: "Commercial rooftop PV", text: "Multi-array rooftop PV with parallel inverter walls and lithium storage for a site running long hours.", location: "Kano", status: "delivered", brief: "Photo: installer fixing rails on a tiled roof, late afternoon", href: "/projects/commercial-rooftop-pv", image: "/photos/project-commercial-rooftop.jpg" },
-  { title: "CNG infrastructure", text: "Civil and pipeline works for compressed natural gas: trenching, pipe laying and station build-out.", location: "Kaduna", status: "ongoing", brief: "Photo: installer fixing rails on a tiled roof, late afternoon", href: "/projects/cng-infrastructure", image: "/photos/project-cng.jpg" },
+  { title: "Home solar systems", text: "Inverter, battery and rooftop PV for private homes, from board and inverter mounting to commissioning.", location: "Abuja", status: "delivered", brief: "Photo: installer fixing rails on a tiled roof, late afternoon", href: "/projects/home-solar-systems", image: "/photos/brand/install-roof-crew.jpg" },
+  { title: "Commercial rooftop PV", text: "Multi-array rooftop PV with parallel inverter walls and lithium storage for a site running long hours.", location: "Kano", status: "delivered", brief: "Photo: installer fixing rails on a tiled roof, late afternoon", href: "/projects/commercial-rooftop-pv", image: "/photos/brand/install-array.jpg" },
+  { title: "CNG infrastructure", text: "Civil and pipeline works for compressed natural gas: trenching, pipe laying and station build-out.", location: "Kaduna", status: "ongoing", brief: "Photo: installer fixing rails on a tiled roof, late afternoon", href: "/projects/cng-infrastructure", image: "/photos/brand/cng-refuelling.jpg" },
 ];
 
 export const station = {
@@ -188,7 +181,7 @@ export const station = {
     { label: "Café", icon: "storefront" },
     { label: "Car wash", icon: "drop-half" },
   ] satisfies { label: string; icon: IconName }[],
-  image: "/photos/station-concept.jpg", // placeholder until the concept render exists
+  image: "/photos/brand/station-dusk.jpg", // Sarki's concept image
   brief: "Concept render: a Sarki Energy station at dusk, canopy with PMS, AGO and LPG pumps, CNG and EV bays, shop and café.",
 };
 
@@ -240,7 +233,9 @@ export const footer = {
       links: [
         { label: "Store", href: "/store" },
         { label: "SarkiEnergy App", href: "/senergy", soon: true },
-        { label: "CoPower Networks", href: "/contact", soon: true },
+        { label: "CoPower Network", href: "/platforms#copower" },
+        { label: "bearings.ng", href: "/platforms#planning", soon: true },
+        { label: "energybase.ng", href: "/platforms#planning", soon: true },
       ],
     },
     {

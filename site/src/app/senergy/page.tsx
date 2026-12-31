@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { AsideCard, FormLayout, formLayoutStyles as s } from "@/components/forms/FormLayout";
-import { Phone } from "@/components/home/SEnergy";
 import { PageShell } from "@/components/layout/PageShell";
 import { BenefitGrid } from "@/components/ui/BenefitGrid";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import styles from "./senergy.module.css";
+import { appBand } from "@/content/home";
 
 export const metadata: Metadata = {
   title: "SEnergy",
@@ -18,6 +17,8 @@ const features = [
   { title: "Order cooking gas and fuel", text: "Refills and deliveries without a phone call.", icon: "gas-can" },
   { title: "Book work", text: "Solar installation, maintenance or an energy audit.", icon: "wrench" },
   { title: "Pay energy bills", text: "Fuel, gas and service bills in one place.", icon: "receipt" },
+  { title: "Shop products", text: "Order from the Sarki Energy store.", icon: "shopping-bag" },
+  { title: "Control smart appliances", text: "Switch them on and off from your phone.", icon: "device-mobile" },
   { title: "Monitor usage", text: "See consumption and your energy assets at a glance.", icon: "chart-line-up" },
 ] as const;
 
@@ -29,15 +30,15 @@ export default function SEnergyPage() {
         status="in-development"
         eyebrow="SEnergy"
         title="Energy services, from one app."
+        image={appBand.image}
         lead="SEnergy is the platform we’re building so you can order energy, book work and keep track of what you use, without a phone call."
       />
       <section className="section section--subtle" aria-labelledby="features-title">
-        <div className={`container ${styles.split}`}>
+        <div className="container">
           <div>
-            <SectionHeader id="features-title" eyebrow="What it will do" title="Four things, one place." />
+            <SectionHeader id="features-title" eyebrow="What it will do" title="Six things, one place." />
             <BenefitGrid items={[...features]} columns={3} />
           </div>
-          <div className={styles.stage}><Phone /></div>
         </div>
       </section>
       <div id="early-access" />
@@ -51,7 +52,7 @@ export default function SEnergyPage() {
         }
         aside={
           <AsideCard title="Where it stands" tone="subtle">
-            <p className={s.muted}>SEnergy is in development. Solar systems we install already include monitoring at handover [confirm]. Early-access members help shape what the app does first.</p>
+            <p className={s.muted}>SEnergy is in development. Solar systems we install already include monitoring at handover. Early-access members help shape what the app does first.</p>
           </AsideCard>
         }
       />

@@ -16,3 +16,8 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+/* The badge pops when the number changes, so adding from far down the page is noticed. */
+.badge { animation: pop var(--duration-240) var(--ease-out); }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } }
+@media (prefers-reduced-motion: reduce) { .badge { animation: none; } }

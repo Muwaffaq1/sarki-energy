@@ -4,8 +4,10 @@
 // Never imply assets Sarki doesn't have (PRD §31). [confirm] marks facts Sarki must check before launch.
 import type { IconName } from "@/components/ui/Icon";
 import type { Capability } from "@/components/ui/Status";
+import { lifecycle } from "./about";
 
-type Item = { title: string; text: string; icon: IconName };
+/** Each service has its own photo on the business line page; the icon is for the /services list. */
+type Item = { title: string; text: string; icon: IconName; image: string };
 type Step = { kicker: string; title: string; text: string };
 type Point = { title: string; text: string };
 type Faq = { q: string; a: string };
@@ -15,29 +17,22 @@ export type BusinessLine = {
   title: string;
   status: Capability;
   hero: { title: string; lead: string };
+  image: { src: string; alt: string };
   servicesTitle: string;
   services: Item[];
-  stages?: { title: string; steps: Step[] };
+  stages?: { title: string; steps: Step[]; image: { src: string; alt: string } };
   why?: { title: string; points: Point[] };
   today?: { now: string; next: string };
   faqs: Faq[];
   cta: { title: string; text: string; primary: { label: string; href: string } };
 };
 
-// The one-team lifecycle from the About page, used where a line has no stages of its own.
-const lifecycle: Step[] = [
-  { kicker: "Study", title: "Audits and feasibility", text: "Load studies, site surveys and the business case." },
-  { kicker: "Design", title: "Engineering and specification", text: "Drawings, equipment schedules and approvals." },
-  { kicker: "Build", title: "Procurement and construction", text: "Sourcing, civil works, installation, commissioning." },
-  { kicker: "Operate", title: "Monitoring and maintenance", text: "Remote monitoring, service visits, performance reports." },
-];
-
 const quote = { label: "Request a quote", href: "/quote" };
-const partner = { label: "Partner with us", href: "/partners" };
 
 export const businessLinePages: BusinessLine[] = [
   {
     slug: "oil-gas-trading",
+    image: { src: "/photos/brand/fuel-station.jpg", alt: "A car refuelling under a Sarki Energy canopy" },
     title: "Oil & gas trading",
     status: "available",
     hero: {
@@ -46,15 +41,15 @@ export const businessLinePages: BusinessLine[] = [
     },
     servicesTitle: "What we supply.",
     services: [
-      { title: "PMS and AGO", text: "Petrol and diesel for fleets, plant, stations and generators, by the tanker load.", icon: "gas-pump" },
-      { title: "ATK", text: "Aviation turbine fuel for approved aviation customers.", icon: "gas-can" },
-      { title: "LPG", text: "Cylinders and bulk supply for homes, kitchens, estates and factories.", icon: "gas-can" },
-      { title: "CNG", text: "Compressed natural gas for converted vehicles and industrial users.", icon: "truck" },
-      { title: "Bulk supply", text: "Contract supply for factories, estates, hospitals and construction sites.", icon: "factory" },
-      { title: "Scheduled deliveries", text: "Weekly or monthly drops planned around your consumption, so tanks don’t run dry.", icon: "receipt" },
+      { title: "PMS and AGO", text: "Petrol and diesel by the tanker load for stations, telecom sites, factories, hotels, hospitals and construction sites.", icon: "gas-pump", image: "/photos/brand/station-dusk.jpg" },
+      { title: "LPG plants and home delivery", text: "Refilling plants, bulk tanks and scheduled refills for kitchens and institutions, and weight-checked cylinders to your door.", icon: "gas-can", image: "/photos/brand/lpg-station.jpg" },
+      { title: "CNG refuelling", text: "Mobile daughter stations and fast-fill dispensers for buses, trucks and cars.", icon: "truck", image: "/photos/brand/cng-station-white.jpg" },
+      { title: "CNG conversion", text: "Petrol and diesel vehicles converted to bi-fuel or dedicated CNG, with certified kits and a safety inspection.", icon: "wrench", image: "/photos/brand/cng-refuelling.jpg" },
+      { title: "CNG-powered generators", text: "Supply, gas piping and commissioning of sound-attenuated generators for factories, estates and commercial sites.", icon: "factory", image: "/photos/brand/gas-generator.jpg" },
+      { title: "ATK and road products", text: "Aviation fuel, bitumen, coal tar, asphalt, and prime and tack coat emulsions.", icon: "road-horizon", image: "/photos/store/road-asphalt.jpg" },
     ],
     stages: {
-      title: "From order to delivery note.",
+      title: "From order to delivery note.", image: { src: "/photos/brand/tanker-white.jpg", alt: "A white Sarki Energy fuel tanker at a depot" },
       steps: [
         { kicker: "Request", title: "Product, quantity, site", text: "Tell us what you need, how much and where it goes." },
         { kicker: "Confirm", title: "Price and date agreed", text: "You see price, quantity and delivery date before anything moves." },
@@ -73,12 +68,13 @@ export const businessLinePages: BusinessLine[] = [
     faqs: [
       { q: "What is the minimum order?", a: "[confirm: minimum order volume]. Tell us the product, quantity and delivery point and we confirm price and availability." },
       { q: "Where do you deliver?", a: "[confirm: delivery coverage]. We confirm the delivery date with your quote." },
-      { q: "Do you deliver cooking gas to homes?", a: "[confirm: home delivery areas]. Order a refill from the Homes page and we confirm the delivery time." },
+      { q: "Do you deliver cooking gas to homes?", a: "Yes. We deliver weight-checked refills and cylinder exchanges to households and estates. Order from the Homes page or by phone and we confirm the delivery time." },
     ],
     cta: { title: "Tell us what you burn in a month.", text: "Send the product, the volume and the site. We come back with a price and a delivery plan.", primary: quote },
   },
   {
     slug: "power-renewables",
+    image: { src: "/photos/brand/warehouse-solar.jpg", alt: "Rooftop solar and battery containers at a warehouse" },
     title: "Power & renewables",
     status: "available",
     hero: {
@@ -87,15 +83,15 @@ export const businessLinePages: BusinessLine[] = [
     },
     servicesTitle: "Six ways we put solar to work.",
     services: [
-      { title: "Solar home systems", text: "Compact kits with battery backup for homes and small businesses.", icon: "house" },
-      { title: "Solar street lights", text: "Standalone lighting for streets and estates, dusk to dawn.", icon: "lamp" },
-      { title: "Utility-scale solar", text: "Ground-mounted arrays for industrial sites and grid supply.", icon: "factory" },
-      { title: "Solar mini-grids", text: "Generation and distribution for off-grid communities and estates.", icon: "users-three" },
-      { title: "Battery storage & hybrids", text: "BESS and hybrid solar-generator-grid systems sized on measured load.", icon: "battery-charging" },
-      { title: "Solar thermal water heaters", text: "Hot water from the sun for homes, hotels and hospitals.", icon: "drop-half" },
+      { title: "Home solar and batteries", text: "Rooftop solar, hybrid inverters and lithium batteries, sized for homes, estates and offices.", icon: "house", image: "/photos/brand/home-solar.jpg" },
+      { title: "Commercial solar and BESS", text: "Rooftop arrays and battery storage for industrial and commercial sites, sized on measured load.", icon: "battery-charging", image: "/photos/brand/battery-container.jpg" },
+      { title: "Community mini-grids", text: "Isolated and interconnected solar mini-grids with smart meters, for off-grid communities and commercial clusters.", icon: "users-three", image: "/photos/brand/mini-grid.jpg" },
+      { title: "Utility-scale solar", text: "Large arrays for industrial sites and grid supply.", icon: "factory", image: "/photos/brand/install-array.jpg" },
+      { title: "EV charging", text: "Grid, solar and hybrid-powered DC fast charging for electric vehicles and fleets. We also supply hybrid and electric vehicles.", icon: "charging-station", image: "/photos/brand/ev-station.jpg" },
+      { title: "Street lights and water heaters", text: "Standalone solar lighting for streets and estates, and hot water from the sun.", icon: "lamp", image: "/photos/store/solar-street-light.jpg" },
     ],
     stages: {
-      title: "Four stages, one accountable team.",
+      title: "Four stages, one accountable team.", image: { src: "/photos/brand/engineer-rooftop.jpg", alt: "A Sarki Energy engineer surveying a roof for solar" },
       steps: [
         { kicker: "Survey", title: "Roof, load and shading", text: "We log what you draw across a day and check orientation, pitch and shading before quoting." },
         { kicker: "Design", title: "Sized on your day", text: "Array, inverter and battery matched to your evening peak and outage tolerance." },
@@ -112,7 +108,7 @@ export const businessLinePages: BusinessLine[] = [
       ],
     },
     faqs: [
-      { q: "How long does an installation take?", a: "A home system takes [confirm: 1–3 days] on site once the design is approved. Commercial systems are scheduled with you." },
+      { q: "How long does an installation take?", a: "It depends on the size of the system. We give you the dates once the design is approved. Commercial systems are scheduled with you." },
       { q: "What happens when it’s cloudy?", a: "The battery and grid or generator cover the gap. We size for rainy-season output, not brochure figures." },
       { q: "Do you maintain the system?", a: "Yes. Monitoring is set up at handover and maintenance visits can be scheduled." },
     ],
@@ -120,6 +116,7 @@ export const businessLinePages: BusinessLine[] = [
   },
   {
     slug: "engineering-epc",
+    image: { src: "/photos/brand/engineers-switchgear.jpg", alt: "Two Sarki Energy engineers testing a switchboard" },
     title: "Engineering & EPC",
     status: "available",
     hero: {
@@ -128,14 +125,14 @@ export const businessLinePages: BusinessLine[] = [
     },
     servicesTitle: "What we take on.",
     services: [
-      { title: "Design and engineering", text: "Load studies, drawings, equipment schedules and approvals.", icon: "wrench" },
-      { title: "EPC delivery", text: "Procurement and construction managed as one contract.", icon: "hard-hat" },
-      { title: "Electrical installation", text: "Boards, cabling and protection installed and labelled to standard.", icon: "plug" },
-      { title: "Commissioning", text: "Testing and handover with documentation you can audit.", icon: "check-circle" },
-      { title: "Operations and maintenance", text: "Scheduled service, remote monitoring and fault response.", icon: "shield-check" },
-      { title: "Energy audits", text: "We find wasted energy before anyone buys new equipment.", icon: "gauge" },
+      { title: "Energy audits and assessment", text: "Energy audits, electrical load assessments and detailed feasibility studies.", icon: "gauge", image: "/photos/brand/engineer-rooftop.jpg" },
+      { title: "Project advisory", text: "Commercial due diligence, project appraisal and valuation, plus advice on decarbonisation and the energy transition.", icon: "receipt", image: "/photos/brand/warehouse-solar.jpg" },
+      { title: "Engineering and design", text: "Detailed designs, specifications and bills of quantities.", icon: "wrench", image: "/photos/brand/engineers-inverter-room.jpg" },
+      { title: "EPC project management", text: "Procurement, construction and quality control under one accountable lead.", icon: "hard-hat", image: "/photos/brand/install-roof-crew.jpg" },
+      { title: "Electrical installation", text: "Boards, cabling and protection installed and labelled to standard.", icon: "plug", image: "/photos/brand/install-inverter-wall.jpg" },
+      { title: "Commissioning and support", text: "Testing, handover, scheduled service and fault response.", icon: "shield-check", image: "/photos/brand/gas-generator.jpg" },
     ],
-    stages: { title: "One partner from first study to long-term operation.", steps: lifecycle },
+    stages: { title: "From site to switch-on.", image: { src: "/photos/brand/power-plant.jpg", alt: "Concept image of a Sarki Energy power plant" }, steps: lifecycle },
     why: {
       title: "One contract. One team answering for it.",
       points: [
@@ -153,54 +150,59 @@ export const businessLinePages: BusinessLine[] = [
   },
   {
     slug: "infrastructure",
+    image: { src: "/photos/brand/cng-station.jpg", alt: "Concept image of a Sarki Energy CNG station" },
     title: "Energy infrastructure",
-    status: "in-development",
+    status: "available",
     hero: {
       title: "Mini-grids, stations, depots and power plants.",
-      lead: "We’re developing the physical assets that move and make energy: mini-grids, CNG and fuel stations, independent power plants and depots. Here is what exists today and how to get involved.",
+      lead: "We plan, engineer and build the sites that move and make energy: mini-grids, CNG and fuel stations, independent power plants and depots, for owners, investors and communities.",
     },
-    servicesTitle: "What we’re building.",
+    servicesTitle: "What we build.",
     services: [
-      { title: "Mini-grids", text: "Generation and distribution for off-grid communities, estates and clusters.", icon: "users-three" },
-      { title: "CNG stations", text: "Compression and dispensing for converted vehicles and fleets.", icon: "gas-can" },
-      { title: "Fuel stations", text: "Retail stations for PMS, AGO and LPG under one canopy.", icon: "gas-pump" },
-      { title: "Independent power plants (IPP)", text: "Dedicated generation for industrial clusters and the grid.", icon: "factory" },
-      { title: "Depots", text: "Bulk storage that shortens the distance between supply and customer.", icon: "warehouse" },
+      { title: "Mini-grids", text: "Solar generation, storage and smart-metered distribution for communities and commercial clusters.", icon: "users-three", image: "/photos/brand/mini-grid.jpg" },
+      { title: "Independent power plants (IPP)", text: "Captive plants that combine gas engines or turbines, solar and high-voltage switchgear for round-the-clock industrial power.", icon: "factory", image: "/photos/brand/power-plant.jpg" },
+      { title: "CNG stations", text: "Mobile daughter stations and fast-fill dispensers for vehicles and fleets.", icon: "gas-can", image: "/photos/brand/cng-refuelling.jpg" },
+      { title: "Fuel stations", text: "Retail stations for PMS, AGO and LPG under one canopy.", icon: "gas-pump", image: "/photos/brand/fuel-station.jpg" },
+      { title: "LPG plants and depots", text: "Refilling plants, bulk tanks, manifolds, leak detection and fire suppression.", icon: "warehouse", image: "/photos/brand/lpg-station.jpg" },
+      { title: "EV charging stations", text: "DC fast-charging hubs powered by the grid, solar or both.", icon: "charging-station", image: "/photos/brand/ev-station.jpg" },
     ],
-    today: {
-      now: "Our engineering team delivers civil and pipeline works for CNG infrastructure, including an ongoing project in Kaduna. [confirm]",
-      next: "The first Sarki Energy mini-grids, stations and depots. Each will get its own page when it opens.",
-    },
+    stages: { title: "One team from first study to handover.", image: { src: "/photos/brand/battery-container.jpg", alt: "Engineers beside a black Sarki Energy container at a loading depot" }, steps: lifecycle },
     faqs: [
-      { q: "Can I visit a Sarki Energy station?", a: "Not yet. The station network is in development; each station will get its own page when it opens." },
-      { q: "Can you build infrastructure for us?", a: "Yes, through Engineering & EPC. We already deliver CNG civil and pipeline works. [confirm]" },
+      { q: "Can you build infrastructure for us?", a: "Yes. Send the site, the capacity you need and anything already designed. An engineer replies with next steps." },
+      { q: "Have you done this kind of work?", a: "Our engineering team delivers civil and pipeline works for CNG infrastructure, including an ongoing project in Kaduna." },
       { q: "How do I partner on a project?", a: "Tell us about the site or the investment you have in mind and we’ll set up a conversation." },
     ],
-    cta: { title: "Have a site or a stake in one?", text: "Landowners, investors, communities and operators: tell us what you have in mind.", primary: { label: "Partner with us", href: "/partners?interest=station" } },
+    cta: { title: "Have a site or a project in mind?", text: "Tell us where it is and what it needs to do. We reply with next steps.", primary: { label: "Request a quote", href: "/quote?service=infrastructure" } },
   },
   {
     slug: "logistics",
+    image: { src: "/photos/brand/tanker-white.jpg", alt: "A white Sarki Energy fuel tanker" },
     title: "Logistics & haulage",
-    status: "in-development",
+    status: "available",
     hero: {
-      title: "Energy to logistics and haulage. In development.",
-      lead: "We’re building a logistics and haulage arm for fuel and gas: transport, distribution and fleet solutions. Today, deliveries run through our supply business.",
+      title: "Fuel and gas, moved from depot to door.",
+      lead: "Haulage, distribution and fleet solutions for PMS, AGO, LPG and CNG, planned around your volumes and your sites.",
     },
-    servicesTitle: "What we’re building.",
+    servicesTitle: "What we move and manage.",
     services: [
-      { title: "Fuel and gas transport", text: "Tankers and trucks for PMS, AGO, LPG and CNG, run to safety standards.", icon: "truck" },
-      { title: "Distribution", text: "Planned routes from depot to customer, tracked from loading to delivery.", icon: "road-horizon" },
-      { title: "Fleet solutions", text: "Fuelling and energy planning for companies that run their own fleets.", icon: "gauge" },
+      { title: "Fuel and gas haulage", text: "Tankers and trucks for PMS, AGO, LPG and CNG, run to safety standards.", icon: "truck", image: "/photos/brand/cng-refuelling.jpg" },
+      { title: "Bulk and doorstep delivery", text: "Scheduled fuel and diesel, straight to telecom sites, factories, hotels, hospitals, construction sites and estates.", icon: "road-horizon", image: "/photos/brand/station-dusk.jpg" },
+      { title: "Fleet solutions", text: "Fuelling, CNG conversion and energy planning for companies that run their own fleets.", icon: "gauge", image: "/photos/brand/cng-station-white.jpg" },
     ],
-    today: {
-      now: "Fuel deliveries for supply customers are scheduled through Oil & gas trading. [confirm how transport is handled today]",
-      next: "A dedicated logistics fleet and tracked distribution for fuel and gas customers.",
+    stages: {
+      title: "From loading point to delivery note.", image: { src: "/photos/brand/cng-refuelling-wide.jpg", alt: "An engineer refuelling a truck beside a gas dispenser" },
+      steps: [
+        { kicker: "Request", title: "Product, volume, route", text: "Tell us what you move, how much and between which points." },
+        { kicker: "Plan", title: "Price and dates agreed", text: "You see the price and the schedule before anything moves." },
+        { kicker: "Move", title: "Loaded and on the road", text: "The right truck for the product, on the agreed day." },
+        { kicker: "Deliver", title: "Checked and signed for", text: "Quantities checked on arrival, with a delivery note for your records." },
+      ],
     },
     faqs: [
-      { q: "Can you deliver fuel to my site today?", a: "Yes, through Oil & gas trading. Request a quote with the product, quantity and delivery point." },
-      { q: "Do you offer haulage for other companies’ products?", a: "Not yet. Tell us what you move and we’ll keep you updated as the logistics business opens." },
+      { q: "Can you deliver fuel to my site?", a: "Yes. Request a quote with the product, quantity and delivery point." },
+      { q: "Do you haul other companies’ products?", a: "Tell us the product, volume and route, and we’ll confirm what we can take on." },
     ],
-    cta: { title: "Moving fuel or gas at scale?", text: "Tell us your volumes and routes. We’ll talk about supply today and logistics as it opens.", primary: partner },
+    cta: { title: "Moving fuel or gas?", text: "Tell us your volumes and routes. We reply with a price and a schedule.", primary: { label: "Request a quote", href: "/quote?service=logistics" } },
   },
 ];
 

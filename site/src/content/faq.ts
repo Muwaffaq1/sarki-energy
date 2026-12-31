@@ -35,7 +35,7 @@ export const faqGroups: { topic: string; title: string; faqs: { q: string; a: st
     title: "Who you’re working with.",
     faqs: [
       { q: "Where are you based?", a: "Our office is at 9, Zaria Street, Abuja. [confirm: other offices and service areas]" },
-      { q: "Which services are available now?", a: "Fuel and gas supply, solar and power systems, and engineering and EPC. Infrastructure, logistics and technology are in development, and each page says which is which." },
+      { q: "Which services are available now?", a: "Fuel and gas supply, solar and power systems, engineering and EPC, energy infrastructure, and logistics and haulage. Anything still in development, like the SarkiEnergy app, is labelled on its page." },
       { q: "Do you work with partners?", a: "Yes, on stations, supply and projects. See Partners." },
     ],
   },

@@ -11,7 +11,7 @@ export function ProjectGrid({ projects }: { projects: Card[] }) {
     <ul className={styles.grid}>
       {projects.map((p) => (
         <li key={p.href} className={styles.card}>
-          <div className={styles.media}>
+          <div className={styles.media} data-settle>
             <Image src={p.image} alt="" fill sizes="(min-width: 768px) 400px, 100vw" />
           </div>
           <div className={styles.body}>

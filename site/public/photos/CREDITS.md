@@ -1,31 +1,31 @@
-# Hero placeholder photography
+# Photography
 
-Free licences (Unsplash License / Pexels License): commercial use allowed, no attribution required. Placeholders until Sarki supplies its own photography.
+## brand/ (supplied by Sarki, 31 Dec 2026, shared Google Drive folder "SE")
 
-| File | Source |
-| --- | --- |
-| hero-fuel-depot.jpg | https://unsplash.com/photos/two-large-white-storage-tanks-in-a-field-L6aRJa0JsAY |
-| hero-solar-array.jpg | https://unsplash.com/photos/white-and-blue-solar-panels-hxUcl0nUsIY |
-| hero-industrial-plant.jpg | https://unsplash.com/photos/industrial-plant-illuminated-at-night-with-complex-machinery-qObu9oxpjSs |
-| hero-engineering.jpg | https://www.pexels.com/photo/technician-installing-solar-panels-on-rooftop-30285845/ |
+- `install-*.jpg`: photos of real installations. Other makers' brands show on some equipment.
+- Everything else carries Sarki branding and looks like concept imagery (stations, tankers, power plant, team). [confirm] with Sarki which are real before describing any of them as existing assets.
+- Supplied at about 1300px wide. Ask for the originals: the homepage hero needs at least 2400px.
 
-## Home placeholders (added 22 Oct 2026, Unsplash License)
+## store/ (Pexels License: commercial use allowed, no attribution required)
 
-| File | Unsplash photo |
-| --- | --- |
-| business-gas.jpg | photo-1759044271138 (rows of gas cylinders) |
-| business-logistics.jpg | photo-1656988826404 (tanker truck) |
-| business-technology.jpg | photo-1551288049 (analytics dashboard) |
-| project-home-solar.jpg | photo-1780445392792 (solar on a tiled roof) |
-| project-commercial-rooftop.jpg | photo-1724041875334 (rooftop panels) |
-| project-cng.jpg | photo-1565364507085 (excavator beside pipes) |
-| station-concept.jpg | photo-1695561324569 (unbranded station at night) |
-
-Project photos stand in for Sarki's own work and must be replaced before launch.
-| about-team-on-site.jpg | photo-1759922378275 (workers in PPE on site) |
-
-## Home hero (added 24 Nov 2026, Unsplash License)
+Stand-ins until Sarki sends its own product photos. They show the type of product, not the exact model.
 
 | File | Source |
 | --- | --- |
-| hero-lekki-bridge.jpg | https://unsplash.com/photos/a-large-bridge-over-a-body-of-water-at-night-Ww2j734hEcA (Opeyemi Adisa, Lekki-Ikoyi Link Bridge, Lagos) |
+| solar-fan.jpg | https://www.pexels.com/photo/13983948/ |
+| dc-fridge.jpg | https://www.pexels.com/photo/7045992/ |
+| lpg-cylinder.jpg | https://www.pexels.com/photo/36285352/ |
+| gas-regulator.jpg | https://www.pexels.com/photo/39785070/ |
+| prepaid-meter.jpg | https://www.pexels.com/photo/13785838/ |
+| smart-switches.jpg | https://www.pexels.com/photo/27629439/ |
+| power-station.jpg | https://www.pexels.com/photo/37489594/ |
+| solar-street-light.jpg | https://www.pexels.com/photo/29294301/ |
+| lpg-sphere.jpg | https://www.pexels.com/photo/27404517/ |
+| road-asphalt.jpg | https://www.pexels.com/photo/4390530/ |
+
+## From Sarki's company profile (SEL Profile.pdf, received 31 Dec 2026)
+
+- `brand/ceo-aliyu-sarki-nuhu.jpg`: portrait from the CEO's note, cropped inside its faded border. Ask for the original.
+- `brand/lpg-station.jpg`, `brand/mini-grid.jpg`, `brand/store-counter.jpg`, `brand/cng-refuelling-wide.jpg`: branded imagery. [confirm] which are real.
+- `partners/*.png`: logos cut from the "Our Reliable Partners" page. Ask for vector originals.
+- `/logos/partners/*.svg`: one-colour versions for the homepage strip. Jinko Solar from companieslogo.com, Deye traced from the logo on deyeinverter.com, the other eight traced from the profile. Taglines of Supanova, Kärtel and Junaid left out (unreadable at this size).

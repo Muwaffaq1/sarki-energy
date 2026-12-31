@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 import { ClearCart } from "@/components/store/ClearCart";
@@ -30,6 +31,7 @@ export default async function CompletePage({ searchParams }: Props) {
     <PageShell>
       <section className="section" aria-labelledby="page-title">
         <div className="container" style={{ display: "flex", flexDirection: "column", gap: "var(--space-16)", alignItems: "flex-start", maxWidth: 720 }}>
+          <Breadcrumbs items={[{ label: "Store", href: "/store" }]} current="Payment" />
           <h1 id="page-title" className="heading-1">{paid ? "Payment received." : "We couldn’t confirm that payment."}</h1>
           <p className="body-lg" style={{ color: "var(--ink-muted)" }}>
             {paid

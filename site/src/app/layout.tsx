@@ -1,18 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Archivo } from "next/font/google";
 import { Annotator } from "@/components/dev/Annotator";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { CartProvider } from "@/components/store/CartProvider";
 import { site } from "@/content/site";
-import "../styles/tokens.css";
 import "./globals.css";
 
-const hostGrotesk = localFont({
-  src: "../fonts/HostGrotesk-Variable.ttf",
-  weight: "300 800",
-  style: "normal",
-  display: "swap",
-  variable: "--font-host",
-});
+// One variable family for the whole site: normal width for text, 62% width for headlines (the display styles).
+const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], display: "swap", variable: "--font-archivo" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -40,10 +37,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-NG" className={hostGrotesk.variable}>
+    <html lang="en-NG" data-scroll-behavior="smooth" className={archivo.variable}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
-        <CartProvider>{children}</CartProvider>
+        <CartProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+          <WhatsAppButton />
+        </CartProvider>
         {/* Click-to-note design annotations, dev server only */}
         {process.env.NODE_ENV === "development" && <Annotator />}
       </body>

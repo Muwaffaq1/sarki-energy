@@ -18,6 +18,7 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Projects"
         title="Work we can stand behind."
+        image={{ src: "/photos/brand/install-green-roof.jpg", alt: "Solar panels along a green pitched roof" }}
         lead="Installations we have delivered and works in progress. We publish each project once the client is happy for us to."
       />
       <section className="section" style={{ paddingTop: 0 }} aria-label="All projects">

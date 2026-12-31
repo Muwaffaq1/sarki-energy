@@ -22,26 +22,23 @@ export const menus: Menu[] = [
     intro: {
       overline: "About",
       title: "Who we are and how we work.",
-      lead: "The company, the people and the standards behind every installation.",
+      lead: "Our mission, how we deliver a project, and a note from our CEO.",
       links: [{ label: "About Sarki Energy", href: "/about" }],
     },
+    // One link per page: the sections of /about are reached by reading it, not from five links to the same place.
     columns: [
       {
-        heading: "Company",
+        heading: "Work with us",
         items: [
-          { title: "Who we are", text: "An integrated energy company built for Nigeria.", href: "/about" },
-          { title: "Vision & mission", text: "What we are building, and why.", href: "/about#vision" },
-          { title: "Our approach", text: "Measure first, build to standard, stay accountable.", href: "/about#approach" },
-          { title: "Capabilities", text: "What we deliver today and what is in development.", href: "/about#lifecycle" },
+          { title: "Partners", text: "Work with us on stations, supply and projects.", href: "/partners" },
+          { title: "Careers", text: "Open roles in engineering, operations and supply.", href: "/careers" },
         ],
       },
       {
-        heading: "People & impact",
+        heading: "What we’re building",
         items: [
-          { title: "Leadership", text: "The people accountable for delivery.", href: "/about#leadership" },
+          { title: "Platforms", text: "CoPower Network, bearings.ng and energybase.ng.", href: "/platforms" },
           { title: "Sustainability", text: "Cleaner cooking, gas for transport, solar first.", href: "/sustainability" },
-          { title: "Careers", text: "Open roles in engineering, operations and supply.", href: "/careers" },
-          { title: "Partners", text: "Work with us on stations, supply and projects.", href: "/partners" },
         ],
       },
     ],
@@ -59,21 +56,21 @@ export const menus: Menu[] = [
     intro: {
       overline: "Our business",
       title: "Five businesses across the energy value chain.",
-      lead: "Some run today; others are being built. Every line is labelled, so you know which is which.",
+      lead: "Supply, power, engineering, infrastructure and haulage, from one accountable team.",
       links: [{ label: "All of our business", href: "/business" }],
     },
     columns: [
       {
         items: [
-          { title: "Oil & gas trading", text: "PMS, AGO, ATK, LPG and CNG, bulk and on schedule.", href: "/business/oil-gas-trading", status: "available" },
-          { title: "Power & renewables", text: "Solar, storage and hybrid systems sized on your load.", href: "/business/power-renewables", status: "available" },
-          { title: "Engineering & EPC", text: "Design, installation, commissioning and O&M.", href: "/business/engineering-epc", status: "available" },
+          { title: "Oil & gas trading", text: "PMS, AGO, ATK, LPG and CNG, bulk and on schedule.", href: "/business/oil-gas-trading" },
+          { title: "Power & renewables", text: "Solar, storage and hybrid systems sized on your load.", href: "/business/power-renewables" },
+          { title: "Engineering & EPC", text: "Design, installation, commissioning and O&M.", href: "/business/engineering-epc" },
         ],
       },
       {
         items: [
-          { title: "Energy infrastructure", text: "Mini-grids, CNG and fuel stations, IPP and depots.", href: "/business/infrastructure", status: "in-development" },
-          { title: "Logistics & haulage", text: "Fuel and gas haulage, distribution and fleets.", href: "/business/logistics", status: "in-development" },
+          { title: "Energy infrastructure", text: "Mini-grids, CNG and fuel stations, IPP and depots.", href: "/business/infrastructure" },
+          { title: "Logistics & haulage", text: "Fuel and gas haulage, distribution and fleets.", href: "/business/logistics" },
         ],
       },
     ],
@@ -105,7 +102,7 @@ export const menus: Menu[] = [
         items: [
           { title: "Solar & power", text: "Panels, inverters and hybrid systems.", href: "/products/power" },
           { title: "Energy storage", text: "Lithium batteries and commercial BESS.", href: "/products/power#storage" },
-          { title: "EV charging", text: "Chargers, cables and protection.", href: "/products/power#ev-charging", status: "in-development" },
+          { title: "EV charging", text: "Chargers, cables and protection.", href: "/products/power#ev-charging" },
         ],
       },
       {
@@ -143,6 +140,8 @@ export const menus: Menu[] = [
           { title: "Healthcare", text: "Hospitals, clinics, cold chain.", href: "/industries/healthcare" },
           { title: "Transport & mobility", text: "Fuel, CNG, EV charging, fleets.", href: "/industries/transport" },
           { title: "Government & public", text: "Agencies and public infrastructure.", href: "/industries/government" },
+          { title: "Agriculture & mining", text: "Farms, processing and mine sites.", href: "/industries/agriculture-mining" },
+          { title: "Construction", text: "Contractors, roads and estates.", href: "/industries/construction" },
           { title: "Energy companies", text: "Supply, infrastructure, services.", href: "/industries/energy-companies" },
         ],
       },
@@ -166,10 +165,4 @@ export const menus: Menu[] = [
 export const plainLinks = [
   { label: "Store", href: "/store" },
   { label: "Projects", href: "/projects" },
-];
-
-/** Homes | Business switch in the header (like a residential/business toggle). */
-export const audienceSwitch = [
-  { label: "Homes", href: "/homes" },
-  { label: "Business", href: "/business-solutions" },
 ];

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { ArticleGrid } from "@/components/insights/ArticleGrid";
 import { CTABand } from "@/components/layout/CTABand";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 import { articles, formatDate, getArticle } from "@/content/insights";
@@ -31,10 +31,7 @@ export default async function ArticlePage({ params }: Params) {
     <PageShell>
       <div className={`container ${styles.layout}`}>
         <article className={styles.article} aria-labelledby="article-title">
-          <nav aria-label="Breadcrumb" className={styles.crumbs}>
-            <Link href="/">Home</Link> <span aria-hidden="true">›</span> <Link href="/insights">Insights</Link> <span aria-hidden="true">›</span>{" "}
-            <span aria-current="page">{a.category}</span>
-          </nav>
+          <Breadcrumbs items={[{ label: "Insights", href: "/insights" }]} current={a.category} />
           <p className="overline" style={{ color: "var(--ink-muted)" }}>
             {a.category} · {a.minutes} min read · <time dateTime={a.date}>{formatDate(a.date)}</time>
           </p>

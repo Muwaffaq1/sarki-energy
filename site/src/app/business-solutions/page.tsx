@@ -4,6 +4,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { QuickServices } from "@/components/solutions/QuickServices";
 import { StoreShowcase } from "@/components/store/StoreShowcase";
 import { LinkTile } from "@/components/ui/LinkTile";
+import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { industries } from "@/content/home";
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
 export default function BusinessSolutionsPage() {
   return (
     <PageShell>
-      <PageHero eyebrow={page.eyebrow} title={page.title} lead={page.lead} image={page.image} />
-      <section className="section section--subtle" aria-labelledby="services-title">
+      <PageHero eyebrow={page.eyebrow} title={page.title} lead={page.lead} image={page.image} actions={<Button href={page.action.href} variant="primary" size="lg">{page.action.label}</Button>} />
+      <section id="services" className="section section--subtle" aria-labelledby="services-title">
         <div className="container">
           <SectionHeader id="services-title" title={page.servicesTitle} />
           <QuickServices items={page.services} />

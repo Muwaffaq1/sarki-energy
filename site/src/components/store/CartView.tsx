@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Minus, Plus, Trash } from "@phosphor-icons/react";
 import buttonStyles from "@/components/ui/Button.module.css";
-import { Icon } from "@/components/ui/Icon";
 import { formatNaira, getStoreProduct, type StoreProduct } from "@/content/store";
 import { useCart } from "./CartProvider";
 import styles from "./Cart.module.css";
@@ -76,7 +76,7 @@ export function CartView() {
       <ul className={styles.lines} aria-label="Items in your cart">
         {items.map(({ product, qty }) => (
           <li key={product.slug} className={styles.line}>
-            <span className={styles.thumb}><Icon name={product.icon} size={28} /></span>
+            <span className={styles.thumb}><Image src={product.image.src} alt="" fill sizes="56px" /></span>
             <div className={styles.lineText}>
               <Link href={`/store/${product.slug}`} className={styles.lineName}>{product.name}</Link>
               <span className={styles.linePrice}>{product.price === null ? "Price on request" : formatNaira(product.price * qty)}</span>

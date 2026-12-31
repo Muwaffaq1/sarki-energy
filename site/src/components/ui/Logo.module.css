@@ -3,5 +3,5 @@
 .letters { fill: var(--logo-on-mark); }
 .inverse .mark { fill: var(--logo-on-mark); }
 .inverse .letters { fill: var(--logo-mark); }
-.on-photo .mark { fill: var(--neutral-0); }
-.on-photo .letters { fill: var(--neutral-1000); }
+.on-photo .mark { fill: var(--logo-photo-mark, var(--neutral-0)); }
+.on-photo .letters { fill: var(--logo-photo-letters, var(--neutral-1000)); }

@@ -26,7 +26,7 @@ The system is built atomically: **atoms** (Icon, Button, IconButton, Input, Chec
 
 ## Typography
 
-- One family: **Host Grotesk** (variable, 300–800, SIL Open Font License, free for commercial use). Self-host the files in `fonts/`.
+- One family: **Archivo** (variable, weight 100–900, width 62–125, SIL Open Font License). Headlines at 62% width, bold, all caps; everything else at normal width in sentence case. The site loads it with `next/font/google`.
 - The scale is a Major Third (×1.25) from 16px, rounded to even numbers: 12 · 14 · 16 · 18 · 20 · 24 · 32 · 40 · 48 · 64 · 80. Every line height sits on the 4px grid.
 - Tracking tightens as type grows (`display-2xl` −0.04em → `heading-4` −0.01em) and opens slightly below 16px (`caption` +0.01em, `overline` +0.08em uppercase).
 - Weights: 600 for display and headings, 500 for labels and buttons, 400 for body. Avoid 700+ except in campaign display type.

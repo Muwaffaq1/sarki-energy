@@ -1,6 +1,6 @@
 .grid { display: grid; gap: var(--space-48); }
 
-.card { display: flex; flex-direction: column; gap: var(--space-16); }
+.card { position: relative; display: flex; flex-direction: column; gap: var(--space-16); }
 
 /* Placeholder until Sarki's photography lands. Same surface as the section, as in Figma. */
 .media {
@@ -19,11 +19,18 @@
   text-align: center;
 }
 
-.media img { object-fit: cover; }
+.media img { object-fit: cover; transition: transform var(--duration-480) var(--ease-out); }
+
+/* "View project" covers the whole card, so the photo and title are clickable too. */
+.card a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-16); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .media img { transform: scale(var(--motion-zoom)); }
+  .card:hover a svg { transform: translateX(var(--motion-nudge)); }
+}
 
 .body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); }
 .meta { display: flex; align-items: center; gap: var(--space-12); }
-.location { color: var(--ink-muted); font-size: 14px; line-height: 20px; letter-spacing: 0.005em; }
+.location { color: var(--ink-muted); font-size: 14px; line-height: 20px; letter-spacing: 0.01em; }
 .text { color: var(--ink-muted); }
 
 @media (min-width: 768px) {

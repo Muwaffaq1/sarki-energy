@@ -3,7 +3,8 @@
 
 .lines { display: flex; flex-direction: column; border-top: var(--border-1) solid var(--line); }
 .line { display: flex; align-items: center; gap: var(--space-16); padding-block: var(--space-16); border-bottom: var(--border-1) solid var(--line); }
-.thumb { display: grid; flex: none; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-8); background: var(--surface-brand); color: var(--accent-text-on-brand); }
+.thumb { position: relative; flex: none; overflow: hidden; width: 56px; height: 56px; border-radius: var(--radius-8); background: var(--surface-subtle); }
+.thumb img { object-fit: cover; }
 .lineText { display: flex; flex: 1; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .lineName { font-weight: 500; }
 .linePrice { color: var(--ink-muted); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }

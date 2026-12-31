@@ -22,16 +22,12 @@ PRIMITIVES = [
     ("neutral-500", "#73736e"), ("neutral-600", "#52524e"), ("neutral-700", "#3d3d3a"),
     ("neutral-800", "#262624"), ("neutral-900", "#171716"), ("neutral-950", "#0d0d0c"),
     ("neutral-1000", "#000000"),
-    # Lime: the single brand accent (24 Nov 2026, replaced Volt #2BB673). Built in OKLCH with a hue shift:
-    # warm yellow-green highlights (H 118) cooling toward the forest as it darkens (H 154). 500 is the signature.
-    ("lime-50", "#f4fbe0"), ("lime-100", "#e9f6bd"), ("lime-200", "#dbf18f"),
-    ("lime-300", "#cdea67"), ("lime-400", "#bee349"), ("lime-500", "#acd737"),
-    ("lime-600", "#83b431"), ("lime-700", "#50812a"), ("lime-800", "#2f5d24"),
-    ("lime-900", "#183f20"), ("lime-950", "#0a2816"),
-    # Forest: the brand base. Low chroma and cooler (H 145-160) so the lime has room to glow against it.
-    ("forest-50", "#f0f8f1"), ("forest-100", "#dfece0"), ("forest-200", "#c1d8c1"),
-    ("forest-300", "#9cbaa0"), ("forest-500", "#5c7a63"), ("forest-700", "#2e4a38"),
-    ("forest-800", "#1d3728"), ("forest-900", "#11281c"), ("forest-950", "#081c12"),
+    # Lime: the single brand accent (31 Dec 2026: taken from Sarki's own app, #b8ed7b, so site and app match).
+    # One OKLCH hue (H 130) end to end. 500 is the signature.
+    ("lime-50", "#f4ffe9"), ("lime-100", "#e8fdd3"), ("lime-200", "#d8fab6"),
+    ("lime-300", "#caf69c"), ("lime-400", "#bff187"), ("lime-500", "#b8ed7b"),
+    ("lime-600", "#9bd256"), ("lime-700", "#577c22"), ("lime-800", "#3c5717"),
+    ("lime-900", "#273a0f"), ("lime-950", "#162109"),
     # Status hues.
     ("green-100", "#dcfce7"), ("green-300", "#86efac"), ("green-500", "#22c55e"),
     ("green-700", "#15803d"), ("green-950", "#052e16"),
@@ -60,19 +56,20 @@ SEMANTIC = [
     ("ink-inverse", "{neutral-0}", "{neutral-950}", "Text and icons on surface-inverse."),
     ("ink-inverse-muted", "{neutral-400}", "{neutral-600}", "Secondary text and outline-button borders on surface-inverse (footer, CTA bands). 7:1+."),
     ("line-inverse", "{neutral-700}", "{neutral-300}", "Hairlines on surface-inverse. Decorative only."),
-    ("surface-brand", "{forest-950}", "{forest-950}", "Deep forest green brand bands: home hero, dark sections, CTA band, footer. Same in both themes."),
-    ("surface-brand-raised", "{forest-900}", "{forest-900}", "Cards and panels sitting on surface-brand."),
-    ("line-brand", "{forest-800}", "{forest-800}", "Hairlines and card borders on surface-brand. Decorative only."),
-    ("line-brand-strong", "{forest-500}", "{forest-500}", "Outline-button and control borders on surface-brand. 3:1+."),
+    ("surface-brand", "{neutral-900}", "{neutral-900}", "Charcoal brand bands, matching Sarki's black and white livery and app: home hero, dark sections, CTA band, footer. Same in both themes."),
+    ("surface-brand-raised", "{neutral-800}", "{neutral-800}", "Cards and panels sitting on surface-brand."),
+    ("line-brand", "{neutral-700}", "{neutral-700}", "Hairlines and card borders on surface-brand. Decorative only."),
+    ("line-brand-strong", "{neutral-500}", "{neutral-500}", "Outline-button and control borders on surface-brand. 3:1+."),
     ("ink-on-brand", "{neutral-0}", "{neutral-0}", "Text and icons on surface-brand and surface-brand-raised."),
-    ("ink-on-brand-muted", "{forest-200}", "{forest-200}", "Secondary text on surface-brand (7:1+) and surface-brand-raised."),
+    ("ink-on-brand-muted", "{neutral-400}", "{neutral-400}", "Secondary text on surface-brand (7:1) and surface-brand-raised (6:1)."),
     ("accent-text-on-brand", "{lime-300}", "{lime-300}", "Lime as text on surface-brand: eyebrows, links, highlighted words."),
     ("logo-mark", "{neutral-1000}", "{neutral-0}", "The logo disc. Black on light surfaces, white in dark mode. Logo only."),
     ("logo-on-mark", "{neutral-0}", "{neutral-1000}", "The \"se\" letters cut into the logo disc. Always the opposite of logo-mark. Logo only."),
     ("accent", "{lime-500}", "{lime-500}", "Lime. The one signal colour: the main CTA, active states, brand moments. One accent CTA per view."),
     ("accent-hover", "{lime-600}", "{lime-400}", "Hover and pressed fill for accent."),
-    ("on-accent", "{neutral-1000}", "{neutral-1000}", "Text and icons on an accent fill. Always black (12.5:1); white fails."),
-    ("accent-text", "{lime-800}", "{lime-400}", "Lime as text: links, active tab labels, on surface (7.7:1) or accent-soft."),
+    ("on-accent", "{neutral-1000}", "{neutral-1000}", "Text and icons on an accent fill. Always black (15:1); white fails."),
+    ("accent-text", "{lime-800}", "{lime-400}", "Lime as text: links, active tab labels, on surface (8.2:1) or accent-soft."),
+    ("accent-text-inverse", "{lime-500}", "{lime-800}", "Lime as text or icons on surface-inverse, which flips from near-black to near-white in dark mode."),
     ("accent-soft", "{lime-50}", "{lime-950}", "Tinted backgrounds behind accent-text: selected rows, promo badges."),
     ("success", "{green-700}", "{green-300}", "In stock, online, charging, completed. Text on surface or success-soft."),
     ("success-soft", "{green-100}", "{green-950}", "Background for success badges and banners."),
@@ -92,41 +89,47 @@ SEMANTIC = [
 # ── Typography ────────────────────────────────────────────────────────────────
 # Major Third (×1.25) from a 16px base, each step rounded to an even number:
 # 12 · 14 · 16 · 18 · 20 · 24 · 32 · 40 · 48 · 64 · 80. Line heights sit on the 4px grid.
-# Tracking tightens as size grows (Host Grotesk is wide-set); small text opens up.
+# Tracking tightens as size grows ; text sizes open up slightly (Archivo is tightly spaced).
+# Headlines (display-*, heading-1, heading-2) are Archivo at its narrowest width, bold, all caps, set nearly solid
+# (user choice, 31 Dec 2026, after YLLW). Everything else is the same family at normal width, in
+# sentence case, which is how YLLW uses its own typeface (one variable font, narrow for headlines, normal for text).
 TYPE_GROUPS = [
-    ("Display", "sans", [
-        ("display-2xl", 80, 80, "-0.04em", 600, "Hero headline on marketing pages. One per page."),
-        ("display-xl", 64, 72, "-0.035em", 600, "Hero headline on tablet; section openers on desktop."),
-        ("display-lg", 48, 56, "-0.03em", 600, "Hero headline on mobile; big campaign statements."),
+    ("Display", "display", [
+        ("display-2xl", 128, 112, "-0.01em", 800, "Largest campaign headline. One per page."),
+        ("display-xl", 80, 72, "-0.01em", 700, "Page titles on desktop."),
+        ("display-lg", 64, 60, "-0.01em", 700, "Page titles on tablet; section openers and closing bands on desktop."),
+    ]),
+    ("Headline", "display", [
+        ("heading-1", 48, 48, "-0.01em", 700, "Section title; page title on mobile."),
+        ("heading-2", 40, 40, "-0.01em", 700, "Smaller section title; section title on mobile."),
     ]),
     ("Heading", "sans", [
-        ("heading-1", 40, 48, "-0.025em", 600, "Page title."),
-        ("heading-2", 32, 40, "-0.02em", 600, "Section title."),
-        ("heading-3", 24, 32, "-0.015em", 600, "Card group and panel titles."),
-        ("heading-4", 20, 28, "-0.01em", 600, "Card titles, dialog titles."),
-        ("heading-5", 18, 24, "-0.005em", 600, "Small card titles, list group headers."),
+        ("heading-3", 24, 32, "-0.005em", 600, "Card group and panel titles."),
+        ("heading-4", 20, 28, "0em", 600, "Card titles, dialog titles."),
+        ("heading-5", 18, 24, "0em", 600, "Small card titles, list group headers."),
     ]),
     ("Body", "sans", [
-        ("body-lg", 18, 28, "0em", 400, "Lead paragraphs and hero sub-copy."),
-        ("body", 16, 24, "0em", 400, "Default running text. Keep lines near 65 characters."),
-        ("body-sm", 14, 20, "0.005em", 400, "Dense UI text, table cells, helper text."),
+        ("body-lg", 18, 28, "0.005em", 400, "Lead paragraphs and hero sub-copy."),
+        ("body", 16, 24, "0.01em", 400, "Default running text. Keep lines near 65 characters."),
+        ("body-sm", 14, 20, "0.01em", 400, "Dense UI text, table cells, helper text."),
     ]),
     ("Utility", "sans", [
-        ("label-lg", 16, 24, "0em", 500, "Large buttons and prominent form labels."),
-        ("label", 14, 20, "0.005em", 500, "Buttons, form labels, tabs, badges."),
+        ("label-lg", 16, 24, "0.01em", 500, "Large buttons and prominent form labels."),
+        ("label", 14, 20, "0.01em", 500, "Buttons, form labels, tabs, badges."),
         ("label-sm", 12, 16, "0.01em", 500, "Badges, chart legends, cart counts."),
         ("caption", 12, 16, "0.01em", 400, "Timestamps, footnotes, chart axes."),
         ("overline", 12, 16, "0.08em", 600, "Eyebrows above headings. Always uppercase."),
     ]),
     ("Numeric", "sans", [
-        ("numeric-xl", 48, 48, "-0.03em", 600, "Hero metrics: kWh, battery %, savings. Tabular figures."),
-        ("numeric-lg", 32, 40, "-0.02em", 600, "Stat tile values and prices on product pages. Tabular figures."),
+        ("numeric-xl", 48, 48, "-0.01em", 600, "Hero metrics: kWh, battery %, savings. Tabular figures."),
+        ("numeric-lg", 32, 40, "-0.005em", 600, "Stat tile values and prices on product pages. Tabular figures."),
         ("numeric", 16, 24, "0em", 500, "Prices on cards, table numbers, quantities. Tabular figures."),
     ]),
 ]
 
 FAMILIES = {
-    "sans": "\"Host Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "display": "\"Archivo\", \"Archivo Narrow\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+    "sans": "\"Archivo\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
     "mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
 }
 FONTS = [
@@ -283,7 +286,8 @@ def code_css():
             "}", ""]
     for _, fam, styles in TYPE_GROUPS:
         for n, s, lh, ls, w, _ in styles:
-            extra = " text-transform: uppercase;" if n == "overline" else ""
+            extra = " text-transform: uppercase;" if n == "overline" or fam == "display" else ""
+            extra += " font-stretch: 62%; word-spacing: 0.06em;" if fam == "display" else ""
             extra += " font-variant-numeric: tabular-nums;" if n.startswith("numeric") else ""
             out.append(f".{n} {{ font-family: var(--font-{fam}); font-size: {s}px; line-height: {lh}px; "
                        f"letter-spacing: {ls}; font-weight: {w};{extra} }}")

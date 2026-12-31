@@ -1,0 +1,53 @@
+.switch {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  height: var(--control-md);
+  padding: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--surface-subtle);
+}
+
+/* The highlight: one pill that slides between the two sides. */
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-4) 50% var(--space-4) var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--surface-inverse);
+  opacity: 0;
+  transition: transform var(--duration-240) var(--ease-out), opacity var(--duration-160) var(--ease-out);
+}
+.switch[data-side]::before { opacity: 1; }
+.switch[data-side="1"]::before { transform: translateX(100%); }
+
+.side {
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* Tap area covers the padding too. */
+  margin-block: calc(var(--space-4) * -1);
+  padding-inline: var(--space-16);
+  border-radius: var(--radius-full);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: color var(--duration-160) var(--ease-out), opacity var(--duration-120) var(--ease-hover);
+}
+/* 48px tall to the finger, 40px to the eye. */
+.side::after { content: ""; position: absolute; inset: calc(var(--space-4) * -1) 0; }
+.side[data-current] { color: var(--ink-inverse); }
+
+/* The tightest bars: smallest phones, and laptops where the full nav has just appeared. */
+@media (max-width: 389px), (min-width: 1280px) and (max-width: 1439px) { .side { padding-inline: var(--space-12); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .side:not([data-current]):hover { opacity: 0.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch::before { transition: opacity var(--duration-160) var(--ease-out); }
+}

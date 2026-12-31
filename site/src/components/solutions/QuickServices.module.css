@@ -23,12 +23,12 @@
   background: var(--accent);
   color: var(--on-accent);
 }
-.titleRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
-.title { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
-.text { display: flex; gap: var(--space-8); color: var(--ink-muted); font-size: 15px; line-height: 22px; }
-.arrow { flex: none; margin-top: 3px; color: var(--accent-text); transition: transform var(--duration-160) var(--ease-out); }
+.titleRow { position: relative; display: flex; flex-wrap: wrap; align-items: center; padding-right: var(--space-32); gap: var(--space-8); }
+.title { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.005em; }
+.text { color: var(--ink-muted); font-size: 15px; line-height: 22px; }
+.arrow { position: absolute; top: 4px; right: 0; color: var(--accent-text); transition: transform var(--duration-160) var(--ease-out); }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover { border-color: var(--line-strong); }
-  .card:hover .arrow { transform: translateX(3px); }
+  .card:hover .arrow { transform: translateX(var(--motion-nudge)); }
 }

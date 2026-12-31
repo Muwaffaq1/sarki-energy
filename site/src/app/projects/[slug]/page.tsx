@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTABand } from "@/components/layout/CTABand";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PageShell } from "@/components/layout/PageShell";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { Button } from "@/components/ui/Button";
@@ -35,10 +35,7 @@ export default async function CaseStudyPage({ params }: Params) {
     <PageShell>
       <section className="section" style={{ paddingBottom: "var(--space-32)" }} aria-labelledby="page-title">
         <div className="container">
-          <nav aria-label="Breadcrumb" className={styles.crumbs}>
-            <Link href="/">Home</Link> <span aria-hidden="true">›</span> <Link href="/projects">Projects</Link> <span aria-hidden="true">›</span>{" "}
-            <span aria-current="page">{p.title}, {p.location}</span>
-          </nav>
+          <Breadcrumbs items={[{ label: "Projects", href: "/projects" }]} current={`${p.title}, ${p.location}`} />
           <div className={styles.meta}>
             <ProjectStatus status={p.status} />
             <span className="overline" style={{ color: "var(--ink-muted)" }}>{p.line} · {p.location} · {p.year}</span>
