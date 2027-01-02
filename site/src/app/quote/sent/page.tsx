@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
+import { Suspense } from "react";
+import { QuoteReference } from "@/components/quote/QuoteReference";
+import { CheckCircle } from "@/components/ui/icons";
 import { Button } from "@/components/ui/Button";
 import styles from "./sent.module.css";
 
 export const metadata: Metadata = { title: "Quote request sent", robots: { index: false } };
 
 // Figma Templates → 25 Request a quote (sent 97:11814).
-export default async function QuoteSentPage({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {
-  const { ref } = await searchParams;
-  const reference = ref && /^SE-\d{4}-\d{4}$/.test(ref) ? ref : null;
+export default function QuoteSentPage() {
   const steps = [
     { n: "✓", title: "Request received", text: "Just now" },
-    { n: "2", title: "We confirm price and delivery", text: "[confirm: within 1 working day]" },
+    { n: "2", title: "We confirm price and delivery", text: "With availability and a delivery date." },
     { n: "3", title: "You decide", text: "No obligation until you accept the quote." },
   ];
   return (
@@ -19,10 +19,10 @@ export default async function QuoteSentPage({ searchParams }: { searchParams: Pr
       <main id="main" className={styles.main}>
         <div className={styles.card}>
           <CheckCircle size={48} className={styles.check} aria-hidden="true" />
-          {reference ? <p className="overline" style={{ color: "var(--ink-muted)" }}>Request {reference}</p> : null}
+          <Suspense fallback={null}><QuoteReference /></Suspense>
           <h1 className={styles.title}>Quote request sent.</h1>
           <p className={`body-lg ${styles.muted}`}>
-            An engineer will reply with price, availability and a delivery date by WhatsApp or email [confirm: within 1 working day].
+            An engineer will reply with price, availability and a delivery date by WhatsApp or email.
           </p>
           <ol className={styles.steps}>
             {steps.map((s, i) => (

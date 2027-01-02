@@ -1,4 +1,4 @@
-// Phosphor icons, regular weight: the design system's only icon set.
+// Named icons for content. The set and its weights live in ./icons.
 // Content refers to icons by name so it can live in the CMS; this map turns names into components.
 import {
   ArrowRight,
@@ -18,7 +18,7 @@ import {
   Lightning,
   Snowflake,
   DeviceMobile,
-  ShoppingBag,
+  ShoppingCart,
   Factory,
   FirstAidKit,
   Flame,
@@ -49,7 +49,7 @@ import {
   WhatsappLogo,
   Wrench,
   X,
-} from "@phosphor-icons/react/dist/ssr";
+} from "@/components/ui/icons";
 
 export const icons = {
   "arrow-right": ArrowRight,
@@ -59,7 +59,7 @@ export const icons = {
   lightning: Lightning,
   snowflake: Snowflake,
   "device-mobile": DeviceMobile,
-  "shopping-bag": ShoppingBag,
+  "shopping-bag": ShoppingCart,
   bed: Bed,
   "building-office": BuildingOffice,
   "caret-down": CaretDown,

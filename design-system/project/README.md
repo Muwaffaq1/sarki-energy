@@ -92,7 +92,7 @@ Productive by default. Sarki's interface should feel engineered: quick, exact, a
 
 ## Iconography
 
-- **Phosphor Icons**, regular weight, MIT licence (`@phosphor-icons/core` 2.1.1, or `@phosphor-icons/react` in React apps). The 42 icons in Assets → Icons are the approved set; add more from the same set and weight.
+- **Phosphor Icons**, Fill for things (pump, truck, phone) and Bold for symbols (arrows, ticks, menu, search; their Fill versions become solid blocks), as in `site/src/components/ui/icons.tsx`, MIT licence (`@phosphor-icons/core` 2.1.1, or `@phosphor-icons/react` in React apps). The 42 icons in Assets → Icons are the approved set; add more from the same set and weight.
 - Phosphor was chosen because it covers the domain (solar panel, battery charging, gas pump, gas can, charging station, plug, wind, factory, hard hat, gauge, flame) and ships six weights from one source.
 - Icons draw in `currentColor` on a 256 grid. Sizes: `icon-16`, `icon-20`, `icon-24`, `icon-32`, `icon-48`.
 - Business-line icons: Renewables `solar-panel`, Oil & Gas `gas-pump`, Engineering `hard-hat`, Technology `chart-line-up`, Research & Innovation `atom`.

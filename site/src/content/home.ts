@@ -1,6 +1,7 @@
 // Home page content, matching Figma (Templates → 01 Home, desktop 22:4 / mobile 22:625).
 // Shaped like the future CMS collections so it can move into Payload without changing the components.
 // Anything marked [confirm] must be checked with Sarki before launch (see design-system/copy/copy-deck.md).
+import { storeOpen } from "./store-status";
 import type { IconName } from "@/components/ui/Icon";
 import type { Capability } from "@/components/ui/Status";
 
@@ -45,9 +46,10 @@ export const appBand = {
 
 export const store = {
   title: "Have it all. And more.",
-  body: "Energy products, smart appliances and everyday essentials, ready to add to your cart.",
+  body: "Energy products, smart appliances and everyday essentials, in one store.",
   // Appliances showcase on the homepage. Products are placeholders [confirm] (content/store.ts).
   showcase: ["solar-fan", "dc-fridge", "portable-power-station", "smart-switch-pack"],
+  categories: ["Solar kits", "Batteries and power stations", "Smart home", "Smart appliances"],
 };
 
 export const support = {
@@ -231,7 +233,7 @@ export const footer = {
     {
       title: "Platforms",
       links: [
-        { label: "Store", href: "/store" },
+        { label: "Store", href: "/store", soon: !storeOpen },
         { label: "SarkiEnergy App", href: "/senergy", soon: true },
         { label: "CoPower Network", href: "/platforms#copower" },
         { label: "bearings.ng", href: "/platforms#planning", soon: true },

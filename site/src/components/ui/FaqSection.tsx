@@ -1,4 +1,4 @@
-import { Plus, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import { Plus, WhatsappLogo } from "@/components/ui/icons";
 import { contact } from "@/content/home";
 import styles from "./FaqSection.module.css";
 

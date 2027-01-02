@@ -3,7 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { useForm, type FieldErrors, type UseFormRegister } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, CheckCircle, Paperclip, X } from "@phosphor-icons/react";
+import { ArrowRight, CheckCircle, Paperclip, X } from "@/components/ui/icons";
 import { contact } from "@/content/home";
 import { enquiryForms, type EnquiryField, type EnquiryForm as Config } from "@/content/enquiries";
 import { upload } from "@/content/quote";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Briefcase } from "@phosphor-icons/react/dist/ssr";
+import { Briefcase } from "@/components/ui/icons";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { AsideCard, FormLayout, formLayoutStyles as s } from "@/components/forms/FormLayout";
 import { PageShell } from "@/components/layout/PageShell";
@@ -51,7 +51,7 @@ export default function CareersPage() {
         }
         aside={
           <AsideCard title="How we hire" tone="subtle">
-            <p className={s.muted}>We review applications against open and upcoming roles. If there’s a fit, we invite you to a conversation, then a practical assessment for technical roles. [confirm]</p>
+            <p className={s.muted}>We review applications against open and upcoming roles. If there’s a fit, we invite you to a conversation, then a practical assessment for technical roles.</p>
           </AsideCard>
         }
       />

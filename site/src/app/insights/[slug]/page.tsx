@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@/components/ui/icons";
 import { ArticleGrid } from "@/components/insights/ArticleGrid";
 import { CTABand } from "@/components/layout/CTABand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";

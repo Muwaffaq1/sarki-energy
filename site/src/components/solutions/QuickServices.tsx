@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@/components/ui/icons";
 import { Icon } from "@/components/ui/Icon";
 import { CapabilityStatus } from "@/components/ui/Status";
 import type { QuickService } from "@/content/solutions";

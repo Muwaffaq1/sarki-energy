@@ -10,7 +10,7 @@ export function enquirySchemaFor(kind: EnquiryForm["kind"]) {
     const message = `${verb} ${f.label.toLowerCase()}.`;
     let s: z.ZodTypeAny;
     if (f.type === "tel") {
-      s = z.string().trim().refine((v) => NG_PHONE.test(v.replace(/[\s-]/g, "")), "Enter an 11-digit Nigerian number, like 0803 123 4567.");
+      s = z.string().trim().refine((v) => NG_PHONE.test(v.replace(/[\s-]/g, "")), "Enter an 11-digit Nigerian number, like 0800 000 0000.");
     } else if (f.type === "email") {
       s = f.required
         ? z.string().trim().email("Check the email address.")

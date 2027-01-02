@@ -8,6 +8,7 @@
  */
 import { z } from "zod";
 import { getStoreProduct } from "@/content/store";
+import { storeOpen } from "@/content/store-status";
 import { reference, storeSubmission } from "@/lib/submissions";
 
 const schema = z.object({
@@ -21,6 +22,7 @@ const schema = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!storeOpen) return Response.json({ error: "The store isn’t open yet. Request a quote or message us on WhatsApp." }, { status: 503 });
   let raw: unknown;
   try {
     raw = await request.json();

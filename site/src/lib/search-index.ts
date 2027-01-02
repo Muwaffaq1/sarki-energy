@@ -37,6 +37,6 @@ export function buildSearchIndex(): SearchEntry[] {
     ...audiences.map((a) => ({ title: `For ${a.title.toLowerCase()}s`, text: a.hero.lead, href: `/for/${a.slug}`, type: "I am a…" })),
     ...caseStudies.map((p) => ({ title: `${p.title}, ${p.location}`, text: p.text, href: `/projects/${p.slug}`, type: "Project" })),
     ...articles.map((a) => ({ title: a.title, text: a.excerpt, href: `/insights/${a.slug}`, type: "Insight", keywords: a.category })),
-    ...faqGroups.flatMap((g) => g.faqs.map((f) => ({ title: f.q, text: f.a.replace(/\[confirm[^\]]*\]\.?\s*/g, ""), href: "/faq", type: "FAQ" }))),
+    ...faqGroups.flatMap((g) => g.faqs.map((f) => ({ title: f.q, text: f.a, href: "/faq", type: "FAQ" }))),
   ];
 }

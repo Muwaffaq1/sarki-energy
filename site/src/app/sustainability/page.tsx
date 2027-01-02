@@ -33,7 +33,7 @@ export default function SustainabilityPage() {
         label="How we report it"
         items={[
           { label: "What we’ll measure", text: "Diesel hours displaced by solar, LPG supplied in place of firewood and kerosene, and energy saved after audits." },
-          { label: "When we’ll publish", text: "Once monitoring data is verified, project by project. No estimates dressed up as results. [confirm]" },
+          { label: "When we’ll publish", text: "Once monitoring data is verified, project by project. No estimates dressed up as results." },
         ]}
       />
       <CTABand title="Start with an audit." text="It shows what is worth doing before you spend, and what it saves." primary={{ label: "Book an energy audit", href: "/quote?service=audit" }} />

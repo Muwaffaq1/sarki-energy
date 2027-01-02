@@ -1,15 +1,12 @@
 // Business line pages (/business/[line]), matching Figma Templates → 22 Business line.
-// Available lines: services, how we deliver, why it matters, questions.
+// Available lines: services, then questions.
 // In-development lines: what we're building, where it stands today, questions, and a way to get involved.
 // Never imply assets Sarki doesn't have (PRD §31). [confirm] marks facts Sarki must check before launch.
 import type { IconName } from "@/components/ui/Icon";
 import type { Capability } from "@/components/ui/Status";
-import { lifecycle } from "./about";
 
 /** Each service has its own photo on the business line page; the icon is for the /services list. */
 type Item = { title: string; text: string; icon: IconName; image: string };
-type Step = { kicker: string; title: string; text: string };
-type Point = { title: string; text: string };
 type Faq = { q: string; a: string };
 
 export type BusinessLine = {
@@ -20,8 +17,6 @@ export type BusinessLine = {
   image: { src: string; alt: string };
   servicesTitle: string;
   services: Item[];
-  stages?: { title: string; steps: Step[]; image: { src: string; alt: string } };
-  why?: { title: string; points: Point[] };
   today?: { now: string; next: string };
   faqs: Faq[];
   cta: { title: string; text: string; primary: { label: string; href: string } };
@@ -48,26 +43,9 @@ export const businessLinePages: BusinessLine[] = [
       { title: "CNG-powered generators", text: "Supply, gas piping and commissioning of sound-attenuated generators for factories, estates and commercial sites.", icon: "factory", image: "/photos/brand/gas-generator.jpg" },
       { title: "ATK and road products", text: "Aviation fuel, bitumen, coal tar, asphalt, and prime and tack coat emulsions.", icon: "road-horizon", image: "/photos/store/road-asphalt.jpg" },
     ],
-    stages: {
-      title: "From order to delivery note.", image: { src: "/photos/brand/tanker-white.jpg", alt: "A white Sarki Energy fuel tanker at a depot" },
-      steps: [
-        { kicker: "Request", title: "Product, quantity, site", text: "Tell us what you need, how much and where it goes." },
-        { kicker: "Confirm", title: "Price and date agreed", text: "You see price, quantity and delivery date before anything moves." },
-        { kicker: "Deliver", title: "On the agreed day", text: "Delivered to your tanks or site, with quantities checked on arrival." },
-        { kicker: "Record", title: "Paperwork you can file", text: "A delivery note for every drop, ready for your accounts." },
-      ],
-    },
-    why: {
-      title: "Fuel stops being the thing you chase.",
-      points: [
-        { title: "No dry tanks", text: "Deliveries are planned from your actual burn rate, not guesswork." },
-        { title: "One price, agreed first", text: "No surprises between the quote and the invoice." },
-        { title: "A record of every drop", text: "Quantities and delivery notes for every site you run." },
-      ],
-    },
     faqs: [
-      { q: "What is the minimum order?", a: "[confirm: minimum order volume]. Tell us the product, quantity and delivery point and we confirm price and availability." },
-      { q: "Where do you deliver?", a: "[confirm: delivery coverage]. We confirm the delivery date with your quote." },
+      { q: "What is the minimum order?", a: "It depends on the product and the delivery point. Tell us both, with the quantity you need, and we confirm price and availability." },
+      { q: "Where do you deliver?", a: "Tell us the delivery point and we confirm coverage and the delivery date with your quote." },
       { q: "Do you deliver cooking gas to homes?", a: "Yes. We deliver weight-checked refills and cylinder exchanges to households and estates. Order from the Homes page or by phone and we confirm the delivery time." },
     ],
     cta: { title: "Tell us what you burn in a month.", text: "Send the product, the volume and the site. We come back with a price and a delivery plan.", primary: quote },
@@ -90,23 +68,6 @@ export const businessLinePages: BusinessLine[] = [
       { title: "EV charging", text: "Grid, solar and hybrid-powered DC fast charging for electric vehicles and fleets. We also supply hybrid and electric vehicles.", icon: "charging-station", image: "/photos/brand/ev-station.jpg" },
       { title: "Street lights and water heaters", text: "Standalone solar lighting for streets and estates, and hot water from the sun.", icon: "lamp", image: "/photos/store/solar-street-light.jpg" },
     ],
-    stages: {
-      title: "Four stages, one accountable team.", image: { src: "/photos/brand/engineer-rooftop.jpg", alt: "A Sarki Energy engineer surveying a roof for solar" },
-      steps: [
-        { kicker: "Survey", title: "Roof, load and shading", text: "We log what you draw across a day and check orientation, pitch and shading before quoting." },
-        { kicker: "Design", title: "Sized on your day", text: "Array, inverter and battery matched to your evening peak and outage tolerance." },
-        { kicker: "Install", title: "Mounting, wiring, protection", text: "Certified mounting, correct cable sizing, surge and earth protection, a labelled board." },
-        { kicker: "Handover", title: "Commissioning and training", text: "Performance test, monitoring on your phone, and a walkthrough for the household." },
-      ],
-    },
-    why: {
-      title: "The difference shows up after sunset.",
-      points: [
-        { title: "Quiet nights", text: "No generator noise or fumes. The battery carries the evening." },
-        { title: "A bill you can plan", text: "Fuel and tariff swings stop driving your monthly spend." },
-        { title: "Cleaner by default", text: "Every kWh from the roof is one the generator didn’t burn." },
-      ],
-    },
     faqs: [
       { q: "How long does an installation take?", a: "It depends on the size of the system. We give you the dates once the design is approved. Commercial systems are scheduled with you." },
       { q: "What happens when it’s cloudy?", a: "The battery and grid or generator cover the gap. We size for rainy-season output, not brochure figures." },
@@ -132,19 +93,10 @@ export const businessLinePages: BusinessLine[] = [
       { title: "Electrical installation", text: "Boards, cabling and protection installed and labelled to standard.", icon: "plug", image: "/photos/brand/install-inverter-wall.jpg" },
       { title: "Commissioning and support", text: "Testing, handover, scheduled service and fault response.", icon: "shield-check", image: "/photos/brand/gas-generator.jpg" },
     ],
-    stages: { title: "From site to switch-on.", image: { src: "/photos/brand/power-plant.jpg", alt: "Concept image of a Sarki Energy power plant" }, steps: lifecycle },
-    why: {
-      title: "One contract. One team answering for it.",
-      points: [
-        { title: "Nothing falls between trades", text: "Design, supply and build sit with the same engineers." },
-        { title: "Documented work", text: "Drawings, test results and handover packs for every job." },
-        { title: "Here after handover", text: "Maintenance and monitoring from the team that built it." },
-      ],
-    },
     faqs: [
       { q: "Do you build projects designed by others?", a: "Yes. We review the design first and flag anything we would change before we build." },
-      { q: "Do you offer maintenance contracts?", a: "Yes. [confirm: contract terms and response times]." },
-      { q: "What size of project do you take on?", a: "From single buildings to industrial sites. [confirm: largest project to date]." },
+      { q: "Do you offer maintenance contracts?", a: "Yes. We agree the visits, response times and terms with you in writing." },
+      { q: "What size of project do you take on?", a: "From single buildings to industrial sites." },
     ],
     cta: { title: "Tell us what you are building.", text: "Send the site, the drawings if you have them, and your timeline. An engineer replies with next steps.", primary: { label: "Start a project", href: "/quote" } },
   },
@@ -166,7 +118,6 @@ export const businessLinePages: BusinessLine[] = [
       { title: "LPG plants and depots", text: "Refilling plants, bulk tanks, manifolds, leak detection and fire suppression.", icon: "warehouse", image: "/photos/brand/lpg-station.jpg" },
       { title: "EV charging stations", text: "DC fast-charging hubs powered by the grid, solar or both.", icon: "charging-station", image: "/photos/brand/ev-station.jpg" },
     ],
-    stages: { title: "One team from first study to handover.", image: { src: "/photos/brand/battery-container.jpg", alt: "Engineers beside a black Sarki Energy container at a loading depot" }, steps: lifecycle },
     faqs: [
       { q: "Can you build infrastructure for us?", a: "Yes. Send the site, the capacity you need and anything already designed. An engineer replies with next steps." },
       { q: "Have you done this kind of work?", a: "Our engineering team delivers civil and pipeline works for CNG infrastructure, including an ongoing project in Kaduna." },
@@ -189,15 +140,6 @@ export const businessLinePages: BusinessLine[] = [
       { title: "Bulk and doorstep delivery", text: "Scheduled fuel and diesel, straight to telecom sites, factories, hotels, hospitals, construction sites and estates.", icon: "road-horizon", image: "/photos/brand/station-dusk.jpg" },
       { title: "Fleet solutions", text: "Fuelling, CNG conversion and energy planning for companies that run their own fleets.", icon: "gauge", image: "/photos/brand/cng-station-white.jpg" },
     ],
-    stages: {
-      title: "From loading point to delivery note.", image: { src: "/photos/brand/cng-refuelling-wide.jpg", alt: "An engineer refuelling a truck beside a gas dispenser" },
-      steps: [
-        { kicker: "Request", title: "Product, volume, route", text: "Tell us what you move, how much and between which points." },
-        { kicker: "Plan", title: "Price and dates agreed", text: "You see the price and the schedule before anything moves." },
-        { kicker: "Move", title: "Loaded and on the road", text: "The right truck for the product, on the agreed day." },
-        { kicker: "Deliver", title: "Checked and signed for", text: "Quantities checked on arrival, with a delivery note for your records." },
-      ],
-    },
     faqs: [
       { q: "Can you deliver fuel to my site?", a: "Yes. Request a quote with the product, quantity and delivery point." },
       { q: "Do you haul other companies’ products?", a: "Tell us the product, volume and route, and we’ll confirm what we can take on." },

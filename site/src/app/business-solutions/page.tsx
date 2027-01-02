@@ -36,7 +36,7 @@ export default function BusinessSolutionsPage() {
           </ul>
         </div>
       </section>
-      <StoreShowcase id="business-store" title="Equipment for your site." text="Commercial solar, storage, lighting, bulk gas and EV charging." audience="business" />
+      <StoreShowcase id="business-store" title="Equipment for your site." text="Commercial solar, storage, lighting, bulk gas and EV charging." audience="business" groups={["Commercial solar", "Energy storage", "Lighting", "Bulk supply"]} />
       <CTABand tone="brand" title={page.cta.title} text={page.cta.text} primary={page.cta.primary} secondary={null} />
     </PageShell>
   );

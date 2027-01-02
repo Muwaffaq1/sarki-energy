@@ -1,3 +1,0 @@
-.photo { position: relative; aspect-ratio: 16 / 9; margin-bottom: var(--space-32); overflow: hidden; border-radius: var(--radius-16); background: var(--surface-subtle); }
-.photo img { object-fit: cover; }
-@media (min-width: 768px) { .photo { aspect-ratio: 21 / 9; margin-bottom: var(--space-48); } }

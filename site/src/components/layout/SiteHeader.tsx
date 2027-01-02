@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight, CaretDown, List, MagnifyingGlass, X } from "@phosphor-icons/react";
+import { ArrowRight, CaretDown, List, MagnifyingGlass, X } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { CapabilityStatus } from "@/components/ui/Status";
+import { SoonTag } from "@/components/ui/SoonTag";
+import { storeOpen } from "@/content/store-status";
 import { CartLink } from "@/components/store/CartLink";
 import { contact } from "@/content/home";
 import { AudienceSwitch } from "./AudienceSwitch";
@@ -166,6 +168,7 @@ export function SiteHeader() {
               onClick={close}
             >
               {l.label}
+              {l.soon ? <SoonTag /> : null}
             </Link>
           ))}
         </nav>
@@ -175,7 +178,7 @@ export function SiteHeader() {
           <Link href="/search" className={`${styles.iconButton} ${styles.search}`} aria-label="Search" onClick={close}>
             <MagnifyingGlass size={20} aria-hidden="true" />
           </Link>
-          <CartLink className={styles.iconButton} onClick={close} />
+          {storeOpen ? <CartLink className={styles.iconButton} onClick={close} /> : null}
           <Button href="/quote" variant="accent" className={styles.desktopOnly}>Request a quote</Button>
           <button
             ref={menuButtonRef}
@@ -349,7 +352,10 @@ function Drawer({ open, section, pathname, onNavigate, onDismiss }: DrawerProps)
           })}
           {plainLinks.map((l, i) => (
             <li key={l.href} className={styles.drawerRow} style={row(menus.length + 1 + i)}>
-              <Link href={l.href} className={styles.drawerSection} aria-current={pathname === l.href ? "page" : undefined} onClick={onNavigate}>{l.label}</Link>
+              <Link href={l.href} className={styles.drawerSection} aria-current={pathname === l.href ? "page" : undefined} onClick={onNavigate}>
+                {l.label}
+                {l.soon ? <SoonTag /> : null}
+              </Link>
             </li>
           ))}
         </ul>

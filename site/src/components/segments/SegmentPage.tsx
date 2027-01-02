@@ -1,4 +1,4 @@
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@/components/ui/icons";
 import { CTABand } from "@/components/layout/CTABand";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";

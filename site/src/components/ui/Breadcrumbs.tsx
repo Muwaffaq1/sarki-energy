@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { CaretRight } from "@/components/ui/icons";
 import styles from "./Breadcrumbs.module.css";
 
 const HOME = { label: "Home", href: "/" };

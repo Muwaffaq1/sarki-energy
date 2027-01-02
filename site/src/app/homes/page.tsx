@@ -24,7 +24,7 @@ export default function HomesPage() {
           <QuickServices items={page.services} />
         </div>
       </section>
-      <StoreShowcase title="Shop for your home." text="Solar kits, batteries, cooking gas and smart appliances." audience="home" />
+      <StoreShowcase title="A store for your home." text="Solar kits, batteries, cooking gas and smart appliances." audience="home" groups={["Solar kits", "Batteries and power stations", "Cooking gas", "Smart appliances"]} />
       <CTABand tone="brand" title={page.cta.title} text={page.cta.text} primary={page.cta.primary} secondary={null} />
     </PageShell>
   );

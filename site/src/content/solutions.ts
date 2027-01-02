@@ -10,15 +10,15 @@ export const homesPage = {
   title: "Power, gas and solar for your home.",
   lead: "Top up electricity, order cooking gas, go solar or make your home smart, from one company.",
   image: { src: "/photos/brand/home-solar.jpg", alt: "A family home with rooftop solar and a Sarki Energy battery by the door" },
-  action: { label: "Shop for your home", href: "/store?for=home" },
+  action: { label: "Request a quote", href: "/quote" },
   servicesTitle: "What do you need today?",
   services: [
     { title: "Buy electricity", text: "Top up your prepaid meter from the SarkiEnergy app. Coming soon.", href: "/senergy", icon: "lightning" },
-    { title: "Order cooking gas", text: "Weight-checked refills and exchanges, delivered to your door.", href: "/store/lpg-cylinder-12kg", icon: "gas-can" },
+    { title: "Order cooking gas", text: "Weight-checked refills and exchanges, delivered to your door.", href: "/quote?product=lpg", icon: "gas-can" },
     { title: "Solar installation", text: "Panels and batteries sized on what your home runs. Free survey.", href: "/quote?service=solar", icon: "solar-panel" },
     { title: "Smart homes", text: "Smart meters and switches that cut waste and stretch your battery.", href: "/quote?service=smart-home", icon: "lightbulb" },
     { title: "SarkiEnergy app", text: "Order, pay and track your energy from your phone.", href: "/senergy", icon: "device-mobile" },
-    { title: "Store", text: "Solar kits, batteries, gas and appliances for the house.", href: "/store?for=home", icon: "shopping-bag" },
+    { title: "Store", text: "Solar kits, batteries, gas and appliances for the house. Coming soon.", href: "/store", icon: "shopping-bag" },
   ] satisfies QuickService[],
   cta: { title: "Not sure where to start?", text: "Tell us about your home and what you spend on power. We’ll suggest the simplest fix.", primary: { label: "Talk to us", href: "/contact" } },
 };

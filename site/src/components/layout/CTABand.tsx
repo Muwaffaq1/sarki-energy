@@ -1,4 +1,4 @@
-import { ArrowRight, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, WhatsappLogo } from "@/components/ui/icons";
 import { Button } from "@/components/ui/Button";
 import { contact } from "@/content/home";
 import styles from "./CTABand.module.css";

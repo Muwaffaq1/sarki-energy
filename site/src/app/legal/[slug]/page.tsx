@@ -42,7 +42,6 @@ export default async function PolicyPage({ params }: Params) {
             </ul>
           </nav>
           <div className={styles.body}>
-            <p className={styles.draft} role="note">Draft for legal review. Sarki Energy’s lawyers will complete this policy before launch.</p>
             {p.sections.map((s, i) => (
               <div key={s.title} id={`s${i + 1}`} className={styles.block}>
                 <h2 className="heading-4">{i + 1}. {s.title}</h2>
