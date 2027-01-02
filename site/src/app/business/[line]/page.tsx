@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@/components/ui/icons";
 import { CTABand } from "@/components/layout/CTABand";
 import { ServiceCards } from "@/components/business/ServiceCards";
 import { Button } from "@/components/ui/Button";
 import { FaqSection } from "@/components/ui/FaqSection";
-import { NumberedPoints } from "@/components/ui/NumberedPoints";
 import { PageHero } from "@/components/ui/PageHero";
-import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Statements } from "@/components/ui/Statements";
-import { WidePhoto } from "@/components/ui/WidePhoto";
 import { businessLinePages, getBusinessLine } from "@/content/business-lines";
 import { contact } from "@/content/home";
 
@@ -27,8 +24,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /**
- * Business line page (Figma Templates → 22 Business line). Available lines show services, how we deliver,
- * why it matters and questions; in-development lines swap the middle for "Where it stands" (PRD §31).
+ * Business line page (Figma Templates → 22 Business line). Available lines show services and questions;
+ * in-development lines add "Where it stands" (PRD §31). How we deliver and Why it matters were removed at Sarki's request.
  */
 export default async function BusinessLinePage({ params }: Params) {
   const line = getBusinessLine((await params).line);
@@ -66,18 +63,6 @@ export default async function BusinessLinePage({ params }: Params) {
             <ServiceCards items={line.services} />
           </div>
         </section>
-
-        {line.stages ? (
-          <section className="section section--subtle" aria-labelledby="stages-title">
-            <div className="container">
-              <SectionHeader id="stages-title" eyebrow="How we deliver" title={line.stages.title} />
-              <WidePhoto {...line.stages.image} />
-              <ProcessSteps steps={line.stages.steps} />
-            </div>
-          </section>
-        ) : null}
-
-        {line.why ? <NumberedPoints id="why-title" eyebrow="Why it matters" title={line.why.title} points={line.why.points} /> : null}
 
         {line.today ? (
           <Statements

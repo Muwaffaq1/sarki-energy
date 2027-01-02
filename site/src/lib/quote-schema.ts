@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { getService, replyOptions, type Service } from "@/content/quote";
 
-// Nigerian numbers: 0803 123 4567, +234 803 123 4567 or 234803…; spaces and dashes allowed.
+// Nigerian numbers: 0800 000 0000, +234 800 000 0000 or 234800…; spaces and dashes allowed.
 export const NG_PHONE = /^(?:\+?234|0)[789][01]\d{8}$/;
 
 const base = {
@@ -10,7 +10,7 @@ const base = {
   phone: z
     .string()
     .trim()
-    .refine((v) => NG_PHONE.test(v.replace(/[\s-]/g, "")), "Enter an 11-digit Nigerian number, like 0803 123 4567."),
+    .refine((v) => NG_PHONE.test(v.replace(/[\s-]/g, "")), "Enter an 11-digit Nigerian number, like 0800 000 0000."),
   email: z.union([z.literal(""), z.string().trim().email("Check the email address, or leave it blank.")]).optional(),
   replyBy: z.enum(replyOptions),
   notes: z.string().trim().max(2000, "Keep notes under 2,000 characters.").optional(),

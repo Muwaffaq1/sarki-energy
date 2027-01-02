@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag } from "@phosphor-icons/react";
+import { ShoppingCart } from "@/components/ui/icons";
 import { useCart } from "./CartProvider";
 import styles from "./CartLink.module.css";
 
@@ -10,7 +10,7 @@ export function CartLink({ className, onClick }: { className?: string; onClick?:
   const { count } = useCart();
   return (
     <Link href="/cart" className={`${className ?? ""} ${styles.link}`} aria-label={count ? `Cart, ${count} item${count === 1 ? "" : "s"}` : "Cart"} onClick={onClick}>
-      <ShoppingBag size={20} aria-hidden="true" />
+      <ShoppingCart size={20} aria-hidden="true" />
       {count ? <span key={count} className={styles.badge} aria-hidden="true">{count > 9 ? "9+" : count}</span> : null}
     </Link>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { Pause, Play } from "@phosphor-icons/react";
+import { Pause, Play } from "@/components/ui/icons";
 import { TextLink } from "@/components/ui/TextLink";
 import { partners } from "@/content/partners";
 import styles from "./PartnerMarquee.module.css";
@@ -10,8 +10,6 @@ type Partner = (typeof partners)[number];
 
 // Equal area, not equal height, so wide wordmarks and tall lockups look the same size. Units are px at scale 1.
 const AREA = 7200;
-const half = Math.ceil(partners.length / 2);
-const rows = [partners.slice(0, half), partners.slice(half)];
 
 function Mark({ partner }: { partner: Partner }) {
   const width = Math.sqrt(AREA * partner.mark.ratio);
@@ -19,7 +17,7 @@ function Mark({ partner }: { partner: Partner }) {
   return <span className={styles.mark} style={style} />;
 }
 
-/** Partner logos in one colour, drifting in two opposite rows. Stands still, all ten in view, under reduced motion. */
+/** Partner logos in one colour, drifting in one row. Stands still, one of each, under reduced motion. */
 export function PartnerMarquee() {
   const [paused, setPaused] = useState(false);
   return (
@@ -36,20 +34,18 @@ export function PartnerMarquee() {
       </ul>
 
       <div className={styles.rows} data-paused={paused} aria-hidden="true">
-        {rows.map((row, r) => (
-          <div key={r} className={styles.row}>
-            {/* Two identical halves: moving by exactly one half loops without a seam. Each half repeats to outrun wide screens. */}
-            {[0, 1].map((h) => (
-              <div key={h} className={styles.half} data-copy={h > 0 || undefined}>
-                {[0, 1, 2].map((n) => (
-                  <div key={n} className={styles.set} data-copy={n > 0 || undefined}>
-                    {row.map((p) => <Mark key={p.name} partner={p} />)}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        ))}
+        <div className={styles.row}>
+          {/* Two identical halves: moving by exactly one half loops without a seam. Each half repeats to outrun wide screens. */}
+          {[0, 1].map((h) => (
+            <div key={h} className={styles.half} data-copy={h > 0 || undefined}>
+              {[0, 1, 2].map((n) => (
+                <div key={n} className={styles.set} data-copy={n > 0 || undefined}>
+                  {partners.map((p) => <Mark key={p.name} partner={p} />)}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="container">

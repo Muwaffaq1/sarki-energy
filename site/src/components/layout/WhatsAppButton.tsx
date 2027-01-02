@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { WhatsappLogo } from "@phosphor-icons/react";
+import { WhatsappLogo } from "@/components/ui/icons";
 import { contact } from "@/content/home";
 import styles from "./WhatsAppButton.module.css";
 

@@ -1,5 +1,6 @@
 // Header navigation and mega menus, matching Figma (Organisms → MegaMenu 73:836, SiteHeader Menu open 74:714 / 74:827).
 // Statuses are [confirm with Sarki before launch].
+import { storeOpen } from "./store-status";
 import type { Capability } from "@/components/ui/Status";
 
 export type MenuItem = { title: string; text?: string; href: string; status?: Capability };
@@ -85,7 +86,6 @@ export const menus: Menu[] = [
       lead: "Tell us the product, quantity and delivery point. We confirm price and delivery before you commit.",
       links: [
         { label: "All products", href: "/products" },
-        { label: "Shop the store", href: "/store" },
       ],
     },
     columns: [
@@ -163,6 +163,6 @@ export const menus: Menu[] = [
 ];
 
 export const plainLinks = [
-  { label: "Store", href: "/store" },
-  { label: "Projects", href: "/projects" },
+  { label: "Store", href: "/store", soon: !storeOpen },
+  { label: "Projects", href: "/projects", soon: false },
 ];

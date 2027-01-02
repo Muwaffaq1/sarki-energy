@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@/components/ui/icons";
 import styles from "./TextLink.module.css";
 
 /** Inline text action with an arrow: "Learn more", "Explore", "View project". Never the primary action. */

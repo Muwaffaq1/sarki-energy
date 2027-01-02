@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
+import { CheckCircle } from "@/components/ui/icons";
 import { TextLink } from "@/components/ui/TextLink";
 import { whoWeAre } from "@/content/home";
 import styles from "./WhoWeAre.module.css";

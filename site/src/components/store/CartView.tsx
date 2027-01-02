@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Minus, Plus, Trash } from "@phosphor-icons/react";
+import { Minus, Plus, Trash } from "@/components/ui/icons";
 import buttonStyles from "@/components/ui/Button.module.css";
 import { formatNaira, getStoreProduct, type StoreProduct } from "@/content/store";
 import { useCart } from "./CartProvider";

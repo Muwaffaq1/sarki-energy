@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EnvelopeSimple, MapPin, Phone } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple, MapPin, Phone } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
 import { contact, footer } from "@/content/home";
 import styles from "./SiteFooter.module.css";
@@ -47,7 +47,7 @@ export function SiteFooter() {
 
       <div className="container">
         <div className={styles.legal}>
-          <p>© 2026 {footer.company.legalName}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {footer.company.legalName}. All rights reserved.</p>
           <ul>
             {footer.legal.map(([label, href]) => (
               <li key={href}>

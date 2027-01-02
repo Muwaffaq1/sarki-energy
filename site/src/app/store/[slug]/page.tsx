@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Check } from "@phosphor-icons/react/dist/ssr";
+import { Check } from "@/components/ui/icons";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PageShell } from "@/components/layout/PageShell";
 import { AddToCart } from "@/components/store/AddToCart";

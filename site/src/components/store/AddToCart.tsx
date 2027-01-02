@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, ShoppingBag } from "@phosphor-icons/react";
+import { Check, ShoppingCart } from "@/components/ui/icons";
 import buttonStyles from "@/components/ui/Button.module.css";
 import { useCart } from "./CartProvider";
 import styles from "./AddToCart.module.css";
@@ -26,7 +26,7 @@ export function AddToCart({ slug, name, size = "md", block }: { slug: string; na
       >
         {/* Both faces share one cell, so the button keeps its width while they cross-fade. */}
         <span className={styles.stack} data-added={added}>
-          <span className={styles.face} aria-hidden={added}><ShoppingBag size={18} aria-hidden="true" />Add to cart</span>
+          <span className={styles.face} aria-hidden={added}><ShoppingCart size={18} aria-hidden="true" />Add to cart</span>
           <span className={styles.face} aria-hidden={!added}><Check size={18} aria-hidden="true" />Added</span>
         </span>
       </button>

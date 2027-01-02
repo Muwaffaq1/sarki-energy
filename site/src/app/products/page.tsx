@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@/components/ui/icons";
 import { EnergyProducts } from "@/components/home/EnergyProducts";
 import { CTABand } from "@/components/layout/CTABand";
 import { Button } from "@/components/ui/Button";

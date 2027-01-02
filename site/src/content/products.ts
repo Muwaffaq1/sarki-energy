@@ -47,7 +47,7 @@ export const productCategoryPages: ProductCategory[] = [
       { slug: "lng", name: "Liquefied natural gas (LNG)", text: "For large industrial users. In development.", status: "in-development", icon: "flame", image: "/photos/store/lpg-sphere.jpg" },
     ],
     faqs: [
-      { q: "What is the minimum order?", a: "[confirm: minimum order volume]. Tell us the product, quantity and delivery point and we confirm price and availability." },
+      { q: "What is the minimum order?", a: "It depends on the product and the delivery point. Tell us both, with the quantity you need, and we confirm price and availability." },
       { q: "Can you deliver on a fixed schedule?", a: "Yes. We plan recurring deliveries around your consumption and adjust them as it changes." },
       { q: "Do you deliver cooking gas to homes?", a: "Yes. Weight-checked refills and cylinder exchanges for households and estates. Businesses can arrange scheduled refills." },
     ],
@@ -70,7 +70,7 @@ export const productCategoryPages: ProductCategory[] = [
     faqs: [
       { q: "Can I buy equipment without installation?", a: "Yes. We can also install it, or check an installer’s design before you buy." },
       { q: "What warranty comes with the equipment?", a: "Warranty terms depend on the manufacturer and are confirmed with your quote." },
-      { q: "Which brands do you supply?", a: "Our partners include Deye, Felicity Solar and Jinko Solar. We specify equipment for your load rather than push one brand." },
+      { q: "Which brands do you supply?", a: "Deye is one of our partners. We specify equipment for your load rather than push one brand." },
     ],
     cta: { title: "Send us your parts list.", text: "Panels, inverters, batteries or a full system: we quote project and wholesale supply." },
   },
@@ -84,14 +84,14 @@ export const productCategoryPages: ProductCategory[] = [
     // Placeholder until Sarki supplies a road-works photo.
     image: { src: "/photos/store/road-asphalt.jpg", alt: "A road roller on fresh asphalt" },
     products: [
-      { slug: "bitumen", name: "Bitumen", text: "Penetration-grade binder for asphalt and surface dressing. [confirm grades]", status: "available", icon: "drop-half" },
+      { slug: "bitumen", name: "Bitumen", text: "Penetration-grade binder for asphalt and surface dressing.", status: "available", icon: "drop-half" },
       { slug: "asphalt", name: "Asphalt", text: "Hot-mix asphalt for roads, estates and paving.", status: "available", icon: "road-horizon" },
       { slug: "coal-tar", name: "Coal tar", text: "Binders and sealants for road surfaces.", status: "available", icon: "drop-half" },
       { slug: "emulsions", name: "Emulsions and cutbacks", text: "Prime and tack coats for new and resurfaced roads.", status: "available", icon: "truck" },
     ],
     faqs: [
-      { q: "Do you supply to government road projects?", a: "Yes. [confirm: procurement registrations]. Send the bill of quantities and we quote against it." },
-      { q: "Can you deliver to site?", a: "[confirm: delivery and haulage for road materials]. We confirm delivery with the quote." },
+      { q: "Do you supply to government road projects?", a: "Yes. Send the bill of quantities and we quote against it." },
+      { q: "Can you deliver to site?", a: "Tell us where the site is and we confirm delivery with the quote." },
     ],
     cta: { title: "Building a road?", text: "Send the grade, the quantity and the site. We come back with a price and a delivery plan." },
   },

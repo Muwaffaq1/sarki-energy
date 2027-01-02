@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { MagnifyingGlass } from "@phosphor-icons/react";
+import { MagnifyingGlass } from "@/components/ui/icons";
 import type { SearchEntry } from "@/lib/search-index";
 import styles from "./SearchBox.module.css";
 

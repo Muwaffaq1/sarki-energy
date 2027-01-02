@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+import { storeOpen } from "./src/content/store-status";
 
 initOpenNextCloudflareForDev();
 
@@ -20,6 +21,8 @@ const nextConfig: NextConfig = {
       { source: "/business/technology", destination: "/senergy", permanent: true },
       { source: "/products/petroleum", destination: "/products/fuels", permanent: true },
       { source: "/products/gas", destination: "/products/fuels", permanent: true },
+      // Temporary, so browsers don't remember it once the store opens.
+      ...(storeOpen ? [] : ["/store/:path+", "/cart"].map((source) => ({ source, destination: "/store", permanent: false }))),
     ];
   },
 };

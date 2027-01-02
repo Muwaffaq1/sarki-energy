@@ -20,7 +20,7 @@ const kinds = [
   { title: "Projects and EPC", text: "Developers and contractors who need engineering and installation capacity.", icon: "hard-hat" },
   { title: "Finance and investment", text: "Financing for systems, stations and infrastructure.", icon: "receipt" },
   { title: "Government and development", text: "Energy access, public infrastructure and programmes.", icon: "road-horizon" },
-  { title: "SolarConnect partnership", text: "Solar installers, suppliers and financiers working with us through SolarConnect. [confirm partnership terms]", icon: "solar-panel" },
+  { title: "SolarConnect partnership", text: "Solar installers, suppliers and financiers working with us through SolarConnect.", icon: "solar-panel" },
 ] as const;
 
 const steps = [
@@ -30,7 +30,7 @@ const steps = [
   { kicker: "Agree", title: "A written agreement", text: "Roles, responsibilities and timelines on paper." },
 ];
 
-// Composed from the design system (no Figma template). Logos are the ones Sarki lists in its company profile.
+// Composed from the design system (no Figma template). Logos are the partners Sarki has approved.
 export default function PartnersPage() {
   return (
     <PageShell>
@@ -63,7 +63,7 @@ export default function PartnersPage() {
         }
         aside={
           <AsideCard title="What happens next" tone="subtle">
-            <p className={s.muted}>Our partnerships team reads every enquiry and replies to set up a conversation [confirm: within 3 working days].</p>
+            <p className={s.muted}>Our partnerships team reads every enquiry and replies to set up a conversation.</p>
           </AsideCard>
         }
       />

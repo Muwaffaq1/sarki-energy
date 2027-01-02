@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MapPin } from "@phosphor-icons/react/dist/ssr";
+import { MapPin } from "@/components/ui/icons";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";

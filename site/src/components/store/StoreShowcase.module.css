@@ -16,12 +16,13 @@
   color: var(--ink);
 }
 .head { display: flex; flex-direction: column; gap: var(--space-24); margin-bottom: var(--space-48); }
+.titleWrap { display: flex; flex-direction: column; gap: var(--space-12); }
 .title { text-wrap: balance; }
-.text { margin-top: calc(var(--space-12) * -1); max-width: 52ch; color: var(--ink-muted); font-size: 18px; line-height: 28px; }
+.text { text-wrap: pretty; margin-top: calc(var(--space-12) * -1); max-width: 52ch; color: var(--ink-muted); font-size: 18px; line-height: 28px; }
 @media (min-width: 768px) {
-  /* The button centres on the title's line; the text sits under the title. */
-  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-12) var(--space-24); }
-  .text { grid-column: 1; grid-row: 2; margin-top: 0; }
+  /* The button sits on the title's line; the text sits under the title. */
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-12) var(--space-24); }
+  .text { text-wrap: pretty; grid-column: 1; grid-row: 2; margin-top: 0; }
 }
 .grid { display: grid; gap: var(--space-16); }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

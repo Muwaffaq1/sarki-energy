@@ -50,9 +50,9 @@ export default async function CaseStudyPage({ params }: Params) {
         </div>
       </div>
 
-      <section className="section" aria-label="Results">
+      <section className="section" aria-label="About the project">
         <div className="container">
-          <ul className={styles.stats}>
+          {p.stats.length > 0 ? <ul className={styles.stats}>
             {p.stats.map((s) => (
               <li key={s.label} className={styles.stat}>
                 <span className={styles.statLabel}><Icon name={s.icon} size={20} />{s.label}</span>
@@ -63,7 +63,7 @@ export default async function CaseStudyPage({ params }: Params) {
                 <span className={styles.statNote}>{s.note}</span>
               </li>
             ))}
-          </ul>
+          </ul> : null}
 
           <div className={styles.split}>
             <div className={styles.story}>
@@ -75,7 +75,7 @@ export default async function CaseStudyPage({ params }: Params) {
               ))}
             </div>
             <aside className={styles.aside}>
-              <p className="heading-5">Want numbers like these for your site?</p>
+              <p className="heading-5">Want this for your site?</p>
               <p className={styles.muted}>Tell us the site and what it runs. We measure first, then quote.</p>
               <Button href="/quote" variant="accent">Request a quote</Button>
               <TextLink href={p.line === "Engineering & EPC" ? "/business/engineering-epc" : "/business/power-renewables"}>{`About ${p.line}`}</TextLink>

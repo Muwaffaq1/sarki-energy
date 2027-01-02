@@ -47,6 +47,7 @@ Composed from the design system (no Figma template, by decision on 22 Oct 2026):
 
 ## Before launch
 
+- Store: closed for now. Set `storeOpen` to `true` in `src/content/store-status.ts` to bring back the cart, product pages and checkout.
 - Every `[confirm]` in `src/content/*` needs Sarki’s answer (statuses, figures, delivery areas, reply times).
 - Legal pages are drafts for legal review.
 - Placeholder photos (see `public/photos/CREDITS.md`) need replacing with Sarki’s own, especially projects.

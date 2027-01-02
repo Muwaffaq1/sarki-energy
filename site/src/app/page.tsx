@@ -37,7 +37,7 @@ export default function HomePage() {
         <OurBusiness />
         <FeaturedWork />
         <PartnerMarquee />
-        <StoreShowcase title={store.title} text={store.body} slugs={store.showcase} />
+        <StoreShowcase title={store.title} text={store.body} slugs={store.showcase} groups={store.categories} />
         <CTABand
           tone="brand"
           title={support.title}

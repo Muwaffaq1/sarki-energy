@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EnvelopeSimple, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple, MapPin, Phone, WhatsappLogo } from "@/components/ui/icons";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { AsideCard, FormLayout, formLayoutStyles as s } from "@/components/forms/FormLayout";
 import { PageShell } from "@/components/layout/PageShell";
@@ -27,11 +27,9 @@ export default function ContactPage() {
               <a href={contact.phoneHref}><Phone size={16} aria-hidden="true" />{contact.phone}</a>
               <a href={contact.whatsappHref}><WhatsappLogo size={16} aria-hidden="true" />WhatsApp</a>
               <a href={`mailto:${contact.email}`}><EnvelopeSimple size={16} aria-hidden="true" />{contact.email}</a>
-              <p className={s.small}>[confirm: department emails and phone lines for sales, projects and support]</p>
             </AsideCard>
             <AsideCard title="Visit" tone="subtle">
               <p style={{ display: "flex", gap: "var(--space-8)" }}><MapPin size={20} aria-hidden="true" style={{ flex: "none", marginTop: 2 }} />{contact.address}</p>
-              <p className={s.muted}>[confirm: opening hours]</p>
               <TextLink href="https://maps.google.com/?q=9+Zaria+Street+Abuja">Open in Maps</TextLink>
             </AsideCard>
             <AsideCard title="Need a price?">

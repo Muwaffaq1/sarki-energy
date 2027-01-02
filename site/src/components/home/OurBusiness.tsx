@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { businessAreas } from "@/content/home";
 import styles from "./OurBusiness.module.css";
@@ -20,7 +20,7 @@ export function OurBusiness() {
                 </div>
                 <div className={styles.headRow}>
                   <h3 className={styles.name}>{area.title}</h3>
-                  <ArrowRight size={24} weight="bold" aria-hidden="true" className={styles.arrow} />
+                  <ArrowRight size={24} aria-hidden="true" className={styles.arrow} />
                 </div>
                 <p className={styles.text}>{area.text}</p>
               </Link>

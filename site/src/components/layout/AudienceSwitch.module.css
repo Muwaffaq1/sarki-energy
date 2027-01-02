@@ -6,7 +6,8 @@
   height: var(--control-md);
   padding: var(--space-4);
   border-radius: var(--radius-full);
-  background: var(--surface-subtle);
+  /* An outline, not a tint: a tint all but vanishes on the black header in dark mode. */
+  box-shadow: inset 0 0 0 var(--border-1) var(--line-strong);
 }
 
 /* The highlight: one pill that slides between the two sides. */
@@ -16,10 +17,8 @@
   inset: var(--space-4) 50% var(--space-4) var(--space-4);
   border-radius: var(--radius-full);
   background: var(--surface-inverse);
-  opacity: 0;
-  transition: transform var(--duration-240) var(--ease-out), opacity var(--duration-160) var(--ease-out);
+  transition: transform var(--duration-240) var(--ease-out);
 }
-.switch[data-side]::before { opacity: 1; }
 .switch[data-side="1"]::before { transform: translateX(100%); }
 
 .side {
@@ -30,13 +29,13 @@
   margin-block: calc(var(--space-4) * -1);
   padding-inline: var(--space-16);
   border-radius: var(--radius-full);
-  color: var(--ink);
+  color: var(--ink-muted);
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  transition: color var(--duration-160) var(--ease-out), opacity var(--duration-120) var(--ease-hover);
+  transition: color var(--duration-160) var(--ease-out);
 }
 /* 48px tall to the finger, 40px to the eye. */
 .side::after { content: ""; position: absolute; inset: calc(var(--space-4) * -1) 0; }
@@ -46,8 +45,8 @@
 @media (max-width: 389px), (min-width: 1280px) and (max-width: 1439px) { .side { padding-inline: var(--space-12); } }
 
 @media (hover: hover) and (pointer: fine) {
-  .side:not([data-current]):hover { opacity: 0.7; }
+  .side:not([data-current]):hover { color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .switch::before { transition: opacity var(--duration-160) var(--ease-out); }
+  .switch::before { transition: none; }
 }

@@ -77,7 +77,7 @@ export const industries: Segment[] = [
     needs: [
       { title: "Silent nights for guests", text: "Batteries carry rooms through the night without a generator hum." },
       { title: "Kitchens that keep cooking", text: "Bulk LPG and cylinder refills on schedule." },
-      { title: "Hot water from the sun", text: "Solar water heaters cut a large share of the energy bill. [confirm]" },
+      { title: "Hot water from the sun", text: "Solar water heaters cut a large share of the energy bill." },
     ],
     offer: ["solar", "gas", "fuel"],
   },
@@ -115,7 +115,7 @@ export const industries: Segment[] = [
     hero: { title: "Keep fleets moving and fuel costs down.", lead: "Bulk diesel and petrol for fleets, CNG for vehicles that switch, and charging for electric ones." },
     needs: [
       { title: "Fuel where your vehicles are", text: "Deliveries to depots on a schedule." },
-      { title: "Lower cost per kilometre", text: "CNG usually runs cheaper than petrol or diesel. [confirm]" },
+      { title: "Lower cost per kilometre", text: "CNG usually runs cheaper than petrol or diesel." },
       { title: "Ready for electric", text: "Fast charging powered by the grid, solar or both." },
     ],
     offer: ["fuel", "gas", "ev"],
@@ -141,7 +141,7 @@ export const industries: Segment[] = [
     hero: { title: "A partner across the energy value chain.", lead: "Bulk supply, engineering and infrastructure work for operators, distributors and developers." },
     needs: [
       { title: "Reliable bulk supply", text: "Products sourced and delivered to agreed volumes." },
-      { title: "Engineering capacity", text: "EPC and civil works, including CNG infrastructure. [confirm]" },
+      { title: "Engineering capacity", text: "EPC and civil works, including CNG infrastructure." },
       { title: "Station partnerships", text: "We’re developing a station network and looking for partners." },
     ],
     offer: ["fuel", "gas", "epc", "stations"],
@@ -210,7 +210,7 @@ export const audiences: Segment[] = [
     hero: { title: "Supply for your station, and a network to join.", lead: "PMS, AGO and LPG supply for independent stations, and partnership on the Sarki Energy station network, which is in development." },
     needs: [
       { title: "Product on time", text: "Deliveries planned around your sales, not ours." },
-      { title: "More to sell", text: "LPG, CNG and EV charging can add revenue per site. [confirm]" },
+      { title: "More to sell", text: "LPG, CNG and EV charging can add revenue per site." },
       { title: "A network to grow with", text: "The Sarki Energy station network is in development." },
     ],
     offer: ["fuel", "gas", "stations"],

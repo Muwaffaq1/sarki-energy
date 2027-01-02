@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { useForm, useWatch, type FieldErrors, type UseFormRegister } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, ArrowRight, Paperclip, WhatsappLogo, X } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, Paperclip, WhatsappLogo, X } from "@/components/ui/icons";
 import { contact } from "@/content/home";
 import { getService, replyOptions, services, upload, type Field } from "@/content/quote";
 import { quoteSchemaFor, summarise, type QuoteInput } from "@/lib/quote-schema";
@@ -187,9 +187,9 @@ export function QuoteForm({ initialService, initialDetails = {} }: Props) {
           <span className={styles.step}>{service ? 3 : 2}</span> Your details
         </legend>
         <div className={styles.fields}>
-          <TextField label="Your name" name="name" required half register={register} error={errors.name?.message} autoComplete="name" placeholder="Amina Bello" />
+          <TextField label="Your name" name="name" required half register={register} error={errors.name?.message} autoComplete="name" placeholder="Full name" />
           <TextField label="Organisation" name="organisation" half register={register} autoComplete="organization" placeholder="Optional" />
-          <TextField label="Phone" name="phone" type="tel" required half register={register} error={errors.phone?.message} autoComplete="tel" placeholder="0803 123 4567" />
+          <TextField label="Phone" name="phone" type="tel" required half register={register} error={errors.phone?.message} autoComplete="tel" placeholder="0800 000 0000" />
           <TextField label="Email" name="email" type="email" half register={register} error={errors.email?.message} autoComplete="email" placeholder="Optional" />
           <Choice name="replyBy" label="Best way to reply" options={replyOptions.map((o) => ({ value: o, label: o }))} register={register} />
         </div>

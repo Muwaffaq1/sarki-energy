@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/Button";
 import { appBand } from "@/content/home";
 import styles from "./Platforms.module.css";

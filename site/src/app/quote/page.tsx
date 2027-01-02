@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { EnvelopeSimple, Phone } from "@phosphor-icons/react/dist/ssr";
+import { Suspense } from "react";
+import { EnvelopeSimple, Phone } from "@/components/ui/icons";
 import { QuoteForm } from "@/components/quote/QuoteForm";
+import { PrefilledQuoteForm } from "@/components/quote/PrefilledQuoteForm";
 import { PageHero } from "@/components/ui/PageHero";
 import { contact } from "@/content/home";
-import { prefillFromParams } from "@/content/quote";
 import { formLayoutStyles as styles } from "@/components/forms/FormLayout";
 
 export const metadata: Metadata = {
@@ -14,13 +15,12 @@ export const metadata: Metadata = {
 
 const next = [
   { title: "We read your request", text: "An engineer reads it, not a call centre." },
-  { title: "We confirm price and delivery", text: "[confirm: within 1 working day]" },
+  { title: "We confirm price and delivery", text: "By WhatsApp or email, with a delivery date." },
   { title: "You decide", text: "No obligation until you accept the quote." },
 ];
 
 // Figma Templates → 25 Request a quote (form 97:9048, review 97:11554).
-export default async function QuotePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const prefill = prefillFromParams(await searchParams);
+export default function QuotePage() {
   return (
     <>
       <main id="main">
@@ -31,7 +31,9 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
         />
         <section className={styles.section} aria-label="Quote request">
           <div className={`container ${styles.split}`}>
-            <QuoteForm initialService={prefill.service} initialDetails={prefill.details} />
+            <Suspense fallback={<QuoteForm />}>
+              <PrefilledQuoteForm />
+            </Suspense>
             <aside className={styles.aside}>
               <div className={styles.next}>
                 <h2 className="heading-5">What happens next</h2>
