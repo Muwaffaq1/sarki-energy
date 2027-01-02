@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { PartnerMarquee } from "@/components/partners/PartnerMarquee";
 import { hero } from "@/content/home";
 import styles from "./Hero.module.css";
 
-/** Home hero: a page-wide caps headline with a photo set into it, one line of intro, then the full photo with nothing on
+/** Home hero: a page-wide caps headline with a photo set into it, one line of intro with the partners beside it, then the full photo with nothing on
  * top of it. Homes / Business lives in the header (AudienceSwitch). */
 export function Hero() {
   const [a, b, c, d] = hero.title;
@@ -31,6 +32,7 @@ export function Hero() {
           <p className={styles.lead}>{hero.lead}</p>
           {/* The header carries this button on wide screens. */}
           <Button href="/quote" variant="accent" size="lg" className={styles.action}>Request a quote</Button>
+          <PartnerMarquee className={styles.partners} />
         </div>
       </div>
       <div className={styles.photo} data-settle>

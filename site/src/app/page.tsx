@@ -2,7 +2,6 @@ import { Hero } from "@/components/home/Hero";
 import { OurBusiness } from "@/components/home/OurBusiness";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { Platforms } from "@/components/home/Platforms";
-import { PartnerMarquee } from "@/components/partners/PartnerMarquee";
 import { StoreShowcase } from "@/components/store/StoreShowcase";
 import { CTABand } from "@/components/layout/CTABand";
 import { contact, store, support } from "@/content/home";
@@ -28,13 +27,12 @@ const organization = {
 };
 
 // Copy follows https://sarkii.netlify.app/ (client direction, 24 Nov 2026), trimmed and reordered after the
-// client's feedback: partners sit right under the hero, featured works is a slider, the store sits under it, and the app band closes the page.
+// client's feedback: partners sit inside the hero, featured works is a slider, the store sits under it, and the app band closes the page.
 export default function HomePage() {
   return (
     <>
       <main id="main">
         <Hero />
-        <PartnerMarquee />
         <OurBusiness />
         <FeaturedWork />
         <StoreShowcase title={store.title} text={store.body} slugs={store.showcase} groups={store.categories} />

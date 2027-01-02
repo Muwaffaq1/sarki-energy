@@ -14,7 +14,13 @@
 /* Utility row: contact links, tablet and up. */
 .utility { display: none; padding: var(--space-8) var(--edge) 0; }
 .utilityContact { display: flex; gap: var(--space-24); font-size: 13px; line-height: 16px; opacity: 0.8; }
-@media (min-width: 768px) { .utility { display: flex; justify-content: flex-end; } }
+@media (min-width: 768px) { .utility { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-24); } }
+/* Light / dark: text and icon in the utility row; phones get it as the last row of the menu. */
+.utilityTheme {
+  position: relative; display: inline-flex; margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--ink); font: inherit; font-size: 13px; line-height: 16px; font-weight: 600; cursor: pointer;
+}
+.utilityTheme::after { content: ""; position: absolute; inset: calc(var(--space-8) * -1) calc(var(--space-12) * -1); } /* 32px to the pointer */
 
 .bar {
   position: relative;
@@ -120,6 +126,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .navItem:hover, .iconButton:hover { background: var(--surface-subtle); }
+  .utilityTheme:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 @media (min-width: 1280px) {
   .bar { gap: var(--space-24); }

@@ -8,6 +8,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { CapabilityStatus } from "@/components/ui/Status";
 import { SoonTag } from "@/components/ui/SoonTag";
+import { ThemeToggle } from "./ThemeToggle";
 import { storeOpen } from "@/content/store-status";
 import { CartLink } from "@/components/store/CartLink";
 import { contact } from "@/content/home";
@@ -121,6 +122,7 @@ export function SiteHeader() {
           <a href={contact.phoneHref}>{contact.phone}</a>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
         </p>
+        <ThemeToggle className={styles.utilityTheme} />
       </div>
       <div className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="Sarki Energy home" onClick={close}>
@@ -363,6 +365,9 @@ function Drawer({ open, section, pathname, onNavigate, onDismiss }: DrawerProps)
               Search
               <MagnifyingGlass size={24} aria-hidden="true" />
             </Link>
+          </li>
+          <li className={styles.drawerRow} style={row(menus.length + 2 + plainLinks.length)}>
+            <ThemeToggle className={styles.drawerSection} iconSize={24} />
           </li>
         </ul>
       </nav>

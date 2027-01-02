@@ -1,8 +1,4 @@
-"use client";
-
-import { useState, type CSSProperties } from "react";
-import { Pause, Play } from "@/components/ui/icons";
-import { TextLink } from "@/components/ui/TextLink";
+import type { CSSProperties } from "react";
 import { partners } from "@/content/partners";
 import styles from "./PartnerMarquee.module.css";
 
@@ -17,26 +13,19 @@ function Mark({ partner }: { partner: Partner }) {
   return <span className={styles.mark} style={style} />;
 }
 
-/** Partner logos in one colour, drifting in one row. Stands still, one of each, under reduced motion. */
-export function PartnerMarquee() {
-  const [paused, setPaused] = useState(false);
+/** A small label over partner logos in one colour, drifting in one row inside whatever width it is given (the hero).
+ * Stands still, one of each, under reduced motion. */
+export function PartnerMarquee({ className = "" }: { className?: string }) {
   return (
-    <section id="partners" className={styles.section} aria-labelledby="home-partners-title">
-      <div className={`container ${styles.head}`}>
-        <h2 id="home-partners-title" className={"heading-3"}>Our partners</h2>
-        <span className={styles.more}><TextLink href="/partners">Partner with us</TextLink></span>
-        <button type="button" className={styles.toggle} onClick={() => setPaused(!paused)} aria-label={paused ? "Play the moving logos" : "Pause the moving logos"}>
-          {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
-        </button>
-      </div>
-
-      <ul className="visually-hidden">
+    <div id="partners" className={className}>
+      <p id="partners-label" className={styles.label}>Companies we work with</p>
+      <ul className="visually-hidden" aria-labelledby="partners-label">
         {partners.map((p) => <li key={p.name}>{p.name}</li>)}
       </ul>
 
-      <div className={styles.rows} data-paused={paused} aria-hidden="true">
+      <div className={styles.rows} aria-hidden="true">
         <div className={styles.row}>
-          {/* Two identical halves: moving by exactly one half loops without a seam. Each half repeats to outrun wide screens. */}
+          {/* Two identical halves: moving by exactly one half loops without a seam. Each half repeats to outrun the widest hero. */}
           {[0, 1].map((h) => (
             <div key={h} className={styles.half} data-copy={h > 0 || undefined}>
               {[0, 1, 2].map((n) => (
@@ -48,6 +37,6 @@ export function PartnerMarquee() {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,0 +1,4 @@
+.toLight, .toDark { display: inline-flex; flex: 1; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.toDark { display: none; }
+:global([data-theme="light"]) .toLight { display: none; }
+:global([data-theme="light"]) .toDark { display: inline-flex; }

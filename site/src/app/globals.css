@@ -25,6 +25,8 @@
   :root { --gutter: var(--space-96); --section-y: var(--space-96); }
 }
 
+.theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+
 @layer base {
   *,
   *::before,
