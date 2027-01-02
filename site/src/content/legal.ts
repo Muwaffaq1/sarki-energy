@@ -33,7 +33,7 @@ export const policies: Policy[] = [
     updated: "2026-10-22",
     intro: "Which cookies and similar technologies this site uses.",
     sections: [
-      { title: "Essential", text: ["The site needs a small amount of browser storage to work, for example to remember a form you’re filling in."] },
+      { title: "Essential", text: ["The site needs a small amount of browser storage to work, for example to remember a form you’re filling in or whether you chose light or dark mode."] },
       { title: "Analytics", text: ["This site does not use analytics or advertising cookies."] },
       { title: "Managing cookies", text: ["You can block or delete cookies in your browser settings. Some parts of the site may not work without essential storage."] },
     ],

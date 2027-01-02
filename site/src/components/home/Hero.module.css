@@ -20,7 +20,8 @@
 .inset { position: relative; flex: 1; height: 0.7em; overflow: hidden; border-radius: var(--radius-8); background: var(--surface-subtle); }
 .inset img { object-fit: cover; }
 
-.intro { display: flex; flex-direction: column; gap: var(--space-24); margin-top: var(--space-24); }
+.intro { display: grid; gap: var(--space-24); margin-top: var(--space-24); }
+.partners { min-width: 0; margin-top: var(--space-8); }
 .lead { max-width: 640px; font-size: 18px; line-height: 28px; text-wrap: pretty; }
 
 .photo {
@@ -43,13 +44,17 @@
   .line { display: flex; gap: 0.17em; }
   .line > span:has(.inset) { flex: 1; }
   .inset { border-radius: var(--radius-16); }
-  .intro { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-48); margin-top: var(--space-32); }
+  .intro { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-32) var(--space-48); margin-top: var(--space-32); }
+  .partners { grid-column: 1 / -1; margin-top: 0; }
   .photo { aspect-ratio: 16 / 9; margin: var(--space-48) var(--space-16) 0; border-radius: var(--radius-24); }
   .photo img { object-position: center; }
 }
 
-/* From 1360px the header shows Request a quote, so the lead stands alone and grows to match the headline. */
+/* From 1360px the header shows Request a quote, so the partners take its place beside the lead,
+   which grows to match the headline. */
 @media (min-width: 1360px) {
   .action { display: none; }
+  .intro { grid-template-columns: minmax(0, 720px) minmax(0, 1fr); gap: var(--space-64); }
+  .partners { grid-column: auto; }
   .lead { max-width: 720px; font-size: 24px; line-height: 32px; }
 }

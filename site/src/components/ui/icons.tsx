@@ -36,6 +36,7 @@ import {
   MagnifyingGlass as MagnifyingGlassBase,
   MapPin as MapPinBase,
   Minus as MinusBase,
+  Moon as MoonBase,
   Paperclip as PaperclipBase,
   Pause as PauseBase,
   Phone as PhoneBase,
@@ -122,6 +123,7 @@ export const Check = /*#__PURE__*/ weighted(CheckBase, "bold");
 export const List = /*#__PURE__*/ weighted(ListBase, "bold");
 export const MagnifyingGlass = /*#__PURE__*/ weighted(MagnifyingGlassBase, "bold");
 export const Minus = /*#__PURE__*/ weighted(MinusBase, "bold");
+export const Moon = /*#__PURE__*/ weighted(MoonBase, "fill");
 export const Paperclip = /*#__PURE__*/ weighted(PaperclipBase, "bold");
 export const Plus = /*#__PURE__*/ weighted(PlusBase, "bold");
 export const Snowflake = /*#__PURE__*/ weighted(SnowflakeBase, "bold");
