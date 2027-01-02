@@ -17,6 +17,7 @@
 @media (min-width: 768px) { .utility { display: flex; justify-content: flex-end; } }
 
 .bar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-32);
@@ -102,13 +103,19 @@
 
 .desktopOnly { display: none; }
 
-/* Phones: the mark stands for the name, and search moves into the menu, so Homes / Business stays in the bar. */
+/* Until the full nav appears, Homes / Business sits in the exact middle of the bar, in the header and the menu alike. */
+@media (max-width: 1279px) {
+  .actions > :first-child, .drawerTop > :nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); }
+}
+.searchRow { display: none; }
+
+/* Phones: the mark stands for the name, and search is a row in the menu, so the middle stays clear. */
 @media (max-width: 599px) {
   .bar { gap: var(--space-8); }
   .brand span { display: none; }
   .actions, .drawerTop { gap: var(--space-4); }
-  .actions > :first-child, .drawerTop > :nth-child(2) { margin-right: var(--space-4); }
-  .actions .search { display: none; }
+  .actions .search, .drawerTop .search { display: none; }
+  .searchRow { display: block; }
 }
 
 @media (hover: hover) and (pointer: fine) {

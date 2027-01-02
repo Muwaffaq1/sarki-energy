@@ -21,9 +21,10 @@ function Mark({ partner }: { partner: Partner }) {
 export function PartnerMarquee() {
   const [paused, setPaused] = useState(false);
   return (
-    <section id="partners" className={`section brand ${styles.section}`} aria-labelledby="home-partners-title">
+    <section id="partners" className={styles.section} aria-labelledby="home-partners-title">
       <div className={`container ${styles.head}`}>
-        <h2 id="home-partners-title" className={`heading-1 ${styles.title}`}>Our partners</h2>
+        <h2 id="home-partners-title" className={"heading-3"}>Our partners</h2>
+        <span className={styles.more}><TextLink href="/partners">Partner with us</TextLink></span>
         <button type="button" className={styles.toggle} onClick={() => setPaused(!paused)} aria-label={paused ? "Play the moving logos" : "Pause the moving logos"}>
           {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
         </button>
@@ -46,10 +47,6 @@ export function PartnerMarquee() {
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="container">
-        <p className={styles.more}><TextLink href="/partners">Partner with us</TextLink></p>
       </div>
     </section>
   );
