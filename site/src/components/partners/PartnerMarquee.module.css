@@ -1,7 +1,8 @@
-/* Follows Featured works on the same charcoal, so the two read as one band. */
-.section { overflow: hidden; margin-top: -1px; padding-top: 0; } /* -1px: no hairline between the two bands when the page is zoomed */
-.head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); margin-bottom: var(--space-32); }
-.more { margin-top: var(--space-32); }
+/* A compact strip between the hero photo and Our business, on the page's own surface. */
+.section { overflow: hidden; padding-top: var(--space-48); }
+.head { display: flex; align-items: center; gap: var(--space-16); margin-bottom: var(--space-24); }
+.head h2 { margin-right: auto; }
+@media (max-width: 479px) { .more { display: none; } } /* the menu and footer link to Partners too */
 
 .toggle {
   display: grid; flex: none; place-items: center; width: var(--control-lg); height: var(--control-lg); margin: 0; padding: 0;
@@ -31,9 +32,11 @@
   .toggle:hover { background: var(--surface-subtle); }
   .rows:hover .row { animation-play-state: paused; }
 }
-@media (max-width: 767px) { .title { font-size: 40px; line-height: 40px; } }
-@media (min-width: 768px) { .rows { --scale: 1.5; --gap: var(--space-128); } }
-@media (min-width: 1280px) { .title { font-size: 64px; line-height: 60px; } .head { margin-bottom: var(--space-48); } .more { margin-top: var(--space-48); } }
+@media (min-width: 768px) {
+  .section { padding-top: var(--space-64); }
+  .head { margin-bottom: var(--space-32); }
+  .rows { --scale: 1.4; --gap: var(--space-128); }
+}
 
 /* No movement: one copy of each logo in an even grid inside the page edges. */
 @media (prefers-reduced-motion: reduce) {

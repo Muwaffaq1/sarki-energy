@@ -20,13 +20,13 @@ export const hero = {
   title: ["We make", "energy", "work better", "for you."],
   titleImage: "/photos/brand/warehouse-solar.jpg",
   lead: "We meet the energy needs of people and organisations efficiently, and build the systems that make it possible.",
-  // Sarki brand photo (31 Dec 2026).
-  image: "/photos/brand/engineer-rooftop.jpg",
+  // Sarki's own concept image of a station at dusk; the network is still in development.
+  image: { src: "/photos/brand/station-dusk.jpg", alt: "Concept image of a Sarki Energy station at dusk" },
 };
 
 // Our business: two large photos, then three. Every line is offered today (Sarki, 31 Dec 2026).
 export const businessAreas: { title: string; text: string; href: string; image: string }[] = [
-  { title: "Fuel supply & trading", text: "PMS, AGO, ATK, LPG and CNG, in bulk and on schedule.", href: "/business/oil-gas-trading", image: "/photos/brand/fuel-station.jpg" },
+  { title: "Fuel supply & trading", text: "PMS, AGO, ATK, LPG and CNG, in bulk and on schedule.", href: "/business/oil-gas-trading", image: "/photos/brand/cng-refuelling.jpg" },
   { title: "Power & renewables", text: "Solar, battery storage and hybrid systems, sized on the load you run.", href: "/business/power-renewables", image: "/photos/brand/home-solar.jpg" },
   { title: "Engineering & EPC", text: "Design, build, commissioning and maintenance by one accountable team.", href: "/business/engineering-epc", image: "/photos/brand/engineers-switchgear.jpg" },
   { title: "Energy infrastructure", text: "Mini-grids, CNG stations, fuel stations, IPP and depots.", href: "/business/infrastructure", image: "/photos/brand/power-plant.jpg" },

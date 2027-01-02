@@ -31,7 +31,7 @@
   border-radius: var(--radius-16);
   background: var(--surface-subtle);
 }
-.photo img { object-fit: cover; object-position: 66% center; } /* keeps the engineer in frame on phones */
+.photo img { object-fit: cover; object-position: 52% center; } /* keeps the full name on the canopy in frame on phones */
 
 /* Entrance: the headline block rises with every page's (globals.css); the photo follows it. */
 .photo { animation: rise var(--duration-480) var(--ease-out) calc(var(--motion-stagger) * 2) both; }
@@ -45,7 +45,7 @@
   .inset { border-radius: var(--radius-16); }
   .intro { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-48); margin-top: var(--space-32); }
   .photo { aspect-ratio: 16 / 9; margin: var(--space-48) var(--space-16) 0; border-radius: var(--radius-24); }
-  .photo img { object-position: center 20%; }
+  .photo img { object-position: center; }
 }
 
 /* From 1360px the header shows Request a quote, so the lead stands alone and grows to match the headline. */

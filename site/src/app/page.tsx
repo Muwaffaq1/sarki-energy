@@ -28,15 +28,15 @@ const organization = {
 };
 
 // Copy follows https://sarkii.netlify.app/ (client direction, 24 Nov 2026), trimmed and reordered after the
-// client's December feedback: featured works is a slider, the store sits under it, and the app band closes the page.
+// client's feedback: partners sit right under the hero, featured works is a slider, the store sits under it, and the app band closes the page.
 export default function HomePage() {
   return (
     <>
       <main id="main">
         <Hero />
+        <PartnerMarquee />
         <OurBusiness />
         <FeaturedWork />
-        <PartnerMarquee />
         <StoreShowcase title={store.title} text={store.body} slugs={store.showcase} groups={store.categories} />
         <CTABand
           tone="brand"

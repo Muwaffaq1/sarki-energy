@@ -303,7 +303,7 @@ function Drawer({ open, section, pathname, onNavigate, onDismiss }: DrawerProps)
           <span>Sarki Energy</span>
         </Link>
         <AudienceSwitch pathname={pathname} onNavigate={onNavigate} />
-        <Link href="/search" className={styles.iconButton} aria-label="Search" onClick={onNavigate}>
+        <Link href="/search" className={`${styles.iconButton} ${styles.search}`} aria-label="Search" onClick={onNavigate}>
           <MagnifyingGlass size={20} aria-hidden="true" />
         </Link>
         <button ref={closeRef} type="button" className={`${styles.iconButton} ${styles.menuButton}`} aria-label="Close menu" onClick={onDismiss}>
@@ -358,6 +358,12 @@ function Drawer({ open, section, pathname, onNavigate, onDismiss }: DrawerProps)
               </Link>
             </li>
           ))}
+          <li className={`${styles.drawerRow} ${styles.searchRow}`} style={row(menus.length + 1 + plainLinks.length)}>
+            <Link href="/search" className={styles.drawerSection} aria-current={pathname === "/search" ? "page" : undefined} onClick={onNavigate}>
+              Search
+              <MagnifyingGlass size={24} aria-hidden="true" />
+            </Link>
+          </li>
         </ul>
       </nav>
 

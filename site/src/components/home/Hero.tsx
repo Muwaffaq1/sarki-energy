@@ -34,7 +34,7 @@ export function Hero() {
         </div>
       </div>
       <div className={styles.photo} data-settle>
-        <Image src={hero.image} alt="A Sarki Energy engineer checking a rooftop solar installation" fill sizes="100vw" priority />
+        <Image src={hero.image.src} alt={hero.image.alt} fill sizes="100vw" priority />
       </div>
     </section>
   );
